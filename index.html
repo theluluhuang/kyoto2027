@@ -172,6 +172,48 @@ button,input,textarea{font:inherit;color:inherit}
 .tr .stp li{margin:1px 0;padding-left:2px}
 .tr .stp b{font-weight:700}
 .tr .more{font-size:15px;margin:2px 0}
+
+/* ===== 和風：按鈕・導覽・展開 ===== */
+:root{--paper:#FBF6EA;--washi:#FFFDF7;--gold:#C9A24D}
+.btn{background:linear-gradient(#FFFDF8,#F7EFDD);border:1.5px solid var(--kyo);border-radius:10px;letter-spacing:.04em;box-shadow:inset 0 0 0 2.5px #FFFDF8,inset 0 0 0 3.5px rgba(35,64,107,.3),0 2px 0 rgba(35,64,107,.2);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(1px);box-shadow:inset 0 0 0 2.5px #FFFDF8,inset 0 0 0 3.5px rgba(35,64,107,.3),0 1px 0 rgba(35,64,107,.2)}
+.btn.pri{background:linear-gradient(#E4583C,#C8391F);border-color:#9F2D18;color:#fff;box-shadow:inset 0 0 0 2.5px #D9482F,inset 0 0 0 3.5px rgba(255,255,255,.6),0 2px 0 rgba(120,30,15,.4)}
+.btn.fill{background:linear-gradient(#2C4B7C,#1D3760);color:#fff;box-shadow:inset 0 0 0 2.5px #23406B,inset 0 0 0 3.5px rgba(201,162,77,.85),0 2px 0 rgba(15,30,60,.4)}
+.btn:disabled{opacity:.4}
+.navbtn{position:relative;overflow:hidden;background:linear-gradient(#FFFDF8,#F7EFDD);border-radius:14px;flex-direction:column;gap:4px;min-height:78px;letter-spacing:.08em;box-shadow:inset 0 0 0 3px #FFFDF8,inset 0 0 0 4px rgba(35,64,107,.28),0 2px 0 rgba(35,64,107,.2)}
+.navbtn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='36'%20height='18'%20viewBox='0%200%2036%2018'%3E%3Cg%20fill='none'%20stroke='%2323406B'%20stroke-width='.9'%3E%3Ccircle%20cx='0'%20cy='18'%20r='18'/%3E%3Ccircle%20cx='0'%20cy='18'%20r='13'/%3E%3Ccircle%20cx='0'%20cy='18'%20r='8'/%3E%3Ccircle%20cx='18'%20cy='18'%20r='18'/%3E%3Ccircle%20cx='18'%20cy='18'%20r='13'/%3E%3Ccircle%20cx='18'%20cy='18'%20r='8'/%3E%3Ccircle%20cx='36'%20cy='18'%20r='18'/%3E%3Ccircle%20cx='36'%20cy='18'%20r='13'/%3E%3Ccircle%20cx='36'%20cy='18'%20r='8'/%3E%3Ccircle%20cx='9'%20cy='9'%20r='9'/%3E%3Ccircle%20cx='9'%20cy='9'%20r='5'/%3E%3Ccircle%20cx='27'%20cy='9'%20r='9'/%3E%3Ccircle%20cx='27'%20cy='9'%20r='5'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom/36px 18px;opacity:.09;pointer-events:none}
+.navbtn svg{width:28px;height:28px;stroke:var(--torii);stroke-width:1.7}
+.navbtn span{position:relative;z-index:1;font-size:16px}
+.navbtn.on{background:linear-gradient(#2C4B7C,#1D3760);color:#fff;box-shadow:inset 0 0 0 3px #23406B,inset 0 0 0 4px rgba(201,162,77,.85)}
+.navbtn.on svg{stroke:#fff}
+.navbtn:active{transform:translateY(1px)}
+.bnav button svg{stroke-width:1.7}
+.bnav button.on{background:linear-gradient(#2C4B7C,#1D3760);box-shadow:inset 0 0 0 2px #23406B,inset 0 0 0 3px rgba(201,162,77,.85)}
+.bnav button:not(.on) svg{color:var(--torii)}
+.tgl{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:6px;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tgl .ln{flex:1;height:0;border-top:1.5px dashed rgba(35,64,107,.32)}
+.kn{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--torii);background:var(--washi);color:var(--torii);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px var(--washi),inset 0 0 0 3px rgba(217,72,47,.35)}
+.kn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+[aria-expanded="true"] .kn svg,.kn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.tgl:active .kn,.sum-btn:active{transform:scale(.92)}
+.sum-btn{display:flex;align-items:center;justify-content:center;width:44px;padding:0;border:0;background:transparent;min-height:44px}
+.stitle::before{content:"";display:inline-block;width:9px;height:9px;margin:0 8px 2px 0;background:var(--torii);transform:rotate(45deg)}
+.spot .sec{margin:12px 0 0}
+.spot .sec h4{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:16px;letter-spacing:.06em}
+.spot .sec h4::before{content:"";width:7px;height:7px;background:var(--torii);transform:rotate(45deg);flex:none}
+.spot .sec h4 small{font-weight:500;opacity:.6;font-size:13px;letter-spacing:.02em}
+.spot .sec p{margin:0;font-size:16px;line-height:1.75}
+.spot .sec ul{margin:0;padding:0 0 0 20px}
+.spot .sec li{margin:3px 0;line-height:1.7}
+.spot .hd{display:flex;align-items:center;gap:10px;margin:4px 0 2px}
+.spot .stamp{flex:none;width:44px;height:44px;border-radius:8px;background:var(--torii);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;letter-spacing:0;box-shadow:inset 0 0 0 2px var(--torii),inset 0 0 0 3px rgba(255,255,255,.65)}
+.spot h3{margin:0;font-size:20px;line-height:1.3}
+.spot .jp{font-size:14px;color:var(--muted);letter-spacing:.04em}
+.spot .wave{height:14px;margin:8px -14px 0;background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='36'%20height='18'%20viewBox='0%200%2036%2018'%3E%3Cg%20fill='none'%20stroke='%2323406B'%20stroke-width='.9'%3E%3Ccircle%20cx='0'%20cy='18'%20r='18'/%3E%3Ccircle%20cx='0'%20cy='18'%20r='13'/%3E%3Ccircle%20cx='0'%20cy='18'%20r='8'/%3E%3Ccircle%20cx='18'%20cy='18'%20r='18'/%3E%3Ccircle%20cx='18'%20cy='18'%20r='13'/%3E%3Ccircle%20cx='18'%20cy='18'%20r='8'/%3E%3Ccircle%20cx='36'%20cy='18'%20r='18'/%3E%3Ccircle%20cx='36'%20cy='18'%20r='13'/%3E%3Ccircle%20cx='36'%20cy='18'%20r='8'/%3E%3Ccircle%20cx='9'%20cy='9'%20r='9'/%3E%3Ccircle%20cx='9'%20cy='9'%20r='5'/%3E%3Ccircle%20cx='27'%20cy='9'%20r='9'/%3E%3Ccircle%20cx='27'%20cy='9'%20r='5'/%3E%3C/g%3E%3C/svg%3E") repeat-x center/36px 18px;opacity:.16}
+.spot .plan{background:var(--paper);border:1.5px solid rgba(35,64,107,.25);border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.65;margin:6px 0 0}
+.spot .plan b{font-weight:700}
+.spot .acts{margin-top:14px}
+.spot .acts .btn{flex:1 1 100%}
 /* ===== 回到最上面 ===== */
 .totop{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);background:rgba(35,64,107,.55);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 6px 18px rgba(35,64,107,.28),inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);opacity:0;transform:translateY(10px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s,background .15s;-webkit-tap-highlight-color:transparent}
 .totop.show{opacity:1;transform:none;pointer-events:auto}
@@ -982,13 +1024,13 @@ const KEY="kyoto2027_v1";
 const WD=["日","一","二","三","四","五","六"];
 const KIND={sight:"景點",food:"美食",shop:"購物",air:"機場",hotel:"住宿",misc:"安排"};
 const ICON={
- overview:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
- map:'<svg viewBox="0 0 24 24"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>',
- daily:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
- list:'<svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>',
- food:'<svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v9M17 21V3c-2 1-3.5 3.5-3.5 7 0 2 1 3 3.5 3"/></svg>',
- budget:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 5l4 6 4-6M12 11v8M8 14h8M8 17h8"/></svg>',
- stay:'<svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12"/><path d="M9 20v-6h6v6M8 10h2M14 10h2"/></svg>'
+ overview:'<svg viewBox="0 0 24 24"><path d="M2 6c4 1.7 16 1.7 20 0"/><path d="M4.5 9.5h15"/><path d="M7 7.3V21M17 7.3V21"/><path d="M12 9.5v3"/></svg>',
+ map:'<svg viewBox="0 0 24 24"><path d="M8 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/><path d="M8 4a3 3 0 0 0 0 6h1.500"/><path d="M8 20a3 3 0 0 1 0-6h1.500"/><path d="M12 9.500h5M12 13h5M12 16.500h3"/></svg>',
+ daily:'<svg viewBox="0 0 24 24"><path d="M12 20.500L3 9.300a14.500 14.500 0 0 1 18 0z"/><path d="M12 20.500L7.800 7.600M12 20.500l4.200-12.900M12 20.500V6.800"/></svg>',
+ list:'<svg viewBox="0 0 24 24"><path d="M7 3h11a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 18 21H7z"/><path d="M4.500 7H7M4.500 12H7M4.500 17H7"/><path d="M10.800 12.200l2.200 2.200 3.800-4.500"/></svg>',
+ food:'<svg viewBox="0 0 24 24"><path d="M3.500 11.500h17c0 4.700-3.800 8.500-8.500 8.500s-8.500-3.800-8.500-8.500z"/><path d="M9 21.500h6"/><path d="M11 9L16.500 2.500M14.500 9.500l4.500-6"/></svg>',
+ budget:'<svg viewBox="0 0 24 24"><path d="M12 2.800c3.900 0 7 4.200 7 9.200s-3.100 9.200-7 9.200S5 17 5 12s3.100-9.200 7-9.200z"/><path d="M9.300 8.300l2.700 4 2.700-4M12 12.300V17M9.600 13.600h4.800M9.600 15.400h4.800"/></svg>',
+ stay:'<svg viewBox="0 0 24 24"><path d="M2 11.500c3.500-.5 6.500-3.500 10-7.500 3.500 4 6.500 7 10 7.500"/><path d="M5 11.800V20h14v-8.200"/><path d="M10 20v-5h4v5"/><path d="M7.500 14h2M14.500 14h2"/></svg>'
 };
 const NAV=[["map","總覽"],["list","行前清單"],["food","餐廳"],["daily","每日行程"],["budget","旅遊預算"],["stay","住宿速查"]];
 
@@ -1007,6 +1049,7 @@ const reduce=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)
 
 /* ---------- 工具 ---------- */
 const _I=d=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
+const CHV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const IC={
  nav:_I('<path d="M3 11l18-8-8 18-2-8z"/>'),
  map:_I('<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
@@ -1087,14 +1130,85 @@ function initZoom(){
   sc.addEventListener("touchmove",e=>{if(e.touches.length===2&&d0){e.preventDefault();zApply(z0*dist(e.touches)/d0,mid[0],mid[1])}},{passive:false});
   sc.addEventListener("touchend",e=>{if(e.touches.length<2)d0=0},{passive:true});
 }
+/* ---------- 總覽圖：景點小百科（簡介／Fun Fact／Good to Know／行程資訊） ---------- */
+const SPOTS={
+ kix:{t:"關西國際機場",jp:"関西国際空港（KIX）",st:"空",items:["d1b","d6c"],
+  intro:"建在大阪灣人工島上的海上機場。你們去回程都用第 1 航廈（IT284／IT285）。",
+  fun:["機場蓋在填海造出的人工島上，從空中看像漂在海面上。","第 1 航廈由義大利建築師 Renzo Piano 設計，長長的玻璃拱形屋頂是它的招牌。"],
+  know:["2/2 10:40 抵達後，Outlet 所在的りんくうタウン站只差 1 站。","回程 IT285 11:30 起飛，行程已排 09:00 前到機場。","はるか（關空→京都）2027 年時刻表尚未公布，出發前請再確認。"]},
+ rinku:{t:"臨空城 Premium Outlets",jp:"りんくうプレミアム・アウトレット",st:"購",items:["d1d"],
+  intro:"關西機場對面的大型 Outlet，落地後馬上就能逛，順便把行李先處理好。",
+  fun:["從關西機場站搭 JR 關空快速或南海空港線，只要 1 站就到りんくうタウン站。","出站後步行約 6 分鐘就是 Outlet。"],
+  know:["2/2 預計逛約 1 小時 20 分，之後趕 14:14 的はるか30号（備案 14:44 的 32 号）。","購物退稅要帶護照。","午餐可在美食街解決，已排進行程。"]},
+ hotel:{t:"京王普雷利亞飯店 京都烏丸五條",jp:"京王プレリアホテル京都烏丸五条",st:"宿",items:["d1f"],
+  intro:"這趟全程住同一間，位在京都烏丸五條，往返京都站、四條、河原町都方便。",
+  know:["入住 15:00、退房 11:00。","最近的地鐵站是烏丸線五條站，步行約 4 分。","2/7 退房後搭はるか前往關西機場。"]},
+ yoshida:{t:"吉田神社",jp:"吉田神社（よしだじんじゃ）",st:"社",items:["d1g","d2g"],
+  intro:"京都節分祭最盛大的神社之一。2/2 有追儺式（鬼やらい），2/3 深夜有火爐祭，是你們這趟的重頭戲。",
+  fun:["創建於平安時代（859 年）。","例年兩天約 50 萬人參拜、露店約 800 家（2026 年資料）。","火爐祭會把各地帶來的舊神札與御守火化，感謝一年的守護。"],
+  know:["入場免費；附抽獎券的厄除福豆每袋 ¥300（2026）。","火爐祭只收舊御札與御守，人偶、照片、鏡餅等不收。","節分期間境內臨時停車場禁止停車，請搭大眾運輸。","2027 年確切時刻待官方公布（2026 年只公布「午後」「晚上」）。","深夜戶外站很久，手套、暖暖包、帽子必備。"]},
+ shimo:{t:"下鴨神社・河合神社",jp:"下鴨神社（賀茂御祖神社）",st:"社",items:["d2a"],
+  intro:"京都最古老的神社之一，參道穿過原始林「糺の森」，境內的河合神社以祈求美麗聞名。",
+  fun:["與上賀茂神社同為世界文化遺產「古都京都的文化財」的構成資產。","河合神社的「鏡繪馬」：在手鏡形繪馬上畫上自己的五官，祈求變美。"],
+  know:["06:30–17:00，參拜免費（2026）；授與所約 09:00 起，太早去可能買不到御守與御朱印。","鏡繪馬約 ¥800（2023 資料，現價請確認）；境內有化妝間可借色鉛筆。","由糺の森參道進入，順序：手水舍 → 本殿 → 相生社，有時間再去河合神社。","冬天溪水不建議碰；想暖身可去茶屋「さる屋」喝熱茶（2023 資料）。"]},
+ yasaka:{t:"八坂神社",jp:"八坂神社（祇園さん）",st:"社",items:["d2c"],
+  intro:"位在祇園的大神社，節分時由藝妓、舞妓奉納舞蹈後撒豆，是京都最華麗的節分場面。",
+  fun:["京都三大祭之一的「祇園祭」，就是八坂神社的祭典。","2026 年 2/3 場次：11:00 日本今樣謌舞樂會、13:00 祇園甲部、15:00 祇園東、16:00 參道商店街。"],
+  know:["舞台撒下的福豆沒有抽獎券；要抽獎得去授與所買附福引券的福豆（約 ¥300，抽獎到 17:00）。","舞妓撒豆時避免把鏡頭對準臉，也不要未經同意拍別人。","2027 年場次每年輪替，待官方公布後會更新。","京阪祇園四條站步行約 5 分（資料較舊）。"]},
+ klook:{t:"Klook 包車一日遊",jp:"伊根・天橋立・美山",st:"車",items:["d3a"],
+  intro:"2/4 跟團一日遊，串起伊根舟屋、天橋立與美山茅草屋之里，交通與時間由導遊安排。",
+  know:["上車地點：京都站八条口貸切バス乗降場（EasyGo）。","跟團不需要自己準備雨雪備案，但冬天海邊風大，防風外套、手套、防滑鞋要帶。","回到京都的時間依導遊實際解散地點為準。"]},
+ ine:{t:"伊根舟屋",jp:"伊根の舟屋",st:"海",items:["d3b"],
+  intro:"沿著伊根灣一整排的傳統「舟屋」，一樓是船庫、二樓是住家，看起來像房子浮在海上。",
+  fun:["舟屋約有 230 棟（常見數字），2005 年伊根浦被指定為日本「重要傳統建造物群保存地區」。","冬天是伊根鰤魚的季節，道の駅的餐廳有供應。"],
+  know:["遊覽船大人 ¥1,200、約 25 分、每 30 分一班（2026）。","風速 10m/s 以上、浪高 0.8m 以上或視程 300m 以下會停航，冬天要有備案。","舟屋是私人住宅，不要進入，也不要從窗戶往內看。"]},
+ ama:{t:"天橋立",jp:"天橋立（傘松公園）",st:"橋",items:["d3c"],
+  intro:"日本三景之一，一條細長的松林沙洲橫過宮津灣；在傘松公園可看到「飛龍」般的全景。",
+  fun:["日本三景是松島、宮島與天橋立。","在傘松公園的「股のぞき」台彎腰倒看，天橋立會像一座橫在空中的橋；這個錯視研究拿過 2016 年搞笑諾貝爾獎。","沙洲長約 3.6 公里。"],
+  know:["傘松公園纜車或吊椅往返 ¥800（2026）；1/6 到 2 月底吊椅只在週末與假日運行，2/4 是週四，搭纜車約 4 分鐘。","荒天纜車可能停運，傘松冬季收班時間未查到，可洽 0772-27-0032。","松葉蟹漁期 11/6–3/20，2 月正當季。"]},
+ miyama:{t:"美山茅草屋之里",jp:"美山かやぶきの里（北村）",st:"雪",items:["d3e"],
+  intro:"保存完好的茅草屋聚落，冬天下雪時像日本昔話的場景，傍晚還有冬燈廊的點燈。",
+  fun:["北村約 50 戶，其中約 39 棟是茅葺屋頂。","1993 年被指定為日本「重要傳統建造物群保存地區」。"],
+  know:["山裡很冷，防滑鞋、手套與暖暖包必備。","傍晚抵達後才會看到點燈，確切時間以當年活動公告為準。"]},
+ imamiya:{t:"今宮神社・炙餅",jp:"今宮神社（あぶり餅）",st:"餅",items:["d4a"],
+  intro:"紫野的小神社，參道兩旁有兩家歷史悠久的炙餅老店，隔著參道面對面。",
+  fun:["「玉の輿守」是這裡的名物，傳說與從蔬菜店之女一路成為將軍生母的桂昌院有關。","かざりや創業於 1637 年，一和則自稱有千年歷史。"],
+  know:["一和、かざりや皆 10:00–17:00、週三公休；2/5 是週五，可以去。","かざりや只收現金，一和不收信用卡。","1 人份 ¥600（11 串，2026）。","大德寺塔頭 2027 冬季特別公開中沒有大德寺，瑞峯院拜觀 9:00–17:00；高桐院現況請先確認。"]},
+ katsu:{t:"勝尾寺",jp:"勝尾寺（かつおうじ）",st:"勝",items:["d5a"],
+  intro:"箕面山中的古剎，以「勝運」聞名，滿山都是祈求勝利的達摩。",
+  fun:["寺名的「勝」讓它被稱為「勝ち寺」，勝利達摩是這裡的象徵。","西國三十三所第 23 番札所。","官方達摩流程：先在背面寫一年內目標、底部寫人生目標，點線香讓達摩過煙，下定決心後點右眼（面對達摩時左邊那隻）；願望成真再點左眼並報告致謝。"],
+  know:["入山 ¥500（高中生以上）；有 Web 入山券可免排隊。","8:00–17:00，週六延到 18:00；閉門前 30 分鐘停止受理。","巴士 30 系統 ¥800，2026/10/1 起不收現金，需持 IC 卡且事先儲值。","逛一圈約 1.5 小時；冬天穿防滑鞋與保暖衣物。","回程巴士確切時刻未公開，出發前下載最新時刻表。"]},
+ namba:{t:"難波八阪神社・中崎町",jp:"難波八阪神社／中崎町",st:"獅",items:["d5b"],
+  intro:"大阪市區的「獅子頭神社」，再轉去中崎町的昭和老街喝咖啡逛小店。",
+  fun:["獅子殿高約 12 m、寬 11 m、深 10 m，造型是張著大口的獅子頭，供奉素戔嗚尊，天花板有手刻鳳凰。","中崎町是老屋保存較多的街區，巷弄裡藏著咖啡廳與雜貨店。"],
+  know:["參拜 6:00–17:00，授與所約 9:00–16:50；平常沒有夜間點燈，建議日落前到。","中崎町：neel 10:00–20:30、OSA COFFEE 10:00–18:00（2026）。","2/6 是週六，2026 年資料沒看到咖啡廳週六公休，但多數店家未列公休日，出發前看 Instagram 或 Google 地圖確認。"]},
+ suki:{t:"除夕壽喜燒年夜飯",jp:"すき焼き",st:"年",items:["d4d"],
+  intro:"2/5 是農曆除夕，5 人一起吃壽喜燒當年夜飯。",
+  fun:["2027 年台灣春節是 2/6，所以 2/5 就是除夕。"],
+  know:["預計訂位 18:30、用餐約 2 小時；開放訂位日約 1/5，記得設提醒。","詳細餐廳與訂位資訊見餐廳頁與行前清單。"]}
+};
+const SM={d1b:"kix",d6c:"kix",d6a:null,d1d:"rinku",d1f:"hotel",d1g:"yoshida",d2g:"yoshida",d2a:"shimo",d2c:"yasaka",d3a:"klook",d3b:"ine",d3c:"ama",d3e:"miyama",d4a:"imamiya",d5a:"katsu",d5b:"namba",d4d:"suki"};
+function spotOf(id){
+  const k=SM[id];if(k&&SPOTS[k])return{k,...SPOTS[k]};
+  const f=findItem(id);if(!f)return null;
+  const it=f.it,rows=(it.rows||[]).slice(0,5).map(r=>r[0]+"："+r[1]);
+  return{k:id,t:it.n.replace(/^.*[｜|]\s*/,""),jp:"",st:it.k==="food"?"食":"程",items:[id],intro:it.d||"",know:rows};
+}
 function openSheet(id){
-  const f=findItem(id);if(!f)return;
+  const sp=spotOf(id);if(!sp)return;
   let sh=$("#sheet");
   if(!sh){sh=document.createElement("div");sh.id="sheet";sh.className="sheet";document.body.appendChild(sh)}
   sh.hidden=false;
-  sh.innerHTML='<div class="sp" role="dialog" aria-modal="true" aria-label="'+esc(f.it.n)+'"><div class="sh"><b>第 '+f.D.n+' 天 '+f.D.date+'（'+f.D.wd+'）</b><button class="x" type="button" data-sheetclose="1" aria-label="關閉">✕</button></div>'+
-    trBefore(f.D,f.i)+cardOpen(f.it)+
-    '<div class="acts goto"><button class="btn" type="button" data-sheetgo="'+f.D.n+':'+f.it.id+'">到第 '+f.D.n+' 天完整行程</button></div></div>';
+  const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  const plan=sp.items.map(i=>{const f=findItem(i);return f?'<div><b>第 '+f.D.n+' 天 '+esc(f.D.date)+'（'+esc(f.D.wd)+'）'+esc((f.it.t||"").replace(/^約\s*/,""))+'</b>　'+esc(f.it.n):''}).join('</div>')+'</div>';
+  const btns=sp.items.map(i=>{const f=findItem(i);return f?'<button class="btn pri" type="button" data-sheetgo="'+f.D.n+':'+f.it.id+'">查看 Day '+f.D.n+' 行程</button>':''}).join('');
+  sh.innerHTML='<div class="sp spot" role="dialog" aria-modal="true" aria-label="'+esc(sp.t)+'"><div class="sh"><span></span><button class="x" type="button" data-sheetclose="1" aria-label="關閉">✕</button></div>'+
+   '<div class="hd"><div class="stamp" aria-hidden="true">'+esc(sp.st)+'</div><div><h3>'+esc(sp.t)+'</h3>'+(sp.jp?'<div class="jp">'+esc(sp.jp)+'</div>':'')+'</div></div><div class="wave"></div>'+
+   (sp.intro?'<div class="sec"><h4>簡介</h4><p>'+esc(sp.intro)+'</p></div>':'')+
+   (sp.fun&&sp.fun.length?'<div class="sec"><h4>Fun Fact <small>小知識</small></h4>'+li(sp.fun)+'</div>':'')+
+   (sp.know&&sp.know.length?'<div class="sec"><h4>Good to Know <small>實用提醒</small></h4>'+li(sp.know)+'</div>':'')+
+   '<div class="sec"><h4>行程資訊</h4><div class="plan">'+plan+'</div></div>'+
+   '<div class="acts">'+btns+'</div></div>';
   document.body.style.overflow="hidden";
   sh.onclick=e=>{if(e.target===sh)closeSheet()};
 }
@@ -1412,7 +1526,7 @@ function wxHTML(D){
    '<span class="tp">'+w.hi+'° / '+w.lo+'°C</span><span class="tg '+(live?'ok':'tbc')+'" style="margin:0">'+(live?'即時':'預估')+'</span><span>'+w.u+' '+w.p+'%</span>'+
    '</div>'+
    (w.alert?'<div class="warn wl">'+w.alert+'</div>':'')+'</div>'+
-   '<button class="sum-btn" data-sum="1" aria-expanded="'+open+'">'+(open?'收合 ▴':'詳情 ▾')+'</button></div>'+
+   '<button class="sum-btn" data-sum="1" aria-expanded="'+open+'" aria-label="今日天氣詳細"><span class="kn">'+CHV+'</span></button></div>'+
    (open?'<div class="sum-more"><p><b>穿搭：</b>'+w.wear+'</p>'+detail+
    (wxInWindow()?'<p><button class="btn sm" data-wxr="1">'+IC.refresh+' 重新抓取天氣</button></p>':'')+
    '</div>':'')+
@@ -1494,7 +1608,7 @@ function itHTML(it,i,orig){
    '<div class="acts">'+
    (it.map?'<a class="btn" target="_blank" rel="noopener" href="'+mapUrl(it.map)+'">'+IC.map+' 地圖</a>':'')+
    (it.k!=="air"&&!it.nonav?jpBtn(it.n,it.map,it.jp):'')+
-   (fold?'<button class="btn mtg" data-exp="'+it.id+'" aria-expanded="'+open+'">'+(open?'收合 ▴':'展開細節 ▾')+'</button>':'')+'</div></div>';
+   (fold?'<button class="tgl mtg" data-exp="'+it.id+'" aria-expanded="'+open+'" aria-label="詳細內容"><span class="ln"></span><span class="kn">'+CHV+'</span><span class="ln"></span></button>':'')+'</div></div>';
 }
 const STEPS={};
 Object.assign(STEPS,{
@@ -1556,7 +1670,6 @@ function dailyHTML(){
    festHTML(D)+
    (D.alert?'<div class="info"><p>😴 '+D.alert+'</p></div>':'')+
    '<div class="info">'+D.info.map(x=>'<p>'+fmtP(x)+'</p>').join("")+'</div>'+
-   '<div class="expall"><button class="btn" data-expall="1">全部展開 ▾</button></div>'+
    (hasRain?'<div class="seg" role="group" aria-label="天氣方案"><button data-mode="sun" class="'+(!rainOn?'on':'')+'">☀️ 晴天行程</button><button data-mode="rain" class="'+(rainOn?'on':'')+'">☔ 雨／雪備案</button></div>'+(rainOn?'<div class="info"><p>以下替代方案皆為「範例」，只替換受天氣影響的項目，其餘照原行程。</p></div>':''):
      (D.noRain?'<div class="info"><p>'+D.noRain+'</p></div>':''))+
    '<div class="tl" id="tl">'+out+'</div>'+
@@ -1820,7 +1933,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.sheetclose){closeSheet();return}
   if(t.dataset.sheetgo){const[n,id]=t.dataset.sheetgo.split(":");closeSheet();EXP[id]=true;S.day=+n;save();go("daily",+n);setTimeout(()=>{const c=document.getElementById("c-"+id);if(c)c.scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"})},150);return}
   if(t.dataset.focus!==undefined){FOCUS=t.dataset.focus||null;const d=tripDay();const nw=$("#now");if(nw&&d>=1&&d<=6){nw.dataset.h="";setCd(nw,nowHTML(d));nw.scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"})}return}
-  if(t.dataset.exp){const c=t.closest('.it'),o=!c.classList.contains('open');c.classList.toggle('open',o);EXP[t.dataset.exp]=o;t.textContent=o?'收合 ▴':'展開細節 ▾';t.setAttribute('aria-expanded',o);return}
+  if(t.dataset.exp){const c=t.closest('.it'),o=!c.classList.contains('open');c.classList.toggle('open',o);EXP[t.dataset.exp]=o;t.setAttribute('aria-expanded',o);return}
   if(t.dataset.expall){const cs=[...document.querySelectorAll('#content .it.fold')],all=cs.every(c=>c.classList.contains('open'));cs.forEach(c=>{c.classList.toggle('open',!all);const b=c.querySelector('[data-exp]');if(b){EXP[b.dataset.exp]=!all;b.textContent=!all?'收合 ▴':'展開細節 ▾';b.setAttribute('aria-expanded',!all)}});t.textContent=all?'全部展開 ▾':'全部收合 ▴';return}
   if(t.dataset.jp!==undefined){copyText(decodeURIComponent(t.dataset.jp),t);return}
   if(t.dataset.nav){const b4=location.hash;go(t.dataset.nav);if(location.hash===b4)render();window.scrollTo(0,0);return}
