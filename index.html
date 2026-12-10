@@ -576,10 +576,10 @@ h1,.stitle,.cd-n b,.dbtn b,.bp-pt{font-family:var(--mincho)}
 .btn,.navbtn,.sum-btn{border:1px solid rgba(255,255,255,.85)!important;border-radius:16px!important;background:rgba(255,255,255,.66)!important;box-shadow:0 0 0 1px var(--hair),0 6px 14px -10px rgba(30,43,63,.3)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);letter-spacing:.08em}
 .btn.pri{background:linear-gradient(#E4583C,#C8391F)!important;color:#fff;border-color:transparent!important;box-shadow:0 10px 18px -10px rgba(200,57,31,.8)!important}
 .btn.fill,.navbtn.on{background:linear-gradient(160deg,var(--sel1),var(--sel2))!important;color:#fff;border-color:transparent!important;box-shadow:0 10px 20px -10px rgba(29,55,96,.8)!important}
-.navbtn{padding:6px 10px 15px!important;min-height:64px!important;gap:1px!important}
+.navbtn{display:flex!important;flex-direction:column;align-items:center;justify-content:center!important;text-align:center;padding:8px 10px 17px!important;min-height:74px!important;gap:4px!important}
 .navbtn svg{width:24px!important;height:24px!important}
 .navbtn span{font-size:15px!important;line-height:1.3}
-.navbtn::after{opacity:.4;height:9px;background-size:18px 9px}
+.navbtn::after{opacity:.4;height:10px;background-size:20px 10px}
 .kn{border-radius:50%;border:1px solid rgba(200,64,43,.45);background:rgba(255,255,255,.7)}
 .bnav{width:calc(100% - 24px);max-width:616px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:26px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 0 0 1px var(--hair),0 16px 34px -12px rgba(30,43,63,.4)}
 .bnav button{border-radius:20px}
@@ -612,12 +612,39 @@ b.nw,strong.nw{white-space:nowrap}
 .acc summary{display:block;position:relative;padding-right:46px}
 .acc summary::after{float:none;position:absolute;right:16px;top:50%;transform:translateY(-50%)}
 .ph .ja{word-break:normal;overflow-wrap:break-word;text-wrap:pretty}
+.jpt{margin:10px 0 4px;padding:8px 14px 6px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid var(--hair)}
+.jpt .jt{margin:0 0 2px;font-size:14px;font-weight:700;letter-spacing:.08em;opacity:.75}
+.jpt .ph:first-of-type{border-top:0}
+html[data-theme=dark] .jpt{background:rgba(255,255,255,.06)}
+.wst{display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.55);border:1px solid var(--hair)}
+.wst .ws-i{font-size:22px;line-height:1}
+.wst b{display:block;font-size:15px;letter-spacing:.08em}
+.wst span+span,.wst div span{display:block;font-size:14px;opacity:.78;line-height:1.55}
+.wsl{margin:4px 0 6px;padding:0 0 0 22px;font-size:15px;line-height:1.65}
+.wsl li{margin:3px 0}
+.wsu{margin:4px 0 6px;padding:0 0 0 20px;font-size:15px;line-height:1.65}
+.wsg{opacity:.8;font-size:14px}
+.wsp .sub{font-size:14px;font-weight:700;margin:8px 0 0;opacity:.8}
+.wsm{margin:2px 0 6px;font-size:15px;font-weight:700;color:var(--shu)}
+.wsd{border-top:1px dashed var(--hair2)}
+.wsd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:16px;list-style:none;gap:6px}
+.wsd summary::-webkit-details-marker{display:none}
+.wsd summary::after{content:"▾";margin-left:auto;padding-left:8px;opacity:.6}
+.wsd[open] summary::after{content:"▴"}
+html[data-theme=dark] .wst{background:rgba(255,255,255,.06)}
 /* theme toggle */
 .wrap{position:relative}
 .thm{position:absolute;top:18px;right:20px;z-index:30;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.45);color:#1E2B3F;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 6px 16px -6px rgba(30,43,63,.4)}
 .thm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .thm .sun{display:none}
 .thm:active{transform:scale(.92)}
+.ph .ro{color:#BC3822}
+.ph .wo{opacity:.78}
+.tr .more summary,.pb summary{min-height:44px}
+#content .row a,#content .bl a{display:inline-block;padding:7px 0}
+html[data-theme=dark] :is(.tg.tbc,.warn,.warn.wl){color:#1E2B3F!important}
+html[data-theme=dark] .tg.must{background:#C8402B;color:#fff}
+html[data-theme=dark] .ph .ro{color:#FF9B85}
 /* ---- dark ---- */
 html[data-theme=dark]{color-scheme:dark;background:#0C121D;--kyo:#B9CDEA;--ink:#E8EDF5;--line:1.5px solid rgba(185,205,234,.4);--bg:#0C121D;--paper:#1A2333;--washi:#202A3C;--card:rgba(32,42,60,.62);--cardS:#1A2333;--hair:rgba(255,255,255,.09);--hair2:rgba(255,255,255,.18);--shadow:0 1px 0 rgba(255,255,255,.08) inset,0 16px 34px -16px rgba(0,0,0,.7);--t-sight:#1B3040;--t-food:#33301F;--t-shop:#3A2530;--t-neutral:#1E2736;--sel1:#4A6FA8;--sel2:#34548A;--torii:#EE6A4F;--shu:#EE6A4F}
 html[data-theme=dark] body{color:var(--ink);background-color:#0C121D;background-image:radial-gradient(60% 40% at 8% 2%,rgba(229,143,166,.14),transparent 70%),radial-gradient(55% 38% at 100% 14%,rgba(90,140,190,.22),transparent 70%),radial-gradient(60% 40% at 0% 62%,rgba(47,125,107,.14),transparent 70%),radial-gradient(60% 40% at 100% 96%,rgba(184,151,90,.1),transparent 70%)}
@@ -1294,6 +1321,35 @@ const SPOTS={
   know:["預計訂位 18:30、用餐約 2 小時；開放訂位日約 1/5，記得設提醒。","詳細餐廳與訂位資訊見餐廳頁與行前清單。"]}
 };
 const SM={d1b:"kix",d6c:"kix",d6a:null,d1d:"rinku",d1f:"hotel",d1g:"yoshida",d2g:"yoshida",d2a:"shimo",d2c:"yasaka",d3a:"klook",d3b:"ine",d3c:"ama",d3e:"miyama",d4a:"imamiya",d5a:"katsu",d5b:"namba",d4d:"suki"};
+/* ---------- 參拜方式 ---------- */
+const WS={
+ s:{name:"神社",mantra:"鞠躬 → 洗手 → 投賽錢 → 二拜二拍手一拜",ic:"⛩",
+  steps:["<b>鳥居前</b>：站在鳥居外輕輕一鞠躬再進入","<b>參道</b>：走兩側，正中央是神明走的路","<b>手水舍</b>：先洗左手、再洗右手（漱口依現場告示，不要直接用嘴碰杓子），用完把杓子立起讓水流過杓柄","<b>賽錢箱</b>：輕輕投入賽錢（常用 5 円＝ご縁），不要用丟的；有鈴就搖鈴","<b>二拜二拍手一拜</b>：深鞠躬 2 次 → 拍手 2 次 → 合掌在心裡說願望（可先說名字與住處）→ 再深鞠躬 1 次","<b>離開</b>：走出鳥居後回身再一鞠躬"],
+  tips:["神社拍手、寺院不拍手，這是兩者最大的差別","御朱印先參拜完再請，準備零錢（初穂料約 ¥300–500，以現場為準）","本殿前面或標示禁止的地方請不要拍照"]},
+ t:{name:"寺院",mantra:"合掌 → 洗手 → 上香 → 投賽錢 → 合掌（不拍手）",ic:"🛕",
+  steps:["<b>山門前</b>：合掌輕輕一鞠躬再進入","<b>手水舍・香爐</b>：洗手後，線香點燃用手搧熄，不要用嘴吹","<b>賽錢箱</b>：輕輕投入賽錢","<b>合掌</b>：只合掌、<b>不拍手</b>，默念願望後一鞠躬","<b>進殿內</b>：依指示脫鞋，注意禁止攝影的標示","<b>離開</b>：出山門前回身合掌一鞠躬"],
+  tips:["御朱印先參拜完再請，準備零錢","節分期間人多，請以現場指示牌與工作人員為準"]}
+};
+const WK={
+ d1g:{t:"s",x:["節分祭期間人潮很多，先跟著排隊動線走，賽錢與參拜可能分區進行（以現場為準）","追儺式（鬼やらい）是儀式表演，觀賞時保持安靜、不要擠進表演區"]},
+ d2g:{t:"s",x:["火爐祭會焚燒舊的神札・御守・破魔矢（送還神明）；若有舊御守可帶去（以現場公告為準）"]},
+ d2a:{t:"s",x:[]},
+ d2c:{t:"s",x:["撒豆是節分表演，不是正式參拜；人多時建議先參拜再找位置看表演"]},
+ d3e:{t:"s",x:["冬灯廊的搗麻糬與紅豆湯活動在知井八幡神社舉行，進鳥居前先鞠躬，順序跟著工作人員"]},
+ d4a:{t:"s",x:["境內有「神占石（阿呆賢さん）」，現場有說明牌可以照做","參拜完走到門口對面吃炙餅（あぶり餅）是在地經典"]},
+ d5a:{t:"t",x:["勝尾寺以「勝運」聞名，寺內各處可見奉納的達摩（ダルマ），可買一個許願"]},
+ d5b:{t:"s",x:["難波八阪神社有巨大獅子殿，據說獅子張口能吞下厄運，是熱門拍照點"]}
+};
+function worshipTeaser(id){const w=WK[id];if(!w)return"";const k=WS[w.t];
+  return '<div class="wst"><span class="ws-i">'+k.ic+'</span><div><b>'+k.name+'參拜</b><span>'+k.mantra+'</span></div></div>'}
+function worshipFull(id){const w=WK[id];if(!w)return"";const k=WS[w.t];
+  return '<div class="wsp"><p class="sub">'+k.ic+' '+k.name+'參拜方式</p><ol class="wsl">'+k.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
+   (w.x.length?'<p class="sub">這裡要注意</p><ul class="wsu">'+w.x.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+
+   '<ul class="wsu wsg">'+k.tips.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'}
+function worshipHomeHTML(){
+  return '<div class="card"><h3 style="font-size:18px">'+'⛩ 參拜方式'+'</h3><p class="pbnote">神社與寺院的拜法不一樣，行程裡的神社、寺院卡片也各有對應的說明。</p>'+
+   ['s','t'].map((k,i)=>{const o=WS[k];return '<details class="wsd"'+(i===0?' open':'')+'><summary>'+o.ic+' '+o.name+'</summary><ol class="wsl">'+o.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol><ul class="wsu wsg">'+o.tips.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>'}).join('')+'</div>';
+}
 function spotOf(id){
   const k=SM[id];if(k&&SPOTS[k])return{k,...SPOTS[k]};
   const f=findItem(id);if(!f)return null;
@@ -1313,6 +1369,7 @@ function openSheet(id){
    (sp.intro?'<div class="sec"><h4>簡介</h4><p>'+esc(sp.intro)+'</p></div>':'')+
    (sp.fun&&sp.fun.length?'<div class="sec"><h4>Fun Fact <small>小知識</small></h4>'+li(sp.fun)+'</div>':'')+
    (sp.know&&sp.know.length?'<div class="sec"><h4>Good to Know <small>實用提醒</small></h4>'+li(sp.know)+'</div>':'')+
+   (WK[sp.items[0]]?'<div class="sec"><h4>參拜方式 <small>'+WS[WK[sp.items[0]].t].name+'</small></h4>'+'<p class="wsm">'+WS[WK[sp.items[0]].t].mantra+'</p><ol class="wsl">'+WS[WK[sp.items[0]].t].steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+(WK[sp.items[0]].x.length?li(WK[sp.items[0]].x):'')+'</div>':'')+
    '<div class="sec"><h4>行程資訊</h4><div class="plan">'+plan+'</div></div>'+
    '<div class="acts">'+btns+'</div></div>';
   document.body.style.overflow="hidden";
@@ -1511,45 +1568,70 @@ function pbHTML(){
 }
 /* 菜名：key=比對店名／文字的正規表示式 */
 const JF=[
- ["まめ寅|Mame寅",[["海老 5 條天丼","えび5本天丼","Ebi gohon tendon"],["薑燒豬肉定食","豚の生姜焼き定食","Buta no shōgayaki teishoku"]]],
- ["いきいき|IKI-IKI",[["北海道直送海鮮","北海道直送の海鮮","Hokkaidō chokusō no kaisen"],["壽司","お寿司","Osushi"],["紅醋飯","赤シャリ","Aka-shari"]]],
- ["美食街",[["拉麵","ラーメン","Rāmen"],["丼飯","丼","Donburi"],["定食","定食","Teishoku"],["炸物","揚げ物","Agemono"]]],
- ["Sumi Roman|炭炉まん",[["炭火套餐","炭火コース","Sumibi kōsu"],["阿波黑牛","阿波黒牛","Awa kuro-ushi"],["無限暢飲","飲み放題","Nomihōdai"]]],
- ["Smart Coffee|スマート",[["雞蛋三明治","卵サンド","Tamago sando"],["鬆餅","ホットケーキ","Hottokēki"],["法式吐司","フレンチトースト","Furenchi tōsuto"],["咖啡","コーヒー","Kōhī"]]],
- ["天のめし",[["豬排定食","とんかつ定食","Tonkatsu teishoku"],["和牛里肌","和牛ロース","Wagyū rōsu"],["豬排丼","かつ丼","Katsudon"]]],
- ["わだ福",[["豬排套餐","とんかつ定食","Tonkatsu teishoku"],["生蛋拌飯","卵かけご飯","Tamago kake gohan"],["柚子醋","柚子ポン酢","Yuzu ponzu"]]],
- ["Gion Duck|Duck Noodles",[["鴨蕎麥麵","鴨そば","Kamo soba"],["鴨肉沾麵","鴨つけ麺","Kamo tsukemen"]]],
- ["Nanafuku",[["可頌三明治","クロワッサンサンド","Kurowassan sando"],["拿鐵","カフェラテ","Kafe rate"],["可麗露","カヌレ","Kanure"]]],
- ["here 京都|here Kyoto",[["烘烤堅果摩卡","ローストナッツモカ","Rōsuto nattsu moka"],["米粉歐姆蛋","米粉オムレツ","Komeko omuretsu"],["抹茶","抹茶","Matcha"]]],
- ["辻利|都路里",[["抹茶聖代","抹茶パフェ","Matcha pafe"],["抹茶甜點","抹茶スイーツ","Matcha suītsu"]]],
- ["やぶ",[["厚切蔥包牛舌","厚切りねぎ牛タン","Atsugiri negi gyūtan"],["和牛炙燒","和牛の炙りタタキ","Wagyū no aburi tataki"],["生橫隔膜","生ハラミ","Nama harami"]]],
- ["fiveran|Amam",[["麵包","パン","Pan"],["甜甜圈","ドーナツ","Dōnatsu"],["冰拿鐵","アイスラテ","Aisu rate"]]],
- ["便利商店",[["飯糰","おにぎり","Onigiri"],["麵包","パン","Pan"],["咖啡","コーヒー","Kōhī"]]],
- ["川崎屋",[["當季鮮魚","旬の鮮魚","Shun no sengyo"],["海鮮","海鮮","Kaisen"]]],
- ["伊根灣 港邊|伊根鰤",[["伊根鰤魚","伊根ブリ","Ine buri"],["海鮮串燒","海鮮串焼き","Kaisen kushiyaki"]]],
- ["はしだて|橋立物產",[["蟹飯","蟹めし","Kani meshi"],["蟹壽司","蟹寿司","Kani zushi"],["松葉蟹","松葉ガニ","Matsubagani"]]],
- ["天橋立.{0,6}海鮮丼|天橋立山腳",[["海鮮丼","海鮮丼","Kaisen-don"],["牡蠣","牡蠣","Kaki"],["螃蟹料理","カニ料理","Kani ryōri"]]],
- ["美山",[["搗麻糬","餅つき","Mochitsuki",0],["紅豆湯麻糬","ぜんざい","Zenzai"]]],
- ["いとおかし",[["極厚銀鮭定食","極厚銀鮭定食","Gokuatsu gin-zake teishoku"],["砂鍋飯","土鍋ご飯","Donabe gohan"],["炭火燒","炭火焼き","Sumibi yaki"]]],
- ["炙餅|あぶり餅",[["炙餅","あぶり餅","Aburi mochi"],["一人份","一人前","Ichinin-mae"]]],
- ["Sarasa|さらさ",[["焦糖起司蛋糕","キャラメルチーズケーキ","Kyarameru chīzukēki"]]],
- ["Francois|フランソア",[["蛋糕套餐","ケーキセット","Kēki setto"],["檸檬塔","レモンタルト","Remon taruto"]]],
- ["壽喜燒|京都五天五",[["壽喜燒","すき焼き","Sukiyaki"],["和牛","和牛","Wagyū"],["神戶牛","神戸牛","Kōbe-gyū"]]],
- ["neel",[["厚切炸豬排三明治","厚切りカツサンド","Atsugiri katsu sando"],["可麗餅","クレープ","Kurēpu"],["抹茶拿鐵","抹茶ラテ","Matcha rate"]]],
- ["OSA COFFEE",[["布丁","プリン","Purin"],["咖啡拿鐵","カフェラテ","Kafe rate"],["抹茶拿鐵","抹茶ラテ","Matcha rate"]]],
- ["Takoman|たこ萬",[["關東煮","おでん","Oden"],["白蘿蔔","大根","Daikon"],["蒟蒻","こんにゃく","Konnyaku"],["牛筋","牛すじ","Gyūsuji"],["章魚燒","たこ焼き","Takoyaki"]]],
- ["Kagawa|讃岐",[["咖哩烏龍麵","カレーうどん","Karē udon"],["肉烏龍麵","肉うどん","Niku udon"]]],
- ["大阪とんかつ|道頓堀本店",[["厚切豬排蓋飯","厚切りかつ丼","Atsugiri katsudon"],["豬排","とんかつ","Tonkatsu"]]],
- ["だるま|串かつ",[["串炸","串かつ","Kushikatsu"],["燉內臟（どて焼き）","どて焼き","Dote-yaki"],["禁止二次沾醬","ソース二度付け禁止","Sōsu nidozuke kinshi",0]]],
- ["千房",[["大阪燒","お好み焼き","Okonomiyaki"],["豚平燒","とんぺい焼き","Tonpei-yaki"],["牛排","ステーキ","Sutēki"]]],
- ["京都車站附近拉麵",[["拉麵","ラーメン","Rāmen"],["沾麵","つけ麺","Tsukemen"],["加麵","替え玉","Kaedama"],["叉燒","チャーシュー","Chāshū"]]],
- ["關西機場.{0,12}餐廳",[["拉麵","ラーメン","Rāmen"],["咖哩","カレー","Karē"],["丼飯","丼","Donburi"]]]
+ ["まめ寅|Mame寅",[["海老 5 條天丼","えび5本天丼","Ebi gohon tendon"],["薑燒豬肉定食","豚の生姜焼き定食","Buta no shōgayaki teishoku"],
+  ["我們要 5 份天丼","えび5本天丼を5つお願いします","Ebi gohon tendon o itsutsu onegai shimasu",0],["飯少一點","ご飯少なめでお願いします","Gohan sukuname de onegai shimasu",0]]],
+ ["いきいき|IKI-IKI",[["北海道直送海鮮","北海道直送の海鮮","Hokkaidō chokusō no kaisen"],["壽司","お寿司","Osushi"],["紅醋飯","赤シャリ","Aka-shari"],
+  ["這個盤子多少錢","この皿はいくらですか","Kono sara wa ikura desu ka",0],["請給我熱茶","お茶をください","Ocha o kudasai",0],["不要芥末","さび抜きでお願いします","Sabi nuki de onegai shimasu",0]]],
+ ["美食街|^午餐｜隨意吃，看到想吃的就吃\\s*$|箕面萱野",[["拉麵","ラーメン","Rāmen"],["丼飯","丼","Donburi"],["定食","定食","Teishoku"],["炸物","揚げ物","Agemono"],
+  ["有套餐嗎","セットはありますか","Setto wa arimasu ka",0],["5 個人有位子嗎","5名で座れますか","Gomei de suwaremasu ka",0],["有推薦的嗎","おすすめは何ですか","Osusume wa nan desu ka",0]]],
+ ["Sumi Roman|炭炉まん",[["炭火套餐","炭火コース","Sumibi kōsu"],["阿波黑牛豪華炭燒全餐","阿波黒牛の豪華炭火焼きコース","Awa kuro-ushi no gōka sumibi yaki kōsu"],["無限暢飲","飲み放題","Nomihōdai"],
+  ["5 位都點炭火套餐","炭火コースを5名分お願いします","Sumibi kōsu o gomei-bun onegai shimasu",0],["先來生啤酒","とりあえず生ビールをお願いします","Toriaezu nama bīru o onegai shimasu",0],
+  ["暢飲最後點餐是幾點","飲み放題のラストオーダーは何時ですか","Nomihōdai no rasuto ōdā wa nanji desu ka",0],["請給我烏龍茶","ウーロン茶をください","Ūron-cha o kudasai",0]]],
+ ["Smart Coffee|スマート",[["雞蛋三明治","卵サンド","Tamago sando"],["鬆餅","ホットケーキ","Hottokēki"],["法式吐司","フレンチトースト","Furenchi tōsuto"],["咖啡","コーヒー","Kōhī"],
+  ["雞蛋三明治 5 份（一人一份）","卵サンドを5つお願いします","Tamago sando o itsutsu onegai shimasu",0],["請給我小盤子分著吃","取り皿をください","Torizara o kudasai",0],["熱咖啡","ホットコーヒーでお願いします","Hotto kōhī de onegai shimasu",0]]],
+ ["天のめし",[["豬排定食","とんかつ定食","Tonkatsu teishoku"],["和牛里肌","和牛ロース","Wagyū rōsu"],["豬排丼","かつ丼","Katsudon"],
+  ["和牛里肌定食 5 份","和牛ロースの定食を5つお願いします","Wagyū rōsu no teishoku o itsutsu onegai shimasu",0],["請問推薦怎麼吃","おすすめの食べ方を教えてください","Osusume no tabekata o oshiete kudasai",0],["飯可以續嗎","ご飯はおかわりできますか","Gohan wa okawari dekimasu ka",0]]],
+ ["わだ福",[["豬排套餐","とんかつ定食","Tonkatsu teishoku"],["生蛋拌飯","卵かけご飯","Tamago kake gohan"],["柚子醋","柚子ポン酢","Yuzu ponzu"],
+  ["我們要 5 份定食","定食を5つお願いします","Teishoku o itsutsu onegai shimasu",0],["用餐時間是 1.5 小時對嗎","お食事は1時間半ですよね","Oshokuji wa ichijikan han desu yo ne",0],["請問推薦怎麼吃（鹽／藥味）","おすすめの食べ方を教えてください","Osusume no tabekata o oshiete kudasai",0]]],
+ ["Gion Duck|Duck Noodles",[["鴨蕎麥麵","鴨そば","Kamo soba"],["鴨肉沾麵","鴨つけ麺","Kamo tsukemen"],["大碗","大盛りでお願いします","Ōmori de onegai shimasu",0],["沾麵請幫我加湯","スープ割りをお願いします","Sūpu wari o onegai shimasu",0]]],
+ ["Nanafuku",[["可頌三明治","クロワッサンサンド","Kurowassan sando"],["拿鐵","カフェラテ","Kafe rate"],["可麗露","カヌレ","Kanure"],["熱的","ホットでお願いします","Hotto de onegai shimasu",0],["冰的","アイスでお願いします","Aisu de onegai shimasu",0],["內用","店内でお願いします","Tennai de onegai shimasu",0]]],
+ ["here 京都|here Kyoto",[["烘烤堅果摩卡","ローストナッツモカ","Rōsuto nattsu moka"],["米粉歐姆蛋","米粉オムレツ","Komeko omuretsu"],["抹茶","抹茶","Matcha"],["內用","店内でお願いします","Tennai de onegai shimasu",0]]],
+ ["辻利|都路里",[["抹茶聖代","抹茶パフェ","Matcha pafe"],["抹茶甜點","抹茶スイーツ","Matcha suītsu"],["5 位有位子嗎","5名ですが、席はありますか","Gomei desu ga, seki wa arimasu ka",0],["大概要等多久","どのくらい待ちますか","Dono kurai machimasu ka",0]]],
+ ["やぶ",[["厚切蔥包牛舌","厚切りねぎ牛タン","Atsugiri negi gyūtan"],["和牛炙燒","和牛の炙りタタキ","Wagyū no aburi tataki"],["生橫隔膜","生ハラミ","Nama harami"],["特選和牛橫膈膜","特選和牛サガリ","Tokusen wagyū sagari"],["蒜味牛舌","にんにく牛タン","Ninniku gyūtan"],["和牛夏多布里昂","和牛シャトーブリアン","Wagyū shatōburian"],
+  ["厚切牛舌先來 3 人份","厚切り牛タンを3人前お願いします","Atsugiri gyūtan o sannin-mae onegai shimasu",0],["請問怎麼烤比較好吃","おいしい焼き方を教えてください","Oishii yakikata o oshiete kudasai",0],["請幫我們追加","追加をお願いします","Tsuika o onegai shimasu",0],["請給我白飯","ご飯をください","Gohan o kudasai",0]]],
+ ["fiveran|Amam",[["麵包","パン","Pan"],["甜甜圈","ドーナツ","Dōnatsu"],["冰拿鐵","アイスラテ","Aisu rate"],["請給我剛炸好的","揚げたてをください","Agetate o kudasai",0],["外帶","持ち帰りでお願いします","Mochikaeri de onegai shimasu",0]]],
+ ["便利商店",[["飯糰","おにぎり","Onigiri"],["麵包","パン","Pan"],["咖啡","コーヒー","Kōhī"],["請幫我加熱","温めてください","Atatamete kudasai",0],["不用袋子","袋はいりません","Fukuro wa irimasen",0],["請給我筷子","お箸をください","Ohashi o kudasai",0]]],
+ ["川崎屋",[["當季鮮魚","旬の鮮魚","Shun no sengyo"],["海鮮","海鮮","Kaisen"],["今天有什麼魚","今日はどんな魚がありますか","Kyō wa donna sakana ga arimasu ka",0],["我要定食","定食をお願いします","Teishoku o onegai shimasu",0],["只收現金嗎","現金のみですか","Genkin nomi desu ka",0]]],
+ ["伊根灣 港邊|伊根鰤",[["伊根鰤魚","伊根ブリ","Ine buri"],["海鮮串燒","海鮮串焼き","Kaisen kushiyaki"],["這是什麼魚","これは何の魚ですか","Kore wa nan no sakana desu ka",0]]],
+ ["はしだて|橋立物產",[["蟹飯","蟹めし","Kani meshi"],["蟹壽司","蟹寿司","Kani zushi"],["松葉蟹","松葉ガニ","Matsubagani"],["有蟹肉便當嗎","蟹弁当はありますか","Kani bentō wa arimasu ka",0],["請幫我加熱","温めてもらえますか","Atatamete moraemasu ka",0],["這個請給我 5 個","これを5つください","Kore o itsutsu kudasai",0]]],
+ ["天橋立.{0,6}海鮮丼|天橋立山腳",[["海鮮丼","海鮮丼","Kaisen-don"],["牡蠣","牡蠣","Kaki"],["螃蟹料理","カニ料理","Kani ryōri"],["我們要 5 份海鮮丼","海鮮丼を5つお願いします","Kaisen-don o itsutsu onegai shimasu",0],["牡蠣可以烤嗎","焼き牡蠣にできますか","Yaki-gaki ni dekimasu ka",0],["今天有螃蟹嗎","今日はカニはありますか","Kyō wa kani wa arimasu ka",0]]],
+ ["美山",[["搗麻糬","餅つき","Mochitsuki",0],["紅豆湯麻糬","ぜんざい","Zenzai"],["請給我 5 碗","ぜんざいを5つお願いします","Zenzai o itsutsu onegai shimasu",0],["搗麻糬幾點開始","餅つきは何時からですか","Mochitsuki wa nanji kara desu ka",0]]],
+ ["いとおかし",[["極厚銀鮭定食","極厚銀鮭定食","Gokuatsu gin-zake teishoku"],["砂鍋飯","土鍋ご飯","Donabe gohan"],["炭火燒","炭火焼き","Sumibi yaki"],
+  ["我們要 5 份","極厚銀鮭定食を5つお願いします","Gokuatsu gin-zake teishoku o itsutsu onegai shimasu",0],["飯可以續嗎","ご飯のおかわりはできますか","Gohan no okawari wa dekimasu ka",0],["大概要等多久","どのくらいかかりますか","Dono kurai kakarimasu ka",0]]],
+ ["炙餅|あぶり餅",[["炙餅","あぶり餅","Aburi mochi"],["一人份","一人前","Ichinin-mae"],["5 人份","5人前お願いします","Gonin-mae onegai shimasu",0],["在這裡吃","ここで食べます","Koko de tabemasu",0]]],
+ ["Sarasa|さらさ",[["焦糖起司蛋糕","キャラメルチーズケーキ","Kyarameru chīzukēki"],["熱咖啡","ホットコーヒーをお願いします","Hotto kōhī o onegai shimasu",0],["蛋糕加飲料套餐","ケーキとドリンクのセットでお願いします","Kēki to dorinku no setto de onegai shimasu",0]]],
+ ["Francois|フランソア",[["蛋糕套餐","ケーキセット","Kēki setto"],["檸檬塔","レモンタルト","Remon taruto"],["飲料選熱咖啡","ドリンクはホットコーヒーで","Dorinku wa hotto kōhī de",0]]],
+ ["大德寺之後",[["拿鐵","カフェラテ","Kafe rate"],["蛋糕","ケーキ","Kēki"],["抹茶拿鐵","抹茶ラテ","Matcha rate"],["今天的蛋糕是什麼","今日のケーキは何ですか","Kyō no kēki wa nan desu ka",0],["熱的","ホットでお願いします","Hotto de onegai shimasu",0],["冰的","アイスでお願いします","Aisu de onegai shimasu",0]]],
+ ["壽喜燒|京都五天五",[["壽喜燒","すき焼き","Sukiyaki"],["『並』和牛","並の和牛","Nami no wagyū"],["『上』和牛沙朗","上の和牛サーロイン","Jō no wagyū sāroin"],["『特上』神戶牛","特上の神戸牛","Tokujō no Kōbe-gyū"],
+  ["5 位，『並』各一份","「並」を5名分お願いします","Nami o gomei-bun onegai shimasu",0],["可以幫我們煮嗎","作っていただけますか","Tsukutte itadakemasu ka",0],["請給我生蛋","溶き卵をください","Tokitamago o kudasai",0],["請再加牛肉","お肉の追加をお願いします","Oniku no tsuika o onegai shimasu",0]]],
+ ["neel",[["厚切炸豬排三明治","厚切りカツサンド","Atsugiri katsu sando"],["可麗餅","クレープ","Kurēpu"],["抹茶拿鐵","抹茶ラテ","Matcha rate"],["兩個人分一份","二人でシェアしたいです","Futari de shea shitai desu",0],["請給我小盤子","取り皿をください","Torizara o kudasai",0]]],
+ ["OSA COFFEE",[["布丁","プリン","Purin"],["咖啡拿鐵","カフェラテ","Kafe rate"],["抹茶拿鐵","抹茶ラテ","Matcha rate"],["布丁加冰淇淋","プリンにアイスをのせてください","Purin ni aisu o nosete kudasai",0]]],
+ ["Takoman|たこ萬",[["關東煮","おでん","Oden"],["白蘿蔔","大根","Daikon"],["蒟蒻","こんにゃく","Konnyaku"],["牛筋","牛すじ","Gyūsuji"],["章魚燒","たこ焼き","Takoyaki"],
+  ["章魚燒 8 顆","たこ焼きを8個お願いします","Takoyaki o hakko onegai shimasu",0],["白蘿蔔和牛筋各 2 個","大根と牛すじを2つずつお願いします","Daikon to gyūsuji o futatsu zutsu onegai shimasu",0],["請給我黃芥末","からしをください","Karashi o kudasai",0]]],
+ ["Kagawa|讃岐",[["咖哩烏龍麵","カレーうどん","Karē udon"],["肉烏龍麵","肉うどん","Niku udon"],["咖哩烏龍 2 碗、肉烏龍 3 碗","カレーうどんを2つ、肉うどんを3つお願いします","Karē udon o futatsu, niku udon o mittsu onegai shimasu",0],["大碗","大盛りでお願いします","Ōmori de onegai shimasu",0]]],
+ ["大阪とんかつ|道頓堀本店",[["厚切豬排蓋飯","厚切りかつ丼","Atsugiri katsudon"],["豬排","とんかつ","Tonkatsu"],["特上","特上","Tokujō"],["特上 5 份","特上を5つお願いします","Tokujō o itsutsu onegai shimasu",0],["普通份量","普通盛りでお願いします","Futsū-mori de onegai shimasu",0]]],
+ ["だるま|串かつ",[["串炸","串かつ","Kushikatsu"],["燉內臟（どて焼き）","どて焼き","Dote-yaki"],["禁止二次沾醬","ソース二度付け禁止","Sōsu nidozuke kinshi",0],
+  ["請老闆搭配（各 5 串）","おまかせで串かつをお願いします","Omakase de kushikatsu o onegai shimasu",0],["請給我高麗菜","キャベツをください","Kyabetsu o kudasai",0],["我想追加","追加をお願いします","Tsuika o onegai shimasu",0]]],
+ ["千房",[["大阪燒","お好み焼き","Okonomiyaki"],["豚平燒","とんぺい焼き","Tonpei-yaki"],["鐵板牛排","ステーキ","Sutēki"],["招牌道頓堀燒","道頓堀焼きをお願いします","Dōtonbori-yaki o onegai shimasu",0],["可以幫我們烤嗎","焼いてもらえますか","Yaite moraemasu ka",0],["不要美乃滋","マヨネーズなしでお願いします","Mayonēzu nashi de onegai shimasu",0]]],
+ ["京都車站附近拉麵|拉麵｜京都車站",[["拉麵","ラーメン","Rāmen"],["沾麵","つけ麺","Tsukemen"],["加麵","替え玉","Kaedama"],["叉燒","チャーシュー","Chāshū"],
+  ["麵硬一點","麺かために","Men katame ni",0],["不要蔥","ねぎ抜きでお願いします","Negi nuki de onegai shimasu",0],["請教我怎麼用餐券機","食券の買い方を教えてください","Shokken no kaikata o oshiete kudasai",0]]],
+ ["關西機場.{0,12}餐廳",[["拉麵","ラーメン","Rāmen"],["咖哩","カレー","Karē"],["丼飯","丼","Donburi"],["我要套餐","セットでお願いします","Setto de onegai shimasu",0],["可以刷卡嗎","クレジットカードは使えますか","Kurejitto kādo wa tsukaemasu ka",0],["最後點餐是幾點","ラストオーダーは何時ですか","Rasuto ōdā wa nanji desu ka",0]]]
 ].map(x=>({re:new RegExp(x[0],"i"),it:x[1]}));
 function jpFoodHTML(text){
   const m=JF.filter(x=>x.re.test(text));if(!m.length)return"";
-  const seen=new Set(),L=[];
-  m.forEach(x=>x.it.forEach(a=>{if(!seen.has(a[1])){seen.add(a[1]);L.push(a)}}));
-  return '<details class="jpf"><summary>🇯🇵 菜名日文・點餐發音</summary><p class="pbn">按喇叭會唸「菜名＋をお願いします（我要點這個）」。</p>'+L.map(a=>phHTML(a,1)).join('')+'</details>';
+  const seen=new Set(),D=[],S=[];
+  m.forEach(x=>x.it.forEach(a=>{if(seen.has(a[1]))return;seen.add(a[1]);(a[3]===0?S:D).push(a)}));
+  return '<details class="jpf" open><summary>🇯🇵 日文點餐｜推薦餐點</summary>'+
+   '<p class="pbn">按喇叭聽發音。餐點會自動接上「をお願いします（我要點）」。數量：2つ ふたつ・3つ みっつ・4つ よっつ・5つ いつつ</p>'+
+   (D.length?'<p class="sub">推薦餐點</p>'+D.map(a=>phHTML(a,1)).join(''):'')+
+   (S.length?'<p class="sub">我可能會說的</p>'+S.map(a=>phHTML(a)).join(''):'')+'</details>';
+}
+function jpTeaserHTML(text){
+  const m=JF.filter(x=>x.re.test(text));if(!m.length)return"";
+  const seen=new Set(),D=[];
+  m.forEach(x=>x.it.forEach(a=>{if(!seen.has(a[1])&&a[3]!==0){seen.add(a[1]);D.push(a)}}));
+  if(!D.length)return"";
+  return '<div class="jpt"><p class="jt">🇯🇵 日文點餐｜推薦餐點</p>'+D.slice(0,2).map(a=>phHTML(a,1)).join('')+'</div>';
 }
 function itFoodText(it){
   const r=(it.rows||[]).filter(x=>/推薦|附近/.test(x[0])).map(x=>x[1]).join(" ");
@@ -1580,7 +1662,7 @@ function ovHTML(){
    '<div class="card"><h3 style="font-size:18px">目前進度</h3>'+
    '<p style="margin:6px 0 4px">行前清單 '+st.d+' / '+st.t+' 項（'+st.p+'%）</p><div class="prog"><i style="width:'+st.p+'%"></i></div>'+
    '<div class="acts"><button class="btn" data-nav="list">看行前清單</button><button class="btn" data-nav="daily">看每日行程</button></div></div>'+
-   pbHTML()+'<p class="foot">資料皆存在這支手機的瀏覽器裡，換手機或清除瀏覽資料會消失，也不會與同行者同步。可到「住宿速查」最下方匯出備份。</p>'+backBtn();
+   worshipHomeHTML()+pbHTML()+'<p class="foot">資料皆存在這支手機的瀏覽器裡，換手機或清除瀏覽資料會消失，也不會與同行者同步。可到「住宿速查」最下方匯出備份。</p>'+backBtn();
 }
 
 /* ---------- 每日行程 ---------- */
@@ -1738,13 +1820,14 @@ function tagsOf(it,extra){
   return (it.must?'<span class="tg must">必去</span>':'')+(it.tbc?'<span class="tg tbc">待確認</span>':'')+(it.mid?'<span class="tg mid">跨午夜</span>':'')+(it.awardLabel?'<span class="tg award">'+it.awardLabel+'</span>':'')+(extra||'');
 }
 function itHTML(it,i,orig){
-  const rows=it.rows||[],links=it.links||[],longD=it.d&&_plain(it.d).length>64,jf=jpFoodHTML(itFoodText(it)),fold=rows.length>0||links.length>0||longD||!!jf,open=!!EXP[it.id];
+  const rows=it.rows||[],links=it.links||[],longD=it.d&&_plain(it.d).length>64,jf=jpFoodHTML(itFoodText(it)),wsF=worshipFull(it.id),fold=rows.length>0||links.length>0||longD||!!jf||!!wsF,open=!!EXP[it.id];
   return '<div class="it '+it.k+' pop'+(fold?' fold':'')+(fold&&open?' open':'')+'" id="c-'+it.id+'" style="--i:'+i+'">'+
    '<div class="top"><span class="time">'+it.t+'</span><span class="kind">'+(KIND[it.k]||"安排")+'</span>'+tagsOf(it,orig?'<span class="tg ex">雨／雪替代</span>':'')+'</div>'+
    (orig?'<div class="orig">原：'+orig+'</div>':'')+
    '<h3>'+it.n+'</h3>'+(it.stay?'<div class="stay">⏱ 預計停留 '+it.stay+'</div>':'')+
    (it.d?(fold&&longD?'<p class="d"><span class="d-s">'+_plain(it.d)+'</span><span class="d-f">'+fmtP(it.d)+'</span></p>':'<p class="d">'+fmtP(it.d)+'</p>'):'')+
-   ((rows.length||links.length||jf)?'<div class="more">'+rows.map(r=>'<div class="row"><b>'+r[0]+(r[2]==='pick'?' '+PICK_ICON:'')+'</b><span>'+rowVal(r[0],r[1])+'</span></div>').join('')+(links.length?'<div class="row"><b>官方資訊</b><span><ul class="bl">'+links.map(l=>'<li><a class="olink" target="_blank" rel="noopener" href="'+l.u+'">'+l.t+' ↗</a></li>').join('')+'</ul></span></div>':'')+jf+'</div>':'')+
+   (it.k==='food'?jpTeaserHTML(itFoodText(it)):'')+worshipTeaser(it.id)+
+   ((rows.length||links.length||jf||wsF)?'<div class="more">'+rows.map(r=>'<div class="row"><b>'+r[0]+(r[2]==='pick'?' '+PICK_ICON:'')+'</b><span>'+rowVal(r[0],r[1])+'</span></div>').join('')+(links.length?'<div class="row"><b>官方資訊</b><span><ul class="bl">'+links.map(l=>'<li><a class="olink" target="_blank" rel="noopener" href="'+l.u+'">'+l.t+' ↗</a></li>').join('')+'</ul></span></div>':'')+wsF+jf+'</div>':'')+
    '<div class="acts">'+
    (it.map?'<a class="btn" target="_blank" rel="noopener" href="'+mapUrl(it.map)+'">'+IC.map+' 地圖</a>':'')+
    (it.k!=="air"&&!it.nonav?jpBtn(it.n,it.map,it.jp):'')+
@@ -2096,6 +2179,7 @@ const EI=(()=>{
    pin:['<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.2"/>','a'],
    sos:['<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6"/><path d="M6 6l3.4 3.4M18 6l-3.4 3.4M6 18l3.4-3.4M18 18l-3.4-3.4"/>','a'],
    jp:['<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="12" cy="12" r="3.6"/>','a'],
+   temple:['<path d="M12 2.8v3M8.5 8.5h7l-1.6-2.7h-3.8zM6.5 13h11l-2-4.5h-7zM5 18h14l-2.5-5h-9zM7 18v3M17 18v3M12 18v3"/>','a'],
    cup:['<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M11.5 3.5v2.5"/>','a'],
    sake:['<path d="M10 3.5h4M10.5 3.5v4l-2 3v9.5h7v-9.5l-2-3v-4M8.5 14h7"/>','a'],
    sushi:['<path d="M4.5 14.5h15v3a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/><path d="M5.5 14.5c1-4 4-6.5 6.5-6.5s5.5 2.5 6.5 6.5"/>','a'],
@@ -2104,7 +2188,7 @@ const EI=(()=>{
    fry:['<path d="M5 15c0-5 4-9 9-9a5 5 0 0 1 5 5c0 5-4 9-9 9a5 5 0 0 1-5-5z"/><path d="M9 14l5-5M11 17.5l5-5"/>','a'],
    warn:['<path d="M12 4L21 19.5H3z"/><path d="M12 10v4.5M12 17.2v.01"/>','gold']
   };
-  const M={"🚶":"walk","🚇":"subway","🚃":"train","🚆":"train","🚄":"shin","🚌":"bus","🚕":"taxi","☀":"sun","🌤":"part","⛅":"part","☁":"cloud","🌧":"rain","🌦":"rain","🌨":"snow","⛈":"storm","🌫":"fog","☔":"umb","⏱":"timer","💴":"yen","📌":"seal","✅":"check","👋":"wave","🍜":"bowl","🛍":"bag","⛩":"torii","🔢":"num","🗣":"talk","😴":"moon","🎉":"spark","📝":"memo","🗓":"cal","📍":"pin","⚠":"warn","🆘":"sos","☕":"cup","🍶":"sake","🍣":"sushi","🍢":"skew","🥩":"meat","🍤":"fry","🇯🇵":"jp"};
+  const M={"🚶":"walk","🚇":"subway","🚃":"train","🚆":"train","🚄":"shin","🚌":"bus","🚕":"taxi","☀":"sun","🌤":"part","⛅":"part","☁":"cloud","🌧":"rain","🌦":"rain","🌨":"snow","⛈":"storm","🌫":"fog","☔":"umb","⏱":"timer","💴":"yen","📌":"seal","✅":"check","👋":"wave","🍜":"bowl","🛍":"bag","⛩":"torii","🔢":"num","🗣":"talk","😴":"moon","🎉":"spark","📝":"memo","🗓":"cal","📍":"pin","⚠":"warn","🆘":"sos","☕":"cup","🛕":"temple","🍶":"sake","🍣":"sushi","🍢":"skew","🥩":"meat","🍤":"fry","🇯🇵":"jp"};
   const re=/(\p{Extended_Pictographic})️?|(\u{1F1EF}\u{1F1F5})/gu;
   const svg=k=>{const d=D[k];return '<i class="ei '+d[1]+'" aria-hidden="true"><svg viewBox="0 0 24 24">'+d[0]+'</svg></i>'};
   const SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,TITLE:1,INPUT:1};
