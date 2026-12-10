@@ -600,6 +600,18 @@ html[data-theme=dark] .stitle+p.d{background:rgba(255,255,255,.06);border-color:
 .ei.mt{color:var(--matcha)}
 html[data-theme=dark] .ei.cl{color:#9FB6D3}
 html[data-theme=dark] .ei.sn{color:#7FB9D6}
+body{line-break:strict;word-break:auto-phrase}
+p,li,.ln,.rt,small,.d,.ja,.zh{text-wrap:pretty}
+h1,h2,h3,.stitle,.opt-title,.tg{text-wrap:balance}
+summary{text-wrap:pretty}
+b.nw,strong.nw{white-space:nowrap}
+.btn{white-space:nowrap}
+.pbn{font-size:14px;opacity:.7;margin:2px 0 4px;line-height:1.6}
+.ph .wo{font-weight:500;opacity:.6;margin-left:.15em;white-space:nowrap}
+.ph .ja .wo{font-size:.8em}
+.acc summary{display:block;position:relative;padding-right:46px}
+.acc summary::after{float:none;position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+.ph .ja{word-break:normal;overflow-wrap:break-word;text-wrap:pretty}
 /* theme toggle */
 .wrap{position:relative}
 .thm{position:absolute;top:18px;right:20px;z-index:30;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.45);color:#1E2B3F;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 6px 16px -6px rgba(30,43,63,.4)}
@@ -1432,13 +1444,47 @@ const PB=[
  ["👋 打招呼",[
   ["你好（白天）","こんにちは","Konnichiwa"],["早安","おはようございます","Ohayō gozaimasu"],["晚上好","こんばんは","Konbanwa"],
   ["謝謝","ありがとうございます","Arigatō gozaimasu"],["不好意思／對不起／請問","すみません","Sumimasen"],["初次見面，請多指教","はじめまして、よろしくお願いします","Hajimemashite, yoroshiku onegai shimasu"],["再見","さようなら","Sayōnara"]]],
- ["🍜 餐廳點餐",[
+ ["🍜 點餐基本",[
   ["我有訂位（5 位）","予約しています。5名です","Yoyaku shite imasu. Gomei desu"],["沒有訂位，5 位","予約していません。5名です","Yoyaku shite imasen. Gomei desu"],
-  ["請給我菜單","メニューをお願いします","Menyū o onegai shimasu"],["請給我這個","これをお願いします","Kore o onegai shimasu"],["請給我兩份這個","これを2つください","Kore o futatsu kudasai"],
-  ["請給我水","お水をください","Omizu o kudasai"],["有英文／中文菜單嗎","英語か中国語のメニューはありますか","Eigo ka Chūgokugo no menyū wa arimasu ka"],
+  ["請給我菜單","メニューをお願いします","Menyū o onegai shimasu"],["有英文／中文菜單嗎","英語か中国語のメニューはありますか","Eigo ka Chūgokugo no menyū wa arimasu ka"],
+  ["有什麼推薦的嗎","おすすめは何ですか","Osusume wa nan desu ka"],["請給我這個","これをお願いします","Kore o onegai shimasu"],["請給我兩份這個","これを2つください","Kore o futatsu kudasai"],
+  ["我要跟那桌一樣的","あちらと同じものをお願いします","Achira to onaji mono o onegai shimasu"],["我們 5 個人都點定食","定食を5つお願いします","Teishoku o itsutsu onegai shimasu"],
+  ["請給我水","お水をください","Omizu o kudasai"],["我想追加點餐","すみません、追加をお願いします","Sumimasen, tsuika o onegai shimasu"],
   ["我對○○過敏（例：蛋）","卵アレルギーがあります","Tamago arerugī ga arimasu"],["不能吃牛肉","牛肉が食べられません","Gyūniku ga taberaremasen"],
   ["開動了","いただきます","Itadakimasu"],["好吃","おいしいです","Oishii desu"],["我吃飽了，謝謝招待","ごちそうさまでした","Gochisōsama deshita"],
   ["請結帳","お会計をお願いします","Okaikei o onegai shimasu"],["可以刷卡嗎","クレジットカードは使えますか","Kurejitto kādo wa tsukaemasu ka"],["請分開結帳","別々でお願いします","Betsubetsu de onegai shimasu"],["外帶","持ち帰りでお願いします","Mochikaeri de onegai shimasu"]]],
+ ["🍤 豬排・天丼・定食",[
+  ["我要豬排定食","とんかつ定食をお願いします","Tonkatsu teishoku o onegai shimasu"],["里肌（豬排）","ロース","Rōsu"],["腰內肉（比較瘦）","ヒレ","Hire"],
+  ["我要厚切的","厚切りでお願いします","Atsugiri de onegai shimasu"],["我要蝦天丼","えび天丼をお願いします","Ebi tendon o onegai shimasu"],["我要薑燒豬肉定食","豚の生姜焼き定食をお願いします","Buta no shōgayaki teishoku o onegai shimasu"],
+  ["請問推薦怎麼吃（鹽／醬）","おすすめの食べ方を教えてください","Osusume no tabekata o oshiete kudasai"],["請給我柚子醋","柚子ポン酢をください","Yuzu ponzu o kudasai"],
+  ["飯可以續嗎","ご飯はおかわりできますか","Gohan wa okawari dekimasu ka"],["飯少一點","ご飯少なめでお願いします","Gohan sukuname de onegai shimasu"],["飯大碗","ご飯大盛りでお願いします","Gohan ōmori de onegai shimasu"],
+  ["我要生蛋拌飯","卵かけご飯をお願いします","Tamago kake gohan o onegai shimasu"]],"天のめし・わだ福・Mame寅・大阪とんかつ"],
+ ["🥩 壽喜燒・燒肉",[
+  ["請問怎麼吃（煮／烤）","食べ方を教えてください","Tabekata o oshiete kudasai"],["可以幫我們煮嗎","作っていただけますか","Tsukutte itadakemasu ka"],["請給我生蛋（沾醬）","溶き卵をください","Tokitamago o kudasai"],
+  ["請再加肉","お肉を追加でお願いします","Oniku o tsuika de onegai shimasu"],["請再加蔬菜","野菜を追加でお願いします","Yasai o tsuika de onegai shimasu"],["請烤熟一點","よく焼いてください","Yoku yaite kudasai"],
+  ["這是什麼肉","これは何の肉ですか","Kore wa nan no niku desu ka"],["請給我白飯","ご飯をください","Gohan o kudasai"]],"壽喜燒・やぶ（燒肉）"],
+ ["🍶 炭火居酒屋・飲料",[
+  ["先來杯生啤酒","とりあえず生ビールをお願いします","Toriaezu nama bīru o onegai shimasu"],["乾杯","乾杯","Kanpai"],["無限暢飲有包含嗎","飲み放題は含まれていますか","Nomihōdai wa fukumarete imasu ka"],
+  ["最後點餐是幾點","ラストオーダーは何時ですか","Rasuto ōdā wa nanji desu ka"],["再來一杯一樣的","同じものをもう一杯お願いします","Onaji mono o mō ippai onegai shimasu"],
+  ["請給我烏龍茶","ウーロン茶をください","Ūron-cha o kudasai"],["有無酒精飲料嗎","ノンアルコールはありますか","Non'arukōru wa arimasu ka"],
+  ["有推薦的日本酒嗎","おすすめの日本酒はありますか","Osusume no nihonshu wa arimasu ka"],["這是附的小菜嗎","これはお通しですか","Kore wa otōshi desu ka"]],"Sumi Roman（炭火＋飲み放題）"],
+ ["🍜 拉麵・烏龍・蕎麥",[
+  ["我要拉麵","ラーメンをお願いします","Rāmen o onegai shimasu"],["我要沾麵","つけ麺をお願いします","Tsukemen o onegai shimasu"],["我要咖哩烏龍麵","カレーうどんをお願いします","Karē udon o onegai shimasu"],["我要鴨蕎麥麵","鴨そばをお願いします","Kamo soba o onegai shimasu"],
+  ["麵硬一點","麺かために","Men katame ni"],["加麵","替え玉をお願いします","Kaedama o onegai shimasu"],["不要蔥","ねぎ抜きでお願いします","Negi nuki de onegai shimasu"],
+  ["大碗","大盛りでお願いします","Ōmori de onegai shimasu"],["叉燒加量","チャーシュー追加でお願いします","Chāshū tsuika de onegai shimasu"],["沾麵請幫我加湯","スープ割りをお願いします","Sūpu wari o onegai shimasu"],
+  ["請教我怎麼用餐券機","食券の買い方を教えてください","Shokken no kaikata o oshiete kudasai"]],"京都站拉麵・讃岐烏龍・Gion Duck"],
+ ["🍣 海鮮・壽司・蟹",[
+  ["今天推薦的是什麼","今日のおすすめは何ですか","Kyō no osusume wa nan desu ka"],["我要海鮮丼","海鮮丼をお願いします","Kaisen-don o onegai shimasu"],["請給我當季的魚","旬の魚をお願いします","Shun no sakana o onegai shimasu"],
+  ["我要鰤魚（伊根名產）","ブリをお願いします","Buri o onegai shimasu"],["我要烤牡蠣","焼き牡蠣をお願いします","Yaki-gaki o onegai shimasu"],["這是什麼魚","これは何の魚ですか","Kore wa nan no sakana desu ka"],
+  ["我不敢吃生的","生ものは苦手です","Namamono wa nigate desu"],["不要加芥末","わさび抜きでお願いします","Wasabi nuki de onegai shimasu"],["請給我醬油","醤油をください","Shōyu o kudasai"],["螃蟹怎麼算錢","カニはいくらですか","Kani wa ikura desu ka"]],"いきいき・伊根・天橋立"],
+ ["🍢 大阪小吃",[
+  ["串炸請老闆搭配（隨意）","おまかせで串かつをお願いします","Omakase de kushikatsu o onegai shimasu"],["不能二次沾醬對吧","ソースの二度付けは禁止ですよね","Sōsu no nidozuke wa kinshi desu yo ne"],["請給我高麗菜","キャベツをください","Kyabetsu o kudasai"],
+  ["我要豬肉大阪燒","豚玉をお願いします","Butatama o onegai shimasu"],["我要綜合大阪燒","ミックスをお願いします","Mikkusu o onegai shimasu"],["可以幫我們烤嗎","焼いてもらえますか","Yaite moraemasu ka"],["不要美乃滋","マヨネーズなしでお願いします","Mayonēzu nashi de onegai shimasu"],
+  ["章魚燒 8 顆","たこ焼きを8個お願いします","Takoyaki o hakko onegai shimasu"],["請給我白蘿蔔和牛筋（關東煮）","大根と牛すじをください","Daikon to gyūsuji o kudasai"]],"だるま・千房・Takoman"],
+ ["☕ 咖啡・甜點・抹茶",[
+  ["熱拿鐵","ホットのカフェラテをください","Hotto no kafe rate o kudasai"],["冰拿鐵","アイスのカフェラテをください","Aisu no kafe rate o kudasai"],["抹茶拿鐵","抹茶ラテをお願いします","Matcha rate o onegai shimasu"],
+  ["我要抹茶聖代","抹茶パフェをお願いします","Matcha pafe o onegai shimasu"],["我要蛋糕套餐","ケーキセットでお願いします","Kēki setto de onegai shimasu"],["飲料選熱咖啡","ドリンクはホットコーヒーで","Dorinku wa hotto kōhī de"],
+  ["可以看一下櫥窗嗎","ショーケースを見てもいいですか","Shōkēsu o mite mo ii desu ka"],["甜度少一點","甘さ控えめでお願いします","Amasa hikaeme de onegai shimasu"],["內用","店内でお願いします","Tennai de onegai shimasu"],["要先付款嗎","先払いですか","Saki-barai desu ka"]],"Smart Coffee・辻利・Sarasa・Francois・OSA 等"],
  ["🛍 購物・退稅",[
   ["多少錢","いくらですか","Ikura desu ka"],["可以免稅嗎","免税できますか","Menzei dekimasu ka"],["可以試穿嗎","試着してもいいですか","Shichaku shite mo ii desu ka"],
   ["有其他尺寸嗎","他のサイズはありますか","Hoka no saizu wa arimasu ka"],["請給我袋子","袋をください","Fukuro o kudasai"],["我再看看","ちょっと見ているだけです","Chotto mite iru dake desu"]]],
@@ -1456,12 +1502,12 @@ const PB=[
   ["1 個","ひとつ","Hitotsu"],["2 個","ふたつ","Futatsu"],["3 個","みっつ","Mittsu"],["4 個","よっつ","Yottsu"],["5 個","いつつ","Itsutsu"],["5 位客人","5名","Gomei"]]]
 ];
 const SAY_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><path class="w1" d="M15.2 9.3a4 4 0 0 1 0 5.4"/><path class="w2" d="M17.9 6.8a7.6 7.6 0 0 1 0 10.4"/></svg>';
-const phHTML=a=>'<div class="ph"><div><div class="zh">'+a[0]+'</div><div class="ja" lang="ja">'+a[1]+'</div><div class="ro">'+a[2]+'</div></div>'+
-  '<button class="say" type="button" data-say="'+esc(a[1])+'" aria-label="播放日文發音：'+esc(a[0])+'">'+SAY_IC+'</button></div>';
+const phHTML=(a,od)=>{const ok=od&&a[3]!==0;return '<div class="ph"><div><div class="zh">'+a[0]+'</div><div class="ja" lang="ja">'+a[1]+(ok?'<span class="wo">をお願いします</span>':'')+'</div><div class="ro">'+a[2]+(ok?' <span class="wo">o onegai shimasu</span>':'')+'</div></div>'+
+  '<button class="say" type="button" data-say="'+esc(a[1]+(ok?'をお願いします':''))+'" aria-label="播放日文發音：'+esc(a[0])+'">'+SAY_IC+'</button></div>'};
 function pbHTML(){
   return '<div class="card pb"><h3 style="font-size:18px">🗣 常用日文</h3>'+
    '<p class="pbnote">中日對照＋羅馬拼音（英文發音）。按喇叭圖示會用手機內建的日文語音朗讀；沒有聲音時，請確認手機未開靜音，且已安裝日文語音。</p>'+
-   PB.map((c,i)=>'<details'+(i===1?' open':'')+'><summary>'+c[0]+'</summary>'+c[1].map(phHTML).join('')+'</details>').join('')+'</div>';
+   PB.map((c,i)=>'<details'+(i===1?' open':'')+'><summary>'+c[0]+'</summary>'+(c[2]?'<p class="pbn">對應餐廳：'+c[2]+'</p>':'')+c[1].map(a=>phHTML(a)).join('')+'</details>').join('')+'</div>';
 }
 /* 菜名：key=比對店名／文字的正規表示式 */
 const JF=[
@@ -1483,7 +1529,7 @@ const JF=[
  ["伊根灣 港邊|伊根鰤",[["伊根鰤魚","伊根ブリ","Ine buri"],["海鮮串燒","海鮮串焼き","Kaisen kushiyaki"]]],
  ["はしだて|橋立物產",[["蟹飯","蟹めし","Kani meshi"],["蟹壽司","蟹寿司","Kani zushi"],["松葉蟹","松葉ガニ","Matsubagani"]]],
  ["天橋立.{0,6}海鮮丼|天橋立山腳",[["海鮮丼","海鮮丼","Kaisen-don"],["牡蠣","牡蠣","Kaki"],["螃蟹料理","カニ料理","Kani ryōri"]]],
- ["美山",[["搗麻糬","餅つき","Mochitsuki"],["紅豆湯麻糬","ぜんざい","Zenzai"]]],
+ ["美山",[["搗麻糬","餅つき","Mochitsuki",0],["紅豆湯麻糬","ぜんざい","Zenzai"]]],
  ["いとおかし",[["極厚銀鮭定食","極厚銀鮭定食","Gokuatsu gin-zake teishoku"],["砂鍋飯","土鍋ご飯","Donabe gohan"],["炭火燒","炭火焼き","Sumibi yaki"]]],
  ["炙餅|あぶり餅",[["炙餅","あぶり餅","Aburi mochi"],["一人份","一人前","Ichinin-mae"]]],
  ["Sarasa|さらさ",[["焦糖起司蛋糕","キャラメルチーズケーキ","Kyarameru chīzukēki"]]],
@@ -1494,7 +1540,7 @@ const JF=[
  ["Takoman|たこ萬",[["關東煮","おでん","Oden"],["白蘿蔔","大根","Daikon"],["蒟蒻","こんにゃく","Konnyaku"],["牛筋","牛すじ","Gyūsuji"],["章魚燒","たこ焼き","Takoyaki"]]],
  ["Kagawa|讃岐",[["咖哩烏龍麵","カレーうどん","Karē udon"],["肉烏龍麵","肉うどん","Niku udon"]]],
  ["大阪とんかつ|道頓堀本店",[["厚切豬排蓋飯","厚切りかつ丼","Atsugiri katsudon"],["豬排","とんかつ","Tonkatsu"]]],
- ["だるま|串かつ",[["串炸","串かつ","Kushikatsu"],["燉內臟（どて焼き）","どて焼き","Dote-yaki"],["禁止二次沾醬","ソース二度付け禁止","Sōsu nidozuke kinshi"]]],
+ ["だるま|串かつ",[["串炸","串かつ","Kushikatsu"],["燉內臟（どて焼き）","どて焼き","Dote-yaki"],["禁止二次沾醬","ソース二度付け禁止","Sōsu nidozuke kinshi",0]]],
  ["千房",[["大阪燒","お好み焼き","Okonomiyaki"],["豚平燒","とんぺい焼き","Tonpei-yaki"],["牛排","ステーキ","Sutēki"]]],
  ["京都車站附近拉麵",[["拉麵","ラーメン","Rāmen"],["沾麵","つけ麺","Tsukemen"],["加麵","替え玉","Kaedama"],["叉燒","チャーシュー","Chāshū"]]],
  ["關西機場.{0,12}餐廳",[["拉麵","ラーメン","Rāmen"],["咖哩","カレー","Karē"],["丼飯","丼","Donburi"]]]
@@ -1503,7 +1549,7 @@ function jpFoodHTML(text){
   const m=JF.filter(x=>x.re.test(text));if(!m.length)return"";
   const seen=new Set(),L=[];
   m.forEach(x=>x.it.forEach(a=>{if(!seen.has(a[1])){seen.add(a[1]);L.push(a)}}));
-  return '<details class="jpf"><summary>🇯🇵 菜名日文・點餐發音</summary>'+L.map(phHTML).join('')+'</details>';
+  return '<details class="jpf"><summary>🇯🇵 菜名日文・點餐發音</summary><p class="pbn">按喇叭會唸「菜名＋をお願いします（我要點這個）」。</p>'+L.map(a=>phHTML(a,1)).join('')+'</details>';
 }
 function itFoodText(it){
   const r=(it.rows||[]).filter(x=>/推薦|附近/.test(x[0])).map(x=>x[1]).join(" ");
@@ -2048,10 +2094,18 @@ const EI=(()=>{
    memo:['<path d="M6 3.5h9l4 4v13H6z"/><path d="M15 3.5v4h4M9 12h7M9 15.5h7"/>','a'],
    cal:['<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8.5 14h3"/>','a'],
    pin:['<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.2"/>','a'],
+   sos:['<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6"/><path d="M6 6l3.4 3.4M18 6l-3.4 3.4M6 18l3.4-3.4M18 18l-3.4-3.4"/>','a'],
+   jp:['<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="12" cy="12" r="3.6"/>','a'],
+   cup:['<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M11.5 3.5v2.5"/>','a'],
+   sake:['<path d="M10 3.5h4M10.5 3.5v4l-2 3v9.5h7v-9.5l-2-3v-4M8.5 14h7"/>','a'],
+   sushi:['<path d="M4.5 14.5h15v3a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2z"/><path d="M5.5 14.5c1-4 4-6.5 6.5-6.5s5.5 2.5 6.5 6.5"/>','a'],
+   skew:['<path d="M4.5 19.5L19.5 4.5"/><circle cx="9.5" cy="14.5" r="2.1"/><circle cx="13" cy="11" r="2.1"/><circle cx="16.5" cy="7.5" r="2.1"/>','a'],
+   meat:['<path d="M6 8c2-3 7-4 11-1.5s3 8-1 10.5-9 2-10.5-2S4 10 6 8z"/><circle cx="13.5" cy="11.5" r="1.8"/>','a'],
+   fry:['<path d="M5 15c0-5 4-9 9-9a5 5 0 0 1 5 5c0 5-4 9-9 9a5 5 0 0 1-5-5z"/><path d="M9 14l5-5M11 17.5l5-5"/>','a'],
    warn:['<path d="M12 4L21 19.5H3z"/><path d="M12 10v4.5M12 17.2v.01"/>','gold']
   };
-  const M={"🚶":"walk","🚇":"subway","🚃":"train","🚆":"train","🚄":"shin","🚌":"bus","🚕":"taxi","☀":"sun","🌤":"part","⛅":"part","☁":"cloud","🌧":"rain","🌦":"rain","🌨":"snow","⛈":"storm","🌫":"fog","☔":"umb","⏱":"timer","💴":"yen","📌":"seal","✅":"check","👋":"wave","🍜":"bowl","🛍":"bag","⛩":"torii","🔢":"num","🗣":"talk","😴":"moon","🎉":"spark","📝":"memo","🗓":"cal","📍":"pin","⚠":"warn"};
-  const re=/(\p{Extended_Pictographic})️?/gu;
+  const M={"🚶":"walk","🚇":"subway","🚃":"train","🚆":"train","🚄":"shin","🚌":"bus","🚕":"taxi","☀":"sun","🌤":"part","⛅":"part","☁":"cloud","🌧":"rain","🌦":"rain","🌨":"snow","⛈":"storm","🌫":"fog","☔":"umb","⏱":"timer","💴":"yen","📌":"seal","✅":"check","👋":"wave","🍜":"bowl","🛍":"bag","⛩":"torii","🔢":"num","🗣":"talk","😴":"moon","🎉":"spark","📝":"memo","🗓":"cal","📍":"pin","⚠":"warn","🆘":"sos","☕":"cup","🍶":"sake","🍣":"sushi","🍢":"skew","🥩":"meat","🍤":"fry","🇯🇵":"jp"};
+  const re=/(\p{Extended_Pictographic})️?|(\u{1F1EF}\u{1F1F5})/gu;
   const svg=k=>{const d=D[k];return '<i class="ei '+d[1]+'" aria-hidden="true"><svg viewBox="0 0 24 24">'+d[0]+'</svg></i>'};
   const SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,TITLE:1,INPUT:1};
   function run(root){
@@ -2061,7 +2115,7 @@ const EI=(()=>{
     const L=[];while(w.nextNode())L.push(w.currentNode);
     L.forEach(n=>{
       const t=n.nodeValue;let out="",last=0,hit=false;re.lastIndex=0;let m;
-      while((m=re.exec(t))){const k=M[m[1]];if(!k)continue;hit=true;
+      while((m=re.exec(t))){const k=M[m[1]||m[2]];if(!k)continue;hit=true;
         out+=t.slice(last,m.index).replace(/&/g,"&amp;").replace(/</g,"&lt;")+svg(k);last=m.index+m[0].length}
       if(!hit)return;
       out+=t.slice(last).replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -2069,8 +2123,20 @@ const EI=(()=>{
       n.parentNode.replaceChild(s,n);
     });
   }
+  /* 排版：避免孤字（末行只剩 1–2 字）、短粗體詞（站名等）不拆行 */
+  const WJ="\u2060",TAIL=/([^\x00-\x7F])([^\x00-\x7F])([^\x00-\x7F])([^\x00-\x7F])(\s*)$/;
+  function typo(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+      const p=n.parentNode;if(!p||SKIP[p.nodeName]||p.nodeName==="A"&&/^https?:/.test(p.textContent))return NodeFilter.FILTER_REJECT;
+      if(n.nextSibling&&!(n.nextSibling.nodeType===3&&!n.nextSibling.nodeValue.trim()))return NodeFilter.FILTER_REJECT;
+      const t=n.nodeValue;if(t.trim().length<8||t.indexOf(WJ)>-1)return NodeFilter.FILTER_REJECT;
+      return TAIL.test(t)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+    const L=[];while(w.nextNode())L.push(w.currentNode);
+    L.forEach(n=>{n.nodeValue=n.nodeValue.replace(TAIL,"$1"+WJ+"$2"+WJ+"$3"+WJ+"$4$5")});
+    root.querySelectorAll("b,strong").forEach(e=>{if(e.textContent.length<=13)e.classList.add("nw")});
+  }
   let raf=0;
-  const go=()=>{raf=0;run(document.body)};
+  const go=()=>{raf=0;run(document.body);typo(document.body)};
   new MutationObserver(()=>{if(!raf)raf=requestAnimationFrame(go)}).observe(document.body,{childList:true,subtree:true,characterData:true});
   go();
   return{run};
