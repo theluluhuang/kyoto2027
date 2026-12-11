@@ -632,6 +632,71 @@ html[data-theme=dark] .jpt{background:rgba(255,255,255,.06)}
 .wsd summary::after{content:"▾";margin-left:auto;padding-left:8px;opacity:.6}
 .wsd[open] summary::after{content:"▴"}
 html[data-theme=dark] .wst{background:rgba(255,255,255,.06)}
+/* helper+todo+fs */
+.fsb{position:absolute;top:18px;right:68px;z-index:30;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.45);color:#1E2B3F;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);font:700 16px/1 system-ui,sans-serif}
+html[data-fs="0"] .fsb,html:not([data-fs]) .fsb{font-size:14px}
+html[data-fs="1"] .fsb{font-size:17px}
+html[data-fs="2"] .fsb{font-size:20px}
+html[data-fs="1"] #content{zoom:1.1}
+html[data-fs="2"] #content{zoom:1.2}
+html[data-theme=dark] .fsb{background:rgba(30,40,58,.55);border-color:rgba(255,255,255,.14);color:#EAF0F8}
+.f4top{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.days.f4 .f4top .dbtn.all{grid-column:auto;min-width:0}
+.days.f4 .f4top .dbtn.all b{font-size:16px;gap:6px}
+.days.f4 .f4top .dbtn.all span{font-size:13px;letter-spacing:0}
+.hp .hpn{font-size:14px;line-height:1.7;margin:6px 0 10px}
+.hp h3{font-size:18px;margin:0 0 6px}
+.hpin{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--hair);padding:0 12px;font-size:16px;background:var(--card);color:var(--ink);box-sizing:border-box;font-family:inherit}
+textarea.hpin{padding:10px 12px;min-height:84px;line-height:1.5}
+.hpb{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--hair);background:var(--card);color:var(--ink);font-size:20px;line-height:1;padding:0 12px;cursor:pointer;font-family:inherit}
+.hpb.t{font-size:15px;font-weight:600}
+.hpb.pri{background:var(--shu);color:#fff;border-color:transparent}
+.hpb.sm{min-width:36px;min-height:36px;font-size:17px;padding:0 8px}
+.hpbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hp#hpList{margin-bottom:96px}
+.hpchips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.hpch{min-height:40px;padding:0 13px;border-radius:99px;border:1px solid var(--hair);background:var(--card);color:var(--ink);font-size:14px;cursor:pointer;font-family:inherit}
+.hpch.on{background:var(--kyo);color:#fff;border-color:transparent}
+.hpr{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--hair)}
+.hpt{flex:1;min-width:0}
+.hpt b{display:block;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.hpt span{display:block;font-size:14px}
+.hpt small{display:block;font-size:12px;opacity:.7}
+.hpq{display:flex;align-items:center;gap:4px}
+.hpq i{min-width:26px;text-align:center;font-style:normal;font-weight:700;font-size:17px}
+.hpph{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hpph .th{position:relative;width:84px;height:84px}
+.hpph .th img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid var(--hair);display:block}
+.hpph .th button.x{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:#333;color:#fff;font-size:15px;line-height:1;padding:0}
+.hpph .th button.o{position:absolute;inset:0;background:transparent;border:0;border-radius:10px;padding:0}
+label.hpfile{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.hpen{font-size:13px;opacity:.75;margin:8px 0 0;line-height:1.6}
+#hpShow{position:fixed;inset:0;z-index:9999;background:#fff;color:#111;overflow:auto;padding:16px 22px calc(36px + env(safe-area-inset-bottom));font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP",system-ui,sans-serif}
+#hpShow .hd{font-size:26px;font-weight:700;line-height:1.5;margin:14px 0 16px}
+#hpShow .ln{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #ddd;font-size:24px;font-weight:600;line-height:1.4}
+#hpShow .ln small{display:block;font-size:13px;font-weight:400;color:#666}
+#hpShow .ln em{font-style:normal;font-size:26px;white-space:nowrap}
+#hpShow .nt{font-size:20px;margin:6px 0;line-height:1.5}
+#hpShow .ft{font-size:24px;font-weight:700;margin:20px 0}
+#hpShow .cl{position:sticky;top:0;float:right;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #bbb;background:#f3f3f3;color:#111;font-size:16px}
+#hpView{position:fixed;inset:0;z-index:9998;background:#111;overflow:auto}
+#hpView img{display:block;max-width:none}
+#hpView .bar{position:fixed;top:0;left:0;right:0;display:flex;gap:8px;justify-content:center;padding:10px;background:rgba(0,0,0,.6);z-index:2}
+#hpView .bar button{min-width:48px;min-height:44px;border-radius:12px;border:1px solid #666;background:#222;color:#fff;font-size:18px}
+.tdo{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--hair);min-height:44px;cursor:pointer}
+.tdo input{width:22px;height:22px;margin-top:2px;flex:none}
+.tdo b{display:block;font-size:15px;line-height:1.45}
+.tdo em{display:block;font-style:normal;font-size:13px;opacity:.78;line-height:1.5}
+.tdo input:checked+span{opacity:.55}
+.tdo input:checked+span b{text-decoration:line-through}
+.tdo a{display:inline-block;padding:4px 0}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(120,130,150,.16);margin:0 0 12px}
+.seg button{flex:1;border:0;min-height:42px;border:0;border-radius:11px;background:transparent;color:var(--ink);font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.seg button.on{background:var(--kyo)!important;color:#fff!important;border:0!important;box-shadow:0 2px 8px rgba(35,64,107,.28)}
+.pbchips{display:flex;gap:6px;overflow-x:auto;margin:10px -4px 8px;padding:2px 4px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pbchips::-webkit-scrollbar{display:none}
+.pbchips .hpch{flex:none;white-space:nowrap}
+.pbtag{display:inline-block;margin-top:8px;font-size:12px;opacity:.7}
 /* theme toggle */
 .wrap{position:relative}
 .thm{position:absolute;top:18px;right:20px;z-index:30;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.45);color:#1E2B3F;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 6px 16px -6px rgba(30,43,63,.4)}
@@ -673,6 +738,8 @@ html[data-theme=dark] img.scene,html[data-theme=dark] .ovimg img{filter:brightne
 <body>
 <div class="wrap">
 <button class="thm" id="thm" type="button" aria-label="切換夜間模式"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></button>
+<button class="fsb" id="fsb" type="button" aria-label="調整字體大小">Aa</button>
+<script>try{var f=localStorage.getItem("kyoto-fs");if(f)document.documentElement.dataset.fs=f}catch(e){}</script>
 
 <!-- ================= 首頁：插畫＋標題＋倒數 ================= -->
 <header class="hero">
@@ -947,7 +1014,9 @@ const DAYS=[
    rows:[["營業","一和、かざりや皆為 10:00–17:00，週三公休（2/5 是週五，可以去）；かざりや只收現金，一和不收信用卡"],["費用","兩家都是 1 人份 ¥600（11 串，2026）；可外帶"],["差異","一和味道溫和、有看得到庭院的座位；かざりや創業 1637 年、味道較有存在感；兩家對望，想吃兩家也行"],["今宮神社","境內免費、有御朱印、無投幣式置物櫃；授與所 9:00–17:00"],["大德寺","2027「京の冬の旅」（1/8–3/18）15 處特別公開中沒有大德寺塔頭；瑞峯院拜觀 9:00–17:00，高桐院現況請先確認"]],map:"今宮神社 京都"},
   {id:"d4g",nonav:true,k:"food",t:"約 12:15 起",n:"咖啡廳｜大德寺之後",d:"午餐不特別安排，路上遇到喜歡的店家享用即可；早餐已吃得很飽，先稍作休息，晚餐才能好好享用壽喜燒。如想歇腳，以下提供三個備案。",
    rows:[["備案 1","今宮神社 炙餅（あぶり餅）｜竹籤小麻糬淋白味噌，約 ¥600（兩家老店對望）","pick"],["備案 2","Sarasa Nishijin（さらさ西陣）｜焦糖起司蛋糕套餐 ¥950，離大德寺約 1 公里"],["備案 3","Francois 喫茶店（フランソア喫茶室）｜經典起司蛋糕、咖啡，在河原町，回市區時再去"],["人均","約 ¥600–1,500"],["訂位","不需要，現場選"],["提醒","一和、かざりや 10:00–17:00；Sarasa Nishijin 11:30–22:00；Francois 11:00–22:00；價格以現場菜單為準"]],map:"https://maps.app.goo.gl/HU1HYaTkjhkcL4Q3A"},
-  {id:"d4c",k:"misc",t:"14:00–17:00",n:"自由活動",d:"自由活動，想去的地方由大家再討論決定（待確認）。",tbc:true},
+  {id:"d4c",k:"misc",t:"14:00–17:00",n:"自由活動（三選一備案）",d:"還沒決定，先備好三個選項，當天看體力與天氣挑一個。晚餐 18:30 在四条烏丸附近，17:00 前後回到市區最從容。",tbc:true,
+   rows:[["備案 A｜二条城","官方開城 8:45–16:00（17:00 閉城），2/5 不是休城日；建議 14:30 前入城，二の丸御殿＋庭園約 1–1.5 小時。門票金額本次未查到，以官網為準"],["備案 B｜錦市場＋寺町","錦市場有拱廊頂棚，雨天也能逛；市場內禁止邊走邊吃，要在店門口吃完。不少店 17:00–18:00 就關（各店不同），建議 16:00 前到"],["備案 C｜回飯店休息","除夕晚餐是當天重點，隔天 9:00 又要出發去勝尾寺，累了就直接休息保留體力"],["接晚餐","二条城前（東西線）→ 烏丸御池 → 烏丸線 → 四条，約 15 分；實際路線出發前用 Google Maps 確認"]],
+   links:[{t:"二条城 官方網站",s:"元離宮二条城",u:"https://nijo-jocastle.city.kyoto.lg.jp/?lang=en"}]},
   {id:"d4d",k:"food",t:"18:30–20:30",awardLabel:"Tabelog｜壽喜燒・涮涮鍋百名店｜2026",n:"除夕年夜飯｜和牛 壽喜燒 京都五天五 烏丸",d:"5 人一起吃壽喜燒年夜飯，訂位 18:30。套餐用餐限 120 分鐘，離烏丸站（阪急）步行約 1 分。",
    rows:[["推薦餐點","官方現列『並』和牛ソトヒラ ¥5,500、『上』和牛沙朗 ¥8,800、『特上』神戶牛肩肉 ¥13,200、『極上』神戶牛肋眼／沙朗 ¥22,000（皆 6 道）"],["人均","約 ¥5,500–13,200（5 人約 ¥27,500–66,000）"],["訂位","5 人；1 個月前開放（約 2027/1/5），連結見「餐廳 → 預約」"],["營業","11:00–23:00；電話 075-212-0500"]],map:"https://maps.app.goo.gl/wqqwBrqtephMcpgu5"},
   {id:"d4e",k:"misc",t:"提醒",n:"明天 9:00 出發",d:"明天前往勝尾寺，路途較遠、巴士班次少，今晚請早點休息。"}
@@ -1165,7 +1234,7 @@ const ICON={
  budget:'<svg viewBox="0 0 24 24"><path d="M12 2.800c3.900 0 7 4.200 7 9.200s-3.100 9.200-7 9.200S5 17 5 12s3.100-9.200 7-9.200z"/><path d="M9.300 8.300l2.700 4 2.700-4M12 12.300V17M9.600 13.600h4.800M9.600 15.400h4.800"/></svg>',
  stay:'<svg viewBox="0 0 24 24"><path d="M2 11.500c3.500-.5 6.500-3.500 10-7.500 3.500 4 6.500 7 10 7.500"/><path d="M5 11.800V20h14v-8.200"/><path d="M10 20v-5h4v5"/><path d="M7.500 14h2M14.500 14h2"/></svg>'
 };
-const NAV=[["map","總覽"],["list","行前清單"],["food","餐廳"],["daily","每日行程"],["budget","旅遊預算"],["stay","住宿速查"]];
+const NAV=[["map","地圖與小抄"],["list","行前清單"],["food","餐廳"],["daily","每日行程"],["budget","旅遊預算"],["stay","住宿速查"]];
 
 /* ---------- 狀態 ---------- */
 const defState=()=>({done:{},mode:{},exp:{},res:{},resRemoved:{},resCustom:[],fday:0,rate:0.2,ck:{done:{},removed:{},custom:{todo:[],pack:[],food:[]}},fields:{},day:0,sum:false});
@@ -1177,13 +1246,14 @@ function normalize(j){const d=defState();if(!j||typeof j!=="object")return d;
 function load(){try{return normalize(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){return defState()}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let S=load();
-let view="overview";
+let view="overview",OVT=0;
 const reduce=()=>window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- 工具 ---------- */
 const _I=d=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
 const CHV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const IC={
+ menu:_I('<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
  nav:_I('<path d="M3 11l18-8-8 18-2-8z"/>'),
  map:_I('<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'),
  link:_I('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
@@ -1230,6 +1300,10 @@ const ZI={
 };
 let ZOOM=1;const ZMIN=1,ZMAX=4;
 function mapHTML(){
+  if(OVT===1)return ovTabs(1)+pbHTML();
+  return ovTabs(0)+mapHTML0();
+}
+function mapHTML0(){
   ZOOM=1;
   return '<div class="card" style="padding:12px 14px"><h3 style="font-size:18px">行程總覽圖</h3><p class="ovhint" style="margin:4px 0 0">點圖上的景點或行程，會跳出完整資訊；可用右上角按鈕或雙指縮放。</p></div>'+
    '<div class="zwrap" id="zwrap"><div class="zctl" role="group" aria-label="縮放">'+
@@ -1545,6 +1619,14 @@ const PB=[
  ["🛍 購物・退稅",[
   ["多少錢","いくらですか","Ikura desu ka"],["可以免稅嗎","免税できますか","Menzei dekimasu ka"],["可以試穿嗎","試着してもいいですか","Shichaku shite mo ii desu ka"],
   ["有其他尺寸嗎","他のサイズはありますか","Hoka no saizu wa arimasu ka"],["請給我袋子","袋をください","Fukuro o kudasai"],["我再看看","ちょっと見ているだけです","Chotto mite iru dake desu"]]],
+ ["👓 配眼鏡・隱形眼鏡",[
+  ["我想配眼鏡","メガネを作りたいです","Megane o tsukuritai desu"],["只想換鏡片","レンズだけ交換したいです","Renzu dake kōkan shitai desu"],["這是我的度數","これが私の度数です","Kore ga watashi no dosū desu"],
+  ["可以幫我驗光嗎","視力検査をお願いできますか","Shiryoku kensa o onegai dekimasu ka"],["近視","近視","Kinshi"],["散光","乱視","Ranshi"],["老花","老眼","Rōgan"],
+  ["要花多少時間","どのくらいかかりますか","Dono kurai kakarimasu ka"],["今天可以取貨嗎","今日受け取れますか","Kyō uketoremasu ka"],["我是來旅行的，2 月 7 日回國","旅行で来ています。2月7日に帰国します","Ryokō de kite imasu. Nigatsu nanoka ni kikoku shimasu"],
+  ["最快什麼時候可以拿","一番早く受け取れるのはいつですか","Ichiban hayaku uketoreru no wa itsu desu ka"],["薄型鏡片","薄型レンズ","Usugata renzu"],["抗藍光","ブルーライトカット","Burū raito katto"],["變色鏡片","調光レンズ","Chōkō renzu"],
+  ["全部一共多少錢","全部でいくらですか","Zenbu de ikura desu ka"],["可以免稅嗎？這是護照","免税できますか。パスポートです","Menzei dekimasu ka. Pasupōto desu"],["可以試戴嗎","試着してもいいですか","Shichaku shite mo ii desu ka"],
+  ["太緊了","きついです","Kitsui desu"],["太鬆了","ゆるいです","Yurui desu"],["請幫我調整鼻墊","鼻パッドを調整してください","Hana paddo o chōsei shite kudasai"],["請幫我調整鏡框","フレームの調整をお願いします","Furēmu no chōsei o onegai shimasu"],
+  ["我想買隱形眼鏡","コンタクトレンズを買いたいです","Kontakuto renzu o kaitai desu"],["日拋型","1日使い捨て","Ichinichi tsukaisute"],["保養液","洗浄液","Senjōeki"]]],
  ["🚃 交通",[
   ["車站在哪裡","駅はどこですか","Eki wa doko desu ka"],["廁所在哪裡","トイレはどこですか","Toire wa doko desu ka"],["這班車有到京都站嗎","この電車は京都駅に行きますか","Kono densha wa Kyōto-eki ni ikimasu ka"],
   ["請問幾號月台","何番ホームですか","Nan-ban hōmu desu ka"],["這班公車有到勝尾寺嗎","このバスは勝尾寺に行きますか","Kono basu wa Katsuō-ji ni ikimasu ka"],["請載我到這裡（計程車）","ここまでお願いします","Koko made onegai shimasu"],
@@ -1561,11 +1643,26 @@ const PB=[
 const SAY_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="sp" d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><path class="w1" d="M15.2 9.3a4 4 0 0 1 0 5.4"/><path class="w2" d="M17.9 6.8a7.6 7.6 0 0 1 0 10.4"/></svg>';
 const phHTML=(a,od)=>{const ok=od&&a[3]!==0;return '<div class="ph"><div><div class="zh">'+a[0]+'</div><div class="ja" lang="ja">'+a[1]+(ok?'<span class="wo">をお願いします</span>':'')+'</div><div class="ro">'+a[2]+(ok?' <span class="wo">o onegai shimasu</span>':'')+'</div></div>'+
   '<button class="say" type="button" data-say="'+esc(a[1]+(ok?'をお願いします':''))+'" aria-label="播放日文發音：'+esc(a[0])+'">'+SAY_IC+'</button></div>'};
-function pbHTML(){
-  return '<div class="card pb"><h3 style="font-size:18px">🗣 常用日文</h3>'+
-   '<p class="pbnote">中日對照＋羅馬拼音（英文發音）。按喇叭圖示會用手機內建的日文語音朗讀；沒有聲音時，請確認手機未開靜音，且已安裝日文語音。</p>'+
-   PB.map((c,i)=>'<details'+(i===1?' open':'')+'><summary>'+c[0]+'</summary>'+(c[2]?'<p class="pbn">對應餐廳：'+c[2]+'</p>':'')+c[1].map(a=>phHTML(a)).join('')+'</details>').join('')+'</div>';
+const PBS=["👋 招呼","🍜 點餐","🍤 豬排定食","🥩 壽喜燒","🍶 居酒屋","🍜 麵類","🍣 海鮮","🍢 大阪","☕ 甜點","🛍 購物","👓 眼鏡","🚃 交通","⛩ 神社","🆘 緊急","🔢 數量"];
+let PBC=1,PBQ="";
+function pbBodyHTML(){
+  const q=PBQ.trim().toLowerCase();
+  if(q){const r=[];PB.forEach((c,i)=>c[1].forEach(a=>{if((a[0]+a[1]+a[2]).toLowerCase().indexOf(q)>=0)r.push('<span class="pbtag">'+PBS[i]+'</span>'+phHTML(a))}));return r.length?r.join(''):'<p class="pbn">找不到，換個關鍵字試試。</p>'}
+  const c=PB[PBC];return (c[2]?'<p class="pbn">對應餐廳：'+c[2]+'</p>':'')+c[1].map(a=>phHTML(a)).join('');
 }
+function pbHTML(){
+  return '<div class="card pb"><h3 style="font-size:18px">常用日文</h3>'+
+   '<p class="pbnote">中日對照＋羅馬拼音。按喇叭會用手機內建日文語音朗讀；沒聲音請確認未靜音。</p>'+
+   '<input class="hpin" id="pbQ" type="search" placeholder="搜尋，例如：廁所、免稅、豬排" value="'+esc(PBQ)+'" data-pbq>'+
+   '<div class="pbchips" id="pbChips" role="tablist">'+PBS.map((t,i)=>'<button type="button" class="hpch'+(i===PBC&&!PBQ?' on':'')+'" data-pbc="'+i+'">'+t+'</button>').join('')+'</div>'+
+   '<div id="pbBody">'+pbBodyHTML()+'</div></div>';
+}
+function ovTabs(n){return '<div class="seg" role="tablist"><button type="button" role="tab" aria-selected="'+(n===0)+'" class="'+(n===0?'on':'')+'" data-ovt="0">地圖</button><button type="button" role="tab" aria-selected="'+(n===1)+'" class="'+(n===1?'on':'')+'" data-ovt="1">日文</button></div>'}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-ovt],[data-pbc]");if(!t)return;
+  if(t.dataset.ovt!==undefined){location.hash=t.dataset.ovt==="1"?"#map/1":"#map";window.scrollTo(0,0);return}
+  PBC=+t.dataset.pbc;PBQ="";const q=document.getElementById("pbQ");if(q)q.value="";document.getElementById("pbBody").innerHTML=pbBodyHTML();
+  document.querySelectorAll("#pbChips .hpch").forEach(x=>x.classList.toggle("on",x===t));t.scrollIntoView({inline:"center",block:"nearest"})});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.pbq!==undefined){PBQ=t.value;document.getElementById("pbBody").innerHTML=pbBodyHTML();document.querySelectorAll("#pbChips .hpch").forEach((x,i)=>x.classList.toggle("on",!PBQ&&i===PBC))}});
 /* 菜名：key=比對店名／文字的正規表示式 */
 const JF=[
  ["まめ寅|Mame寅",[["海老 5 條天丼","えび5本天丼","Ebi gohon tendon"],["薑燒豬肉定食","豚の生姜焼き定食","Buta no shōgayaki teishoku"],
@@ -1662,7 +1759,7 @@ function ovHTML(){
    '<div class="card"><h3 style="font-size:18px">目前進度</h3>'+
    '<p style="margin:6px 0 4px">行前清單 '+st.d+' / '+st.t+' 項（'+st.p+'%）</p><div class="prog"><i style="width:'+st.p+'%"></i></div>'+
    '<div class="acts"><button class="btn" data-nav="list">看行前清單</button><button class="btn" data-nav="daily">看每日行程</button></div></div>'+
-   worshipHomeHTML()+pbHTML()+'<p class="foot">資料皆存在這支手機的瀏覽器裡，換手機或清除瀏覽資料會消失，也不會與同行者同步。可到「住宿速查」最下方匯出備份。</p>'+backBtn();
+   todoHomeHTML()+worshipHomeHTML()+'<div class="card"><h3 style="font-size:18px">常用日文</h3><p class="pbnote" style="margin-bottom:8px">點餐、購物、交通、緊急等中日對照，已移到「地圖與小抄」裡的日文分頁。</p><a class="btn" href="#map/1">打開常用日文</a></div>'+'<p class="foot">資料皆存在這支手機的瀏覽器裡，換手機或清除瀏覽資料會消失，也不會與同行者同步。可到「住宿速查」最下方匯出備份。</p>'+backBtn();
 }
 
 /* ---------- 每日行程 ---------- */
@@ -2114,9 +2211,10 @@ function slotHTML(sl,i){
    (sl.note?'<p class="d">'+fmtP(sl.note)+'</p>':'')+sl.opts.map((o,j)=>optHTML(o,j,j===best)).join("")+'</div><div class="gap"></div>';
 }
 function foodHTML(){
-  const n=(S.fday>=0&&S.fday<=6)?S.fday:0;
-  let h='<h2 class="stitle">餐廳</h2><p class="d">店家資訊核對：2026/11/24。官方頁面有公開的營業時間與菜單已優先採用；未公開或無法核實的價格、臨時公休與品項均標示為參考／待確認。2027 年出發前仍請看店家公告。</p><div class="days f4"><button class="dbtn all'+(n===0?' on':'')+'" data-fday="0"><b>'+IC.copy+' 預約餐廳</b><span>全部清單</span></button>'+
+  const n=((S.fday>=0&&S.fday<=6)||S.fday===9)?S.fday:0;
+  let h='<h2 class="stitle">餐廳</h2><p class="d">店家資訊核對：2026/11/24。官方頁面有公開的營業時間與菜單已優先採用；未公開或無法核實的價格、臨時公休與品項均標示為參考／待確認。2027 年出發前仍請看店家公告。</p><div class="days f4"><div class="f4top"><button class="dbtn all'+(n===9?' on':'')+'" data-fday="9"><b>'+IC.menu+' 點餐小幫手</b><span>菜單・點餐單</span></button><button class="dbtn all'+(n===0?' on':'')+'" data-fday="0"><b>'+IC.copy+' 預約餐廳</b><span>全部清單</span></button></div>'+
    DAYS.map(d=>'<button class="dbtn'+(n===d.n?' on':'')+'" data-fday="'+d.n+'"><b>'+d.date+'</b><span>'+d.wd+'・D'+d.n+'</span></button>').join("")+'</div>';
+  if(n===9)return h+helperHTML();
   if(n===0)return h+'<div class="dayhead"><h2>所有預約餐廳</h2></div>'+resAllHTML()+backBtn();
   const D=DAYS[n-1];
   const rl=resList().filter(r=>dayOfDate(r.date)===n).sort((a,b)=>(a.time||"99:99")<(b.time||"99:99")?-1:(a.time||"99:99")>(b.time||"99:99")?1:0);
@@ -2126,18 +2224,244 @@ function foodHTML(){
   return h+backBtn();
 }
 
+/* ---------- 待確認事項 ---------- */
+const TODO=[
+ ["t1","吉田神社 2027 節分祭時間","官方公告後再核對（公告日未定，約出發前 1–2 個月）"],
+ ["t2","八坂神社 花街撒豆時段","同上；公告後也要確認 Sumi Roman 20:30 是否來得及"],
+ ["t3","Haruka 2027 時刻表","出發前 1–2 個月 JR 西日本官網確認"],
+ ["t4","勝尾寺：回程巴士＋冬季路況","出發前 1–2 週看官網與巴士時刻"],
+ ["t5","訂位開放日","Sumi Roman 約 1/1、壽喜燒約 1/5、いとおかし未確認 <a href=\"#food/0\">看預約清單</a>"],
+ ["t6","2/4 與 2/6 晚餐、2/6 午餐","尚未決定，出發前一起討論"],
+ ["t7","2/5 下午三選一","二条城／錦市場／休息，出發前或當天決定 <a href=\"#daily/4\">看 Day 4</a>"]
+];
+let TD={};try{TD=JSON.parse(localStorage.getItem("kyoto-todo")||"{}")||{}}catch(e){}
+function todoHomeHTML(){
+  const n=TODO.filter(x=>TD[x[0]]).length;
+  return '<div class="card hp"><h3>待確認事項 <small id="tdn" style="font-size:13px;font-weight:400;opacity:.7">已確認 '+n+' / '+TODO.length+'</small></h3>'+
+   TODO.map(x=>'<label class="tdo"><input type="checkbox" data-todo="'+x[0]+'"'+(TD[x[0]]?' checked':'')+'><span><b>'+x[1]+'</b><em>'+x[2]+'</em></span></label>').join('')+'</div>';
+}
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.todo){TD[t.dataset.todo]=t.checked;try{localStorage.setItem("kyoto-todo",JSON.stringify(TD))}catch(x){}const el=document.getElementById("tdn");if(el)el.textContent="已確認 "+TODO.filter(x=>TD[x[0]]).length+" / "+TODO.length}});
+
+/* ---------- 點餐小幫手 ---------- */
+const HPD=`豬排・炸物|とんかつ|炸豬排|Pork cutlet (tonkatsu)
+豬排・炸物|ロースカツ|里肌豬排|Pork loin cutlet
+豬排・炸物|ヒレカツ|腰內豬排|Pork tenderloin cutlet
+豬排・炸物|カツ定食|豬排定食|Cutlet set meal
+豬排・炸物|海老フライ|炸蝦|Fried prawns
+豬排・炸物|カキフライ|炸牡蠣|Fried oysters
+豬排・炸物|アジフライ|炸竹筴魚|Fried horse mackerel
+豬排・炸物|唐揚げ|日式炸雞|Fried chicken (karaage)
+豬排・炸物|天ぷら盛り合わせ|綜合天婦羅|Assorted tempura
+豬排・炸物|野菜天ぷら|蔬菜天婦羅|Vegetable tempura
+豬排・炸物|コロッケ|可樂餅|Croquette
+豬排・炸物|串カツ|炸串|Deep-fried skewers
+丼・定食|天丼|天婦羅丼|Tempura rice bowl
+丼・定食|親子丼|雞肉蛋丼|Chicken & egg rice bowl
+丼・定食|牛丼|牛肉丼|Beef rice bowl
+丼・定食|カツ丼|豬排蛋丼|Pork cutlet rice bowl
+丼・定食|海鮮丼|海鮮丼|Seafood rice bowl
+丼・定食|うな重|鰻魚飯|Grilled eel over rice
+丼・定食|焼き鮭定食|烤鮭魚定食|Grilled salmon set
+丼・定食|豚の生姜焼き定食|薑燒豬肉定食|Ginger pork set
+丼・定食|日替わり定食|每日定食|Daily special set
+丼・定食|味噌汁|味噌湯|Miso soup
+丼・定食|漬物|醃漬小菜|Pickles
+丼・定食|卵かけご飯|生蛋拌飯|Raw egg over rice
+丼・定食|おにぎり|飯糰|Rice ball
+丼・定食|カレーライス|咖哩飯|Curry rice
+丼・定食|オムライス|蛋包飯|Omelet rice
+丼・定食|ハンバーグ|漢堡排|Hamburger steak
+麵類・餃子|ラーメン|拉麵|Ramen
+麵類・餃子|醤油ラーメン|醬油拉麵|Soy sauce ramen
+麵類・餃子|味噌ラーメン|味噌拉麵|Miso ramen
+麵類・餃子|塩ラーメン|鹽味拉麵|Salt ramen
+麵類・餃子|とんこつラーメン|豚骨拉麵|Pork bone ramen
+麵類・餃子|つけ麺|沾麵|Dipping noodles
+麵類・餃子|替え玉|加麵|Extra noodles
+麵類・餃子|煮卵|滷蛋（溏心蛋）|Seasoned egg
+麵類・餃子|チャーシュー|叉燒|Chashu pork
+麵類・餃子|うどん|烏龍麵|Udon
+麵類・餃子|きつねうどん|豆皮烏龍麵|Udon with fried tofu
+麵類・餃子|天ぷらうどん|天婦羅烏龍麵|Tempura udon
+麵類・餃子|カレーうどん|咖哩烏龍麵|Curry udon
+麵類・餃子|そば|蕎麥麵|Soba
+麵類・餃子|ざるそば|冷蕎麥麵|Cold soba on a tray
+麵類・餃子|にしんそば|鯡魚蕎麥麵（京都名物）|Herring soba
+麵類・餃子|年越しそば|跨年蕎麥麵|New Year's Eve soba
+麵類・餃子|餃子|煎餃|Gyoza
+麵類・餃子|焼きそば|炒麵|Fried noodles
+壽司・海鮮|握り寿司盛り合わせ|綜合握壽司|Assorted nigiri sushi
+壽司・海鮮|サーモン|鮭魚|Salmon
+壽司・海鮮|まぐろ|鮪魚|Tuna
+壽司・海鮮|大トロ|鮪魚大腹|Fatty tuna
+壽司・海鮮|えび|蝦|Shrimp
+壽司・海鮮|いくら|鮭魚卵|Salmon roe
+壽司・海鮮|ウニ|海膽|Sea urchin
+壽司・海鮮|ホタテ|干貝|Scallop
+壽司・海鮮|玉子|玉子燒|Sweet omelet
+壽司・海鮮|刺身盛り合わせ|生魚片拼盤|Assorted sashimi
+壽司・海鮮|かに|螃蟹|Crab
+壽司・海鮮|巻き寿司|壽司卷|Sushi roll
+壽司・海鮮|恵方巻|惠方卷|Ehomaki (setsubun roll)
+壽司・海鮮|茶碗蒸し|茶碗蒸|Steamed egg custard
+燒肉・鍋物|すき焼き|壽喜燒|Sukiyaki
+燒肉・鍋物|しゃぶしゃぶ|涮涮鍋|Shabu-shabu
+燒肉・鍋物|和牛|和牛|Wagyu beef
+燒肉・鍋物|牛タン|牛舌|Beef tongue
+燒肉・鍋物|カルビ|牛五花|Short rib (kalbi)
+燒肉・鍋物|ロース|里肌|Loin
+燒肉・鍋物|ハラミ|橫膈膜|Skirt steak
+燒肉・鍋物|ホルモン|內臟|Offal
+燒肉・鍋物|豚バラ|豬五花|Pork belly
+燒肉・鍋物|鉄板焼き|鐵板燒|Teppanyaki
+燒肉・鍋物|お好み焼き|大阪燒|Okonomiyaki
+燒肉・鍋物|たこ焼き|章魚燒|Takoyaki
+燒肉・鍋物|生卵|生蛋（沾醬用）|Raw egg (for dipping)
+居酒屋・串燒|焼き鳥|烤雞肉串|Yakitori
+居酒屋・串燒|つくね|雞肉丸串|Chicken meatball skewer
+居酒屋・串燒|ねぎま|蔥燒雞肉串|Chicken & leek skewer
+居酒屋・串燒|枝豆|毛豆|Edamame
+居酒屋・串燒|冷奴|冷豆腐|Chilled tofu
+居酒屋・串燒|出し巻き玉子|高湯玉子燒|Dashi rolled omelet
+居酒屋・串燒|漬物盛り合わせ|綜合醃漬|Assorted pickles
+居酒屋・串燒|ポテトフライ|薯條|French fries
+居酒屋・串燒|刺身|生魚片|Sashimi
+居酒屋・串燒|焼き魚|烤魚|Grilled fish
+居酒屋・串燒|湯豆腐|湯豆腐（京都名物）|Boiled tofu
+居酒屋・串燒|湯葉|豆皮（腐皮）|Yuba (tofu skin)
+居酒屋・串燒|京野菜|京都蔬菜|Kyoto vegetables
+飲料・酒|生ビール|生啤酒|Draft beer
+飲料・酒|瓶ビール|瓶裝啤酒|Bottled beer
+飲料・酒|ハイボール|威士忌蘇打|Highball
+飲料・酒|日本酒|日本清酒|Sake
+飲料・酒|熱燗|熱清酒|Warm sake
+飲料・酒|冷酒|冷清酒|Chilled sake
+飲料・酒|梅酒|梅酒|Plum wine
+飲料・酒|ウーロン茶|烏龍茶|Oolong tea
+飲料・酒|緑茶|綠茶|Green tea
+飲料・酒|ほうじ茶|焙茶|Roasted tea
+飲料・酒|お水|水|Water
+飲料・酒|コーラ|可樂|Cola
+飲料・酒|オレンジジュース|柳橙汁|Orange juice
+飲料・酒|ジンジャーエール|薑汁汽水|Ginger ale
+飲料・酒|ノンアルコールビール|無酒精啤酒|Non-alcoholic beer
+咖啡・甜點|コーヒー|咖啡|Coffee
+咖啡・甜點|アイスコーヒー|冰咖啡|Iced coffee
+咖啡・甜點|カフェラテ|拿鐵|Cafe latte
+咖啡・甜點|紅茶|紅茶|Black tea
+咖啡・甜點|抹茶|抹茶|Matcha
+咖啡・甜點|抹茶ラテ|抹茶拿鐵|Matcha latte
+咖啡・甜點|抹茶パフェ|抹茶聖代|Matcha parfait
+咖啡・甜點|ケーキセット|蛋糕套餐|Cake set
+咖啡・甜點|チーズケーキ|起司蛋糕|Cheesecake
+咖啡・甜點|プリン|布丁|Pudding
+咖啡・甜點|かき氷|刨冰|Shaved ice
+咖啡・甜點|わらび餅|蕨餅|Warabimochi
+咖啡・甜點|あぶり餅|炙餅|Aburimochi
+附加・特殊要求|大盛り|加大份|Large portion
+附加・特殊要求|ご飯少なめ|飯少一點|Less rice
+附加・特殊要求|取り皿|分食小盤|Small plate for sharing
+附加・特殊要求|おしぼり|濕毛巾|Wet towel
+附加・特殊要求|ねぎ抜き|不要蔥|No green onion
+附加・特殊要求|わさび抜き|不要芥末|No wasabi
+附加・特殊要求|辛さ控えめ|辣度減少|Less spicy
+附加・特殊要求|フォーク|叉子|Fork
+附加・特殊要求|持ち帰り|外帶|Takeout`.split("\n").map((l,i)=>{const a=l.split("|");return{i:i,c:a[0],ja:a[1],zh:a[2],en:a[3]}});
+const HPC=HPD.map(x=>x.c).filter((c,i,a)=>a.indexOf(c)===i);
+const HPN=[["卵アレルギーです","我對蛋過敏"],["ねぎ抜きでお願いします","請不要放蔥"],["わさび抜きでお願いします","請不要放芥末"],["辛いものが苦手です","我不太能吃辣"],["取り皿をください","請給我分食小盤"],["お会計は別々でお願いします","請分開結帳"]];
+let HP={items:[],note:[],ppl:5},HPPH=[],HPQ="",HPCAT=HPC[0],HPM=null,HPZ=1,HPUNDO=null;
+try{const r=JSON.parse(localStorage.getItem("kyoto-hp-v1")||"null");if(r&&Array.isArray(r.items))HP=Object.assign(HP,r)}catch(e){}
+const hpSave=()=>{try{localStorage.setItem("kyoto-hp-v1",JSON.stringify(HP))}catch(e){}};
+function hpRowHTML(x){return '<div class="hpr"><div class="hpt"><b lang="ja">'+esc(x.ja)+'</b><span>'+esc(x.zh)+'</span><small>'+esc(x.en)+'</small></div>'+
+  '<button class="say" type="button" data-say="'+esc(x.ja)+'" aria-label="播放日文發音：'+esc(x.zh)+'">'+SAY_IC+'</button>'+
+  '<button class="hpb pri" type="button" data-hp="add:'+x.i+'" aria-label="加入點餐單：'+esc(x.zh)+'">＋</button></div>'}
+function hpResHTML(){
+  const q=HPQ.trim().toLowerCase();
+  const L=HPD.filter(x=>q?(x.ja+x.zh+x.en).toLowerCase().indexOf(q)>=0:(HPCAT==="全部"||x.c===HPCAT));
+  return L.length?L.map(hpRowHTML).join(''):'<p class="hpn">找不到。可以用下方「自己加」輸入日文菜名。</p>';
+}
+function hpMatchHTML(){
+  if(HPM===null)return '';
+  return HPM.length?'<p class="hpn">比對到 '+HPM.length+' 個菜名（只能比對本頁字典裡有的）：</p>'+HPM.map(hpRowHTML).join(''):'<p class="hpn">字典裡沒有比對到。可以改用上方查菜名，或用「自己加」。</p>';
+}
+function hpListHTML(){
+  const it=HP.items,tot=it.reduce((a,x)=>a+x.q,0);
+  let h='<h3>我的點餐單'+(tot?'（共 '+tot+' 份）':'')+'</h3>';
+  if(!it.length)return h+(HPUNDO?'<div class="hpr"><div class="hpt"><b style="font-size:15px">已清空點餐單</b></div><button class="hpb t pri" type="button" data-hp="undo">復原</button></div>':'')+'<p class="hpn">還沒有品項。到上方查菜名按「＋」，或自己輸入日文菜名。</p>';
+  h+=it.map((x,i)=>'<div class="hpr"><div class="hpt"><b lang="ja">'+esc(x.ja)+'</b>'+(x.zh?'<span>'+esc(x.zh)+'</span>':'')+'</div><div class="hpq"><button class="hpb sm" type="button" data-hp="dec:'+i+'" aria-label="減少">−</button><i>'+x.q+'</i><button class="hpb sm" type="button" data-hp="inc:'+i+'" aria-label="增加">＋</button></div><button class="hpb sm" type="button" data-hp="del:'+i+'" aria-label="刪除 '+esc(x.zh||x.ja)+'">×</button></div>').join('');
+  h+='<div class="hpr"><div class="hpt"><b style="font-size:15px">用餐人數</b></div><div class="hpq"><button class="hpb sm" type="button" data-hp="pdec" aria-label="人數減少">−</button><i>'+HP.ppl+'</i><button class="hpb sm" type="button" data-hp="pinc" aria-label="人數增加">＋</button></div></div>';
+  h+='<p class="hpn" style="margin-bottom:0">給店員的補充（可複選）</p><div class="hpchips">'+HPN.map((n,i)=>'<button class="hpch'+(HP.note.indexOf(n[0])>=0?' on':'')+'" type="button" data-hp="note:'+i+'">'+n[1]+'</button>').join('')+'</div>';
+  h+='<div class="hpbar"><button class="hpb t pri" type="button" data-hp="show">給店員看（日文）</button><button class="hpb t" type="button" data-hp="copy">複製日文</button><button class="hpb t" type="button" data-hp="clear">清空</button></div>';
+  return h;
+}
+function hpPhHTML(){return HPPH.map((u,i)=>'<div class="th"><img src="'+u+'" alt="菜單照片 '+(i+1)+'"><button class="o" type="button" data-hp="view:'+i+'" aria-label="放大菜單照片 '+(i+1)+'"></button><button class="x" type="button" data-hp="ph:'+i+'" aria-label="移除照片">×</button></div>').join('')}
+function helperHTML(){
+  return '<div class="dayhead"><h2>點餐小幫手</h2></div><div class="card hp"><p class="hpn" style="margin-top:0">流程：<b>看懂菜單 → 加入點餐單 → 把日文清單給店員看</b>。清單會存在這支手機，離線也能用。</p></div>'+
+  '<div class="card hp"><h3>① 菜單照片</h3><p class="hpn">先拍下菜單，方便邊看邊點。<b>這個網頁無法自動辨識照片文字</b>（沒有伺服器，照片也不會上傳）。要翻譯整份菜單，請用手機內建的相機翻譯或 Google Lens 即時翻譯；也可以把菜單照片傳給 Claude，請它整理成中英對照。</p>'+
+  '<label class="hpb t pri hpfile">拍照／選擇菜單照片<input type="file" accept="image/*" multiple hidden data-hpfile></label><div class="hpph" id="hpPh">'+hpPhHTML()+'</div><p class="hpn" style="margin-bottom:0">照片只暫存在畫面上，離開網頁就會清掉。</p></div>'+
+  '<div class="card hp"><h3>② 貼上菜單文字（選用）</h3><p class="hpn">iPhone 可長按菜單照片上的文字複製（即時文字），貼到這裡，會自動找出字典裡有的菜名。</p><textarea class="hpin" id="hpTxt" placeholder="貼上日文菜單文字" lang="ja"></textarea><div class="hpbar"><button class="hpb t" type="button" data-hp="match">比對菜名</button></div><div id="hpMatch">'+hpMatchHTML()+'</div></div>'+
+  '<div class="card hp"><h3>③ 查菜名</h3><input class="hpin" id="hpQ" type="search" placeholder="輸入中文、英文或日文，例如：豬排" value="'+esc(HPQ)+'" data-hpq><div class="hpchips">'+['全部'].concat(HPC).map(c=>'<button class="hpch'+(c===HPCAT&&!HPQ?' on':'')+'" type="button" data-hp="cat:'+esc(c)+'">'+c+'</button>').join('')+'</div><div id="hpRes">'+hpResHTML()+'</div>'+
+  '<h3 style="margin-top:14px">自己加</h3><input class="hpin" id="hpCj" placeholder="日文菜名（照著菜單抄）" lang="ja"><input class="hpin" id="hpCz" placeholder="備註（中文，選填）" style="margin-top:8px"><div class="hpbar"><button class="hpb t" type="button" data-hp="custom">加入點餐單</button></div></div>'+
+  '<div class="card hp" id="hpList">'+hpListHTML()+'</div>';
+}
+function hpRefresh(){const l=document.getElementById("hpList");if(l)l.innerHTML=hpListHTML()}
+function hpText(){
+  const n=HP.items.map(x=>'・'+x.ja+' ×'+x.q).join("\n");
+  return 'ご注文をお願いします（'+HP.ppl+'名）\n'+n+(HP.note.length?'\n\n'+HP.note.join("\n"):'')+'\n\n以上でお願いします。';
+}
+function hpShow(){
+  const d=document.createElement("div");d.id="hpShow";d.setAttribute("role","dialog");d.setAttribute("aria-label","給店員看的點餐單");
+  d.innerHTML='<button class="cl" type="button" data-hp="close">關閉</button><div class="hd" lang="ja">ご注文をお願いします（'+HP.ppl+'名）</div>'+
+   HP.items.map(x=>'<div class="ln" lang="ja"><span>'+esc(x.ja)+(x.zh?'<small>'+esc(x.zh)+'</small>':'')+'</span><em>×'+x.q+'</em></div>').join('')+
+   HP.note.map(n=>{const z=HPN.filter(a=>a[0]===n)[0];return '<div class="nt" lang="ja">'+esc(n)+(z?'<small style="display:block;font-size:13px;color:#666">'+z[1]+'</small>':'')+'</div>'}).join('')+
+   '<div class="ft" lang="ja">以上でお願いします。</div>';
+  document.body.appendChild(d);
+}
+function hpView(i){
+  HPZ=1;const d=document.createElement("div");d.id="hpView";
+  d.innerHTML='<div class="bar"><button type="button" data-hp="vz:-1" aria-label="縮小">−</button><button type="button" data-hp="vz:1" aria-label="放大">＋</button><button type="button" data-hp="vclose">關閉</button></div><img id="hpImg" src="'+HPPH[i]+'" alt="菜單照片" style="width:100%;margin-top:64px">';
+  document.body.appendChild(d);
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-hp]");if(!t)return;
+  const k=t.dataset.hp,c=k.indexOf(":"),a=c<0?k:k.slice(0,c),b=c<0?"":k.slice(c+1);
+  const add=(ja,zh)=>{HPUNDO=null;const f=HP.items.filter(x=>x.ja===ja)[0];if(f)f.q++;else HP.items.push({ja:ja,zh:zh||"",q:1});hpSave();hpRefresh()};
+  if(a==="add"){const x=HPD[+b];add(x.ja,x.zh.replace(/（.*?）/g,""));t.textContent="✓";setTimeout(()=>{t.textContent="＋"},700);return}
+  if(a==="inc"){HP.items[+b].q++;hpSave();hpRefresh();return}
+  if(a==="dec"){const x=HP.items[+b];if(x.q>1)x.q--;else HP.items.splice(+b,1);hpSave();hpRefresh();return}
+  if(a==="del"){HP.items.splice(+b,1);hpSave();hpRefresh();return}
+  if(a==="pinc"){HP.ppl=Math.min(20,HP.ppl+1);hpSave();hpRefresh();return}
+  if(a==="pdec"){HP.ppl=Math.max(1,HP.ppl-1);hpSave();hpRefresh();return}
+  if(a==="note"){const n=HPN[+b][0],i=HP.note.indexOf(n);if(i>=0)HP.note.splice(i,1);else HP.note.push(n);hpSave();hpRefresh();return}
+  if(a==="clear"){HPUNDO={items:HP.items,note:HP.note};HP.items=[];HP.note=[];hpSave();hpRefresh();return}
+  if(a==="undo"){if(HPUNDO){HP.items=HPUNDO.items;HP.note=HPUNDO.note;HPUNDO=null;hpSave();hpRefresh()}return}
+  if(a==="copy"){copyText(hpText(),t);return}
+  if(a==="show"){hpShow();return}
+  if(a==="close"){const d=document.getElementById("hpShow");if(d)d.remove();return}
+  if(a==="cat"){HPCAT=b;HPQ="";const q=document.getElementById("hpQ");if(q)q.value="";document.getElementById("hpRes").innerHTML=hpResHTML();document.querySelectorAll('[data-hp^="cat:"]').forEach(x=>x.classList.toggle("on",x.dataset.hp==="cat:"+b));return}
+  if(a==="match"){const tx=(document.getElementById("hpTxt")||{}).value||"";const m=HPD.filter(x=>tx.indexOf(x.ja)>=0);HPM=m.filter(x=>!m.some(y=>y!==x&&y.ja.length>x.ja.length&&y.ja.indexOf(x.ja)>=0));document.getElementById("hpMatch").innerHTML=hpMatchHTML();return}
+  if(a==="custom"){const j=document.getElementById("hpCj"),z=document.getElementById("hpCz");if(!j.value.trim())return;add(j.value.trim(),z.value.trim());j.value="";z.value="";return}
+  if(a==="view"){hpView(+b);return}
+  if(a==="ph"){try{URL.revokeObjectURL(HPPH[+b])}catch(x){}HPPH.splice(+b,1);document.getElementById("hpPh").innerHTML=hpPhHTML();return}
+  if(a==="vz"){HPZ=Math.max(1,Math.min(5,HPZ+(+b)*.75));document.getElementById("hpImg").style.width=(HPZ*100)+"%";return}
+  if(a==="vclose"){const d=document.getElementById("hpView");if(d)d.remove();return}
+});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.hpq!==undefined){HPQ=t.value;document.getElementById("hpRes").innerHTML=hpResHTML();document.querySelectorAll('[data-hp^="cat:"]').forEach(x=>x.classList.toggle("on",!HPQ&&x.dataset.hp==="cat:"+HPCAT))}});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.hpfile!==undefined&&t.files){[].forEach.call(t.files,f=>HPPH.push(URL.createObjectURL(f)));t.value="";document.getElementById("hpPh").innerHTML=hpPhHTML()}});
+
 /* ---------- 主渲染 ---------- */
 function render(){
   try{closeSheet()}catch(e){}
   const h=parseHash();
   view=["overview","map","daily","food","list","budget","stay"].includes(h.v)?h.v:"overview";
+  if(h.v==="map")OVT=h.d===1?1:0;
   if(h.v==="daily"&&h.d>=1&&h.d<=6)S.day=h.d;
-  if(h.v==="food")S.fday=(h.d>=0&&h.d<=6)?h.d:0;
+  if(h.v==="food")S.fday=((h.d>=0&&h.d<=6)||h.d===9)?h.d:0;
   renderNav();
   {const nw=$("#now"),dn=tripDay(),on=view==="overview"&&panelOn();nw.hidden=!on;if(!on){nw.innerHTML="";nw.dataset.h=""}}
   const c=$("#content");
   c.innerHTML=view==="overview"?ovHTML():view==="map"?mapHTML():view==="daily"?dailyHTML():view==="food"?foodHTML():view==="list"?listHTML():view==="budget"?budgetHTML():stayHTML();
-  if(view==="map")initZoom();
+  if(view==="map"&&OVT===0)initZoom();
   tick();
 }
 
@@ -2178,6 +2502,7 @@ const EI=(()=>{
    cal:['<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8.5 14h3"/>','a'],
    pin:['<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.2"/>','a'],
    sos:['<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6"/><path d="M6 6l3.4 3.4M18 6l-3.4 3.4M6 18l3.4-3.4M18 18l-3.4-3.4"/>','a'],
+   glasses:['<circle cx="7" cy="14" r="3.6"/><circle cx="17" cy="14" r="3.6"/><path d="M10.6 13.4c.9-.7 1.9-.7 2.8 0M3.4 13.5L5 7.5M20.6 13.5L19 7.5"/>','a'],
    jp:['<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="12" cy="12" r="3.6"/>','a'],
    temple:['<path d="M12 2.8v3M8.5 8.5h7l-1.6-2.7h-3.8zM6.5 13h11l-2-4.5h-7zM5 18h14l-2.5-5h-9zM7 18v3M17 18v3M12 18v3"/>','a'],
    cup:['<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5v2.5M11.5 3.5v2.5"/>','a'],
@@ -2188,7 +2513,7 @@ const EI=(()=>{
    fry:['<path d="M5 15c0-5 4-9 9-9a5 5 0 0 1 5 5c0 5-4 9-9 9a5 5 0 0 1-5-5z"/><path d="M9 14l5-5M11 17.5l5-5"/>','a'],
    warn:['<path d="M12 4L21 19.5H3z"/><path d="M12 10v4.5M12 17.2v.01"/>','gold']
   };
-  const M={"🚶":"walk","🚇":"subway","🚃":"train","🚆":"train","🚄":"shin","🚌":"bus","🚕":"taxi","☀":"sun","🌤":"part","⛅":"part","☁":"cloud","🌧":"rain","🌦":"rain","🌨":"snow","⛈":"storm","🌫":"fog","☔":"umb","⏱":"timer","💴":"yen","📌":"seal","✅":"check","👋":"wave","🍜":"bowl","🛍":"bag","⛩":"torii","🔢":"num","🗣":"talk","😴":"moon","🎉":"spark","📝":"memo","🗓":"cal","📍":"pin","⚠":"warn","🆘":"sos","☕":"cup","🛕":"temple","🍶":"sake","🍣":"sushi","🍢":"skew","🥩":"meat","🍤":"fry","🇯🇵":"jp"};
+  const M={"🚶":"walk","🚇":"subway","🚃":"train","🚆":"train","🚄":"shin","🚌":"bus","🚕":"taxi","☀":"sun","🌤":"part","⛅":"part","☁":"cloud","🌧":"rain","🌦":"rain","🌨":"snow","⛈":"storm","🌫":"fog","☔":"umb","⏱":"timer","💴":"yen","📌":"seal","✅":"check","👋":"wave","🍜":"bowl","🛍":"bag","⛩":"torii","🔢":"num","🗣":"talk","😴":"moon","🎉":"spark","📝":"memo","🗓":"cal","📍":"pin","⚠":"warn","🆘":"sos","☕":"cup","🛕":"temple","🍶":"sake","🍣":"sushi","🍢":"skew","🥩":"meat","🍤":"fry","🇯🇵":"jp","👓":"glasses"};
   const re=/(\p{Extended_Pictographic})️?|(\u{1F1EF}\u{1F1F5})/gu;
   const svg=k=>{const d=D[k];return '<i class="ei '+d[1]+'" aria-hidden="true"><svg viewBox="0 0 24 24">'+d[0]+'</svg></i>'};
   const SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,OPTION:1,TITLE:1,INPUT:1};
@@ -2234,6 +2559,7 @@ const EI=(()=>{
   const upd=()=>{b.classList.toggle("show",(window.scrollY||0)>380)};
   window.addEventListener("scroll",upd,{passive:true});upd();
   b.addEventListener("click",()=>{window.scrollTo({top:0,behavior:reduce()?"auto":"smooth"})});
+  const fb=document.getElementById("fsb");if(fb)fb.addEventListener("click",()=>{const r=document.documentElement,n=((+r.dataset.fs||0)+1)%3;r.dataset.fs=n;fb.setAttribute("aria-label","字體大小："+["標準","大","特大"][n]);try{localStorage.setItem("kyoto-fs",n)}catch(e){}});
 })();
 document.addEventListener("click",e=>{
   const nmEl=e.target.closest(".rv .nm");if(nmEl&&!e.target.closest("a,button,input")){const cb=nmEl.closest(".rv").querySelector("input[type=checkbox]");if(cb){cb.click();return}}
