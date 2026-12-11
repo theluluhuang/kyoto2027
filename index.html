@@ -697,6 +697,13 @@ label.hpfile{display:inline-flex;align-items:center;justify-content:center;curso
 .pbchips::-webkit-scrollbar{display:none}
 .pbchips .hpch{flex:none;white-space:nowrap}
 .pbtag{display:inline-block;margin-top:8px;font-size:12px;opacity:.7}
+.mapin{padding:14px 16px}
+.mapin h3{font-size:18px;margin:0 0 8px}
+.mh{display:flex;align-items:center;gap:10px;margin:6px 0 0;font-size:14px;line-height:1.5;opacity:.82}
+.mh svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--shu);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seg{border-radius:99px;padding:4px;gap:0}
+.seg button,.seg button.on{border-radius:99px!important;border:0!important;box-shadow:none!important;background:transparent!important;color:var(--ink)!important;transition:background .2s,color .2s}
+.seg button.on{background:var(--kyo)!important;color:#fff!important;box-shadow:0 2px 8px rgba(35,64,107,.28)!important}
 /* theme toggle */
 .wrap{position:relative}
 .thm{position:absolute;top:18px;right:20px;z-index:30;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.45);color:#1E2B3F;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 6px 16px -6px rgba(30,43,63,.4)}
@@ -1305,7 +1312,7 @@ function mapHTML(){
 }
 function mapHTML0(){
   ZOOM=1;
-  return '<div class="card" style="padding:12px 14px"><h3 style="font-size:18px">行程總覽圖</h3><p class="ovhint" style="margin:4px 0 0">點圖上的景點或行程，會跳出完整資訊；可用右上角按鈕或雙指縮放。</p></div>'+
+  return '<div class="card mapin"><h3>行程總覽圖</h3><p class="mh">'+IC.map+'<span>點圖上的景點，查看完整資訊</span></p><p class="mh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4M11 8.5v5M8.5 11h5"/></svg><span>右上角按鈕或雙指，可縮放地圖</span></p></div>'+
    '<div class="zwrap" id="zwrap"><div class="zctl" role="group" aria-label="縮放">'+
    '<button type="button" data-zoom="in" aria-label="放大">'+ZI.in+'</button>'+
    '<button type="button" data-zoom="out" aria-label="縮小">'+ZI.out+'</button>'+
@@ -1526,7 +1533,7 @@ function renderNav(){
   $("#menu").innerHTML=NAV.map(([k,t])=>'<button class="navbtn'+(view===k?' on':'')+'" data-nav="'+k+'" aria-current="'+(view===k)+'">'+ICON[k]+'<span>'+t+'</span></button>').join("");
 }
 function parseHash(){const h=(location.hash||"#overview").slice(1).split("/");return{v:h[0],d:+h[1]||0}}
-function go(v,d){location.hash=v==="daily"?"#daily/"+(d||S.day||1):v==="food"?"#food/"+(d||0):"#"+v}
+function go(v,d){location.hash=v==="daily"?"#daily/"+(d||S.day||1):v==="food"?"#food/"+(d===undefined?9:d):"#"+v}
 function toMenu(){const b4=location.hash;go("overview");if(location.hash===b4||b4==="")render();window.scrollTo({top:0,behavior:reduce()?"auto":"smooth"})}
 function backBtn(){return ""}
 
@@ -2396,11 +2403,9 @@ function hpListHTML(){
 }
 function hpPhHTML(){return HPPH.map((u,i)=>'<div class="th"><img src="'+u+'" alt="菜單照片 '+(i+1)+'"><button class="o" type="button" data-hp="view:'+i+'" aria-label="放大菜單照片 '+(i+1)+'"></button><button class="x" type="button" data-hp="ph:'+i+'" aria-label="移除照片">×</button></div>').join('')}
 function helperHTML(){
-  return '<div class="dayhead"><h2>點餐小幫手</h2></div><div class="card hp"><p class="hpn" style="margin-top:0">流程：<b>看懂菜單 → 加入點餐單 → 把日文清單給店員看</b>。清單會存在這支手機，離線也能用。</p></div>'+
-  '<div class="card hp"><h3>① 菜單照片</h3><p class="hpn">先拍下菜單，方便邊看邊點。<b>這個網頁無法自動辨識照片文字</b>（沒有伺服器，照片也不會上傳）。要翻譯整份菜單，請用手機內建的相機翻譯或 Google Lens 即時翻譯；也可以把菜單照片傳給 Claude，請它整理成中英對照。</p>'+
-  '<label class="hpb t pri hpfile">拍照／選擇菜單照片<input type="file" accept="image/*" multiple hidden data-hpfile></label><div class="hpph" id="hpPh">'+hpPhHTML()+'</div><p class="hpn" style="margin-bottom:0">照片只暫存在畫面上，離開網頁就會清掉。</p></div>'+
-  '<div class="card hp"><h3>② 貼上菜單文字（選用）</h3><p class="hpn">iPhone 可長按菜單照片上的文字複製（即時文字），貼到這裡，會自動找出字典裡有的菜名。</p><textarea class="hpin" id="hpTxt" placeholder="貼上日文菜單文字" lang="ja"></textarea><div class="hpbar"><button class="hpb t" type="button" data-hp="match">比對菜名</button></div><div id="hpMatch">'+hpMatchHTML()+'</div></div>'+
-  '<div class="card hp"><h3>③ 查菜名</h3><input class="hpin" id="hpQ" type="search" placeholder="輸入中文、英文或日文，例如：豬排" value="'+esc(HPQ)+'" data-hpq><div class="hpchips">'+['全部'].concat(HPC).map(c=>'<button class="hpch'+(c===HPCAT&&!HPQ?' on':'')+'" type="button" data-hp="cat:'+esc(c)+'">'+c+'</button>').join('')+'</div><div id="hpRes">'+hpResHTML()+'</div>'+
+  return '<div class="dayhead"><h2>點餐小幫手</h2></div><div class="card hp"><p class="hpn" style="margin-top:0">流程：<b>看懂菜單 → 加入點餐單 → 把日文清單給店員看</b>，看懂菜單可用手機內建的相機翻譯。清單會存在這支手機，離線也能用。</p></div>'+
+  '<div class="card hp"><h3>① 貼上菜單文字（選用）</h3><p class="hpn">iPhone 對著菜單照片長按文字，可選「翻譯」看中文，也能選「拷貝」，貼到這裡，會自動找出字典裡有的菜名。</p><textarea class="hpin" id="hpTxt" placeholder="貼上日文菜單文字" lang="ja"></textarea><div class="hpbar"><button class="hpb t" type="button" data-hp="match">比對菜名</button></div><div id="hpMatch">'+hpMatchHTML()+'</div></div>'+
+  '<div class="card hp"><h3>② 查菜名</h3><input class="hpin" id="hpQ" type="search" placeholder="輸入中文、英文或日文，例如：豬排" value="'+esc(HPQ)+'" data-hpq><div class="hpchips">'+['全部'].concat(HPC).map(c=>'<button class="hpch'+(c===HPCAT&&!HPQ?' on':'')+'" type="button" data-hp="cat:'+esc(c)+'">'+c+'</button>').join('')+'</div><div id="hpRes">'+hpResHTML()+'</div>'+
   '<h3 style="margin-top:14px">自己加</h3><input class="hpin" id="hpCj" placeholder="日文菜名（照著菜單抄）" lang="ja"><input class="hpin" id="hpCz" placeholder="備註（中文，選填）" style="margin-top:8px"><div class="hpbar"><button class="hpb t" type="button" data-hp="custom">加入點餐單</button></div></div>'+
   '<div class="card hp" id="hpList">'+hpListHTML()+'</div>';
 }
@@ -2456,7 +2461,7 @@ function render(){
   view=["overview","map","daily","food","list","budget","stay"].includes(h.v)?h.v:"overview";
   if(h.v==="map")OVT=h.d===1?1:0;
   if(h.v==="daily"&&h.d>=1&&h.d<=6)S.day=h.d;
-  if(h.v==="food")S.fday=((h.d>=0&&h.d<=6)||h.d===9)?h.d:0;
+  if(h.v==="food")S.fday=(location.hash||"")==="#food"?9:((h.d>=0&&h.d<=6)||h.d===9)?h.d:0;
   renderNav();
   {const nw=$("#now"),dn=tripDay(),on=view==="overview"&&panelOn();nw.hidden=!on;if(!on){nw.innerHTML="";nw.dataset.h=""}}
   const c=$("#content");
