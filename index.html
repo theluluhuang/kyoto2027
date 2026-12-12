@@ -649,7 +649,7 @@ html[data-theme=dark] .fsb{background:rgba(30,40,58,.55);border-color:rgba(255,2
 .hpin{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--hair);padding:0 12px;font-size:16px;background:var(--card);color:var(--ink);box-sizing:border-box;font-family:inherit}
 textarea.hpin{padding:10px 12px;min-height:84px;line-height:1.5}
 .hpb{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--hair);background:var(--card);color:var(--ink);font-size:20px;line-height:1;padding:0 12px;cursor:pointer;font-family:inherit}
-.hpb.t{font-size:15px;font-weight:600}
+.hpb.t{font-size:15px;font-weight:600;white-space:nowrap}
 .hpb.pri{background:var(--shu);color:#fff;border-color:transparent}
 .hpb.sm{min-width:36px;min-height:36px;font-size:17px;padding:0 8px}
 .hpbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -704,6 +704,20 @@ label.hpfile{display:inline-flex;align-items:center;justify-content:center;curso
 .seg{border-radius:99px;padding:4px;gap:0}
 .seg button,.seg button.on{border-radius:99px!important;border:0!important;box-shadow:none!important;background:transparent!important;color:var(--ink)!important;transition:background .2s,color .2s}
 .seg button.on{background:var(--kyo)!important;color:#fff!important;box-shadow:0 2px 8px rgba(35,64,107,.28)!important}
+.hpmt{display:block;color:var(--shu);font-size:13px}
+.hpreq{margin-top:4px;min-height:36px;padding:0 12px;border-radius:99px;border:1px dashed var(--hair);background:transparent;color:var(--ink);font-size:13px;font-family:inherit;cursor:pointer}
+#hpShow .md{display:block;font-size:19px;font-weight:500;padding-left:6px;margin-top:4px}
+#hpShow .md small{display:inline;margin-left:8px}
+#hpShow .nh{font-size:15px;color:#666;margin:18px 0 4px}
+#hpSheet{position:fixed;inset:0;z-index:9990;display:flex;flex-direction:column;justify-content:flex-end}
+#hpSheet .bk{position:absolute;inset:0;background:rgba(10,16,28,.45)}
+#hpSheet .pn{position:relative;background:#fff;color:#1E2B3F;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto;box-shadow:0 -8px 30px rgba(10,16,28,.25)}
+#hpSheet .sh b{display:block;font-size:20px}
+#hpSheet .sh span{font-size:14px;opacity:.75}
+html[data-theme=dark] #hpSheet .pn{background:#1B2536;color:#EAF0F8}
+html[data-theme=dark] #hpSheet .hpch,html[data-theme=dark] #hpSheet .hpb{background:#26334A;color:#EAF0F8;border-color:#3A4A66}
+html[data-theme=dark] #hpSheet .hpch.on{background:#4A78C2;color:#fff}
+html[data-theme=dark] #hpSheet .hpb.pri{background:#C8402B;color:#fff}
 /* theme toggle */
 .wrap{position:relative}
 .thm{position:absolute;top:18px;right:20px;z-index:30;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.45);color:#1E2B3F;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:0 6px 16px -6px rgba(30,43,63,.4)}
@@ -2375,9 +2389,24 @@ const HPD=`豬排・炸物|とんかつ|炸豬排|Pork cutlet (tonkatsu)
 附加・特殊要求|フォーク|叉子|Fork
 附加・特殊要求|持ち帰り|外帶|Takeout`.split("\n").map((l,i)=>{const a=l.split("|");return{i:i,c:a[0],ja:a[1],zh:a[2],en:a[3]}});
 const HPC=HPD.map(x=>x.c).filter((c,i,a)=>a.indexOf(c)===i);
-const HPN=[["卵アレルギーです","我對蛋過敏"],["ねぎ抜きでお願いします","請不要放蔥"],["わさび抜きでお願いします","請不要放芥末"],["辛いものが苦手です","我不太能吃辣"],["取り皿をください","請給我分食小盤"],["お会計は別々でお願いします","請分開結帳"]];
+const HPN=[["お冷をください","請給我冰水"],["取り皿をください","請給我分食小盤"],["料理を一緒に出してください","請一起上菜"],["飲み物を先にお願いします","飲料請先上"],["お会計は別々でお願いします","請分開結帳"]];
+const HPMS={
+ "豬排・炸物":"大盛り|加大份,ご飯少なめ|飯少一點,塩でお願いします|用鹽吃,ソースは別でお願いします|醬汁分開放,食後にお願いします|飯後再上",
+ "丼・定食":"大盛り|加大份,ご飯少なめ|飯少一點,ねぎ抜き|不要蔥,辛さ控えめ|少辣,食後にお願いします|飯後再上",
+ "麵類・餃子":"大盛り|加大份,麺かため|麵硬一點,麺やわらかめ|麵軟一點,味薄め|味道淡一點,味濃いめ|味道濃一點,ねぎ抜き|不要蔥,辛さ控えめ|少辣",
+ "壽司・海鮮":"わさび抜き|不要芥末,シャリ少なめ|飯少一點,大盛り|加大份,先にお願いします|先上這道",
+ "燒肉・鍋物":"よく焼きでお願いします|烤熟一點,タレ少なめ|醬少一點,ねぎ抜き|不要蔥,辛さ控えめ|少辣,先にお願いします|先上這道",
+ "居酒屋・串燒":"塩でお願いします|用鹽烤,タレでお願いします|用醬烤,わさび抜き|不要芥末,辛さ控えめ|少辣,先にお願いします|先上這道",
+ "飲料・酒":"氷なし|去冰,氷少なめ|少冰,ホットで|要熱的,アイスで|要冰的,先にお願いします|先上這道",
+ "咖啡・甜點":"ホットで|要熱的,アイスで|要冰的,砂糖なし|不加糖,ミルクなし|不加奶,食後にお願いします|飯後再上",
+ "_":"大盛り|加大份,ねぎ抜き|不要蔥,わさび抜き|不要芥末,辛さ控えめ|少辣,先にお願いします|先上這道,食後にお願いします|飯後再上"};
+Object.keys(HPMS).forEach(k=>{HPMS[k]=HPMS[k].split(",").map(a=>a.split("|"))});
+const HPMOD=[].concat.apply([],Object.keys(HPMS).map(k=>HPMS[k]));
+function hpSet(x){const c=x.c||((HPD.filter(d=>d.ja===x.ja)[0]||{}).c);return HPMS[c]||HPMS._}
+let HPOPEN=null;
 let HP={items:[],note:[],ppl:5},HPPH=[],HPQ="",HPCAT=HPC[0],HPM=null,HPZ=1,HPUNDO=null;
 try{const r=JSON.parse(localStorage.getItem("kyoto-hp-v1")||"null");if(r&&Array.isArray(r.items))HP=Object.assign(HP,r)}catch(e){}
+HP.note=(HP.note||[]).filter(n=>n!=="卵アレルギーです"&&n!=="辛いものが苦手です");
 const hpSave=()=>{try{localStorage.setItem("kyoto-hp-v1",JSON.stringify(HP))}catch(e){}};
 function hpRowHTML(x){return '<div class="hpr"><div class="hpt"><b lang="ja">'+esc(x.ja)+'</b><span>'+esc(x.zh)+'</span><small>'+esc(x.en)+'</small></div>'+
   '<button class="say" type="button" data-say="'+esc(x.ja)+'" aria-label="播放日文發音：'+esc(x.zh)+'">'+SAY_IC+'</button>'+
@@ -2395,29 +2424,48 @@ function hpListHTML(){
   const it=HP.items,tot=it.reduce((a,x)=>a+x.q,0);
   let h='<h3>我的點餐單'+(tot?'（共 '+tot+' 份）':'')+'</h3>';
   if(!it.length)return h+(HPUNDO?'<div class="hpr"><div class="hpt"><b style="font-size:15px">已清空點餐單</b></div><button class="hpb t pri" type="button" data-hp="undo">復原</button></div>':'')+'<p class="hpn">還沒有品項。到上方查菜名按「＋」，或自己輸入日文菜名。</p>';
-  h+=it.map((x,i)=>'<div class="hpr"><div class="hpt"><b lang="ja">'+esc(x.ja)+'</b>'+(x.zh?'<span>'+esc(x.zh)+'</span>':'')+'</div><div class="hpq"><button class="hpb sm" type="button" data-hp="dec:'+i+'" aria-label="減少">−</button><i>'+x.q+'</i><button class="hpb sm" type="button" data-hp="inc:'+i+'" aria-label="增加">＋</button></div><button class="hpb sm" type="button" data-hp="del:'+i+'" aria-label="刪除 '+esc(x.zh||x.ja)+'">×</button></div>').join('');
+  h+=it.map((x,i)=>{const m=x.mods||[];
+    return '<div class="hpr"><div class="hpt"><b lang="ja">'+esc(x.ja)+'</b>'+(x.zh?'<span>'+esc(x.zh)+'</span>':'')+
+    (m.length?'<span class="hpmt">'+m.map(k=>esc(k)+'（'+esc((HPMOD.filter(a=>a[0]===k)[0]||[0,""])[1])+'）').join('、')+'</span>':'')+
+    '<button class="hpreq" type="button" data-hp="mod:'+i+'">'+(m.length?'改要求':'加要求')+'</button></div>'+
+    '<div class="hpq"><button class="hpb sm" type="button" data-hp="dec:'+i+'" aria-label="減少">−</button><i>'+x.q+'</i><button class="hpb sm" type="button" data-hp="inc:'+i+'" aria-label="增加">＋</button></div><button class="hpb sm" type="button" data-hp="del:'+i+'" aria-label="刪除 '+esc(x.zh||x.ja)+'">×</button></div>'}).join('');
   h+='<div class="hpr"><div class="hpt"><b style="font-size:15px">用餐人數</b></div><div class="hpq"><button class="hpb sm" type="button" data-hp="pdec" aria-label="人數減少">−</button><i>'+HP.ppl+'</i><button class="hpb sm" type="button" data-hp="pinc" aria-label="人數增加">＋</button></div></div>';
-  h+='<p class="hpn" style="margin-bottom:0">給店員的補充（可複選）</p><div class="hpchips">'+HPN.map((n,i)=>'<button class="hpch'+(HP.note.indexOf(n[0])>=0?' on':'')+'" type="button" data-hp="note:'+i+'">'+n[1]+'</button>').join('')+'</div>';
-  h+='<div class="hpbar"><button class="hpb t pri" type="button" data-hp="show">給店員看（日文）</button><button class="hpb t" type="button" data-hp="copy">複製日文</button><button class="hpb t" type="button" data-hp="clear">清空</button></div>';
   return h;
 }
+function hpGlobHTML(){
+  const cu=HP.note.filter(n=>!HPN.some(a=>a[0]===n));
+  return '<h3>整桌的要求</h3><p class="hpn" style="margin-top:0">整桌通用的，不用每道菜各選一次（可複選，沒有就跳過）。</p><div class="hpchips" style="margin-top:0">'+HPN.map((n,i)=>'<button class="hpch'+(HP.note.indexOf(n[0])>=0?' on':'')+'" type="button" data-hp="note:'+i+'">'+n[1]+'</button>').join('')+cu.map((n,i)=>'<button class="hpch on" type="button" data-hp="rmn:'+i+'">'+esc(n)+' ×</button>').join('')+'</div>'+
+   '<div class="hpr" style="border:0;padding-top:0;gap:6px"><input class="hpin" id="hpCn" placeholder="其他要求（日文，選填）" lang="ja"><button class="hpb t" type="button" data-hp="cnote">加入</button></div>'+
+   '<div class="hpbar"><button class="hpb t pri" type="button" data-hp="show">給店員看（日文）</button><button class="hpb t" type="button" data-hp="copy">複製日文</button><button class="hpb t" type="button" data-hp="clear">清空</button></div>';
+}
+function hpSheetHTML(i){
+  const x=HP.items[i];if(!x)return '';const m=x.mods||[];
+  return '<div class="bk" data-hp="sclose"></div><div class="pn" role="dialog" aria-label="選擇要求"><div class="sh"><b lang="ja">'+esc(x.ja)+'</b><span>'+esc(x.zh||"")+'</span></div>'+
+   '<p class="hpn" style="margin:8px 0 0">這道菜可能會要的要求（可複選，沒有就直接按完成）</p><div class="hpchips">'+hpSet(x).map((a,k)=>'<button class="hpch'+(m.indexOf(a[0])>=0?' on':'')+'" type="button" data-hp="tm:'+i+'_'+k+'">'+a[1]+'</button>').join('')+'</div>'+
+   '<div class="hpr" style="border:0;padding:4px 0"><div class="hpt"><b style="font-size:15px">份數</b></div><div class="hpq"><button class="hpb sm" type="button" data-hp="sdec:'+i+'" aria-label="減少">−</button><i>'+x.q+'</i><button class="hpb sm" type="button" data-hp="sinc:'+i+'" aria-label="增加">＋</button></div></div>'+
+   '<button class="hpb t pri" type="button" style="width:100%;margin-top:6px" data-hp="sclose">完成</button></div>';
+}
+function hpSheetOpen(i){HPOPEN=i;let d=document.getElementById("hpSheet");if(!d){d=document.createElement("div");d.id="hpSheet";document.body.appendChild(d)}d.innerHTML=hpSheetHTML(i);hpRefresh()}
 function hpPhHTML(){return HPPH.map((u,i)=>'<div class="th"><img src="'+u+'" alt="菜單照片 '+(i+1)+'"><button class="o" type="button" data-hp="view:'+i+'" aria-label="放大菜單照片 '+(i+1)+'"></button><button class="x" type="button" data-hp="ph:'+i+'" aria-label="移除照片">×</button></div>').join('')}
 function helperHTML(){
   return '<div class="dayhead"><h2>點餐小幫手</h2></div><div class="card hp"><p class="hpn" style="margin-top:0">流程：<b>看懂菜單 → 加入點餐單 → 把日文清單給店員看</b>，看懂菜單可用手機內建的相機翻譯。清單會存在這支手機，離線也能用。</p></div>'+
   '<div class="card hp"><h3>① 貼上菜單文字（選用）</h3><p class="hpn">iPhone 對著菜單照片長按文字，可選「翻譯」看中文，也能選「拷貝」，貼到這裡，會自動找出字典裡有的菜名。</p><textarea class="hpin" id="hpTxt" placeholder="貼上日文菜單文字" lang="ja"></textarea><div class="hpbar"><button class="hpb t" type="button" data-hp="match">比對菜名</button></div><div id="hpMatch">'+hpMatchHTML()+'</div></div>'+
   '<div class="card hp"><h3>② 查菜名</h3><input class="hpin" id="hpQ" type="search" placeholder="輸入中文、英文或日文，例如：豬排" value="'+esc(HPQ)+'" data-hpq><div class="hpchips">'+['全部'].concat(HPC).map(c=>'<button class="hpch'+(c===HPCAT&&!HPQ?' on':'')+'" type="button" data-hp="cat:'+esc(c)+'">'+c+'</button>').join('')+'</div><div id="hpRes">'+hpResHTML()+'</div>'+
   '<h3 style="margin-top:14px">自己加</h3><input class="hpin" id="hpCj" placeholder="日文菜名（照著菜單抄）" lang="ja"><input class="hpin" id="hpCz" placeholder="備註（中文，選填）" style="margin-top:8px"><div class="hpbar"><button class="hpb t" type="button" data-hp="custom">加入點餐單</button></div></div>'+
-  '<div class="card hp" id="hpList">'+hpListHTML()+'</div>';
+  '<div class="card hp" id="hpList">'+hpListHTML()+'</div><div class="card hp" id="hpGlob">'+hpGlobHTML()+'</div>';
 }
-function hpRefresh(){const l=document.getElementById("hpList");if(l)l.innerHTML=hpListHTML()}
+function hpRefresh(){const l=document.getElementById("hpList");if(l)l.innerHTML=hpListHTML();const g=document.getElementById("hpGlob");if(g)g.innerHTML=hpGlobHTML()}
+function hpMods(x){return (x.mods||[])}
 function hpText(){
-  const n=HP.items.map(x=>'・'+x.ja+' ×'+x.q).join("\n");
+  const n=HP.items.map(x=>'・'+x.ja+' ×'+x.q+(hpMods(x).length?'（'+hpMods(x).join('、')+'）':'')).join("\n");
   return 'ご注文をお願いします（'+HP.ppl+'名）\n'+n+(HP.note.length?'\n\n'+HP.note.join("\n"):'')+'\n\n以上でお願いします。';
 }
 function hpShow(){
   const d=document.createElement("div");d.id="hpShow";d.setAttribute("role","dialog");d.setAttribute("aria-label","給店員看的點餐單");
+  const zz=k=>(HPMOD.filter(a=>a[0]===k)[0]||[0,""])[1];
   d.innerHTML='<button class="cl" type="button" data-hp="close">關閉</button><div class="hd" lang="ja">ご注文をお願いします（'+HP.ppl+'名）</div>'+
-   HP.items.map(x=>'<div class="ln" lang="ja"><span>'+esc(x.ja)+(x.zh?'<small>'+esc(x.zh)+'</small>':'')+'</span><em>×'+x.q+'</em></div>').join('')+
+   HP.items.map(x=>'<div class="ln" lang="ja"><span>'+esc(x.ja)+(x.zh?'<small>'+esc(x.zh)+'</small>':'')+hpMods(x).map(k=>'<span class="md">└ '+esc(k)+'<small>'+esc(zz(k))+'</small></span>').join('')+'</span><em>×'+x.q+'</em></div>').join('')+
+   (HP.note.length?'<div class="nh">全体へのお願い</div>':'')+
    HP.note.map(n=>{const z=HPN.filter(a=>a[0]===n)[0];return '<div class="nt" lang="ja">'+esc(n)+(z?'<small style="display:block;font-size:13px;color:#666">'+z[1]+'</small>':'')+'</div>'}).join('')+
    '<div class="ft" lang="ja">以上でお願いします。</div>';
   document.body.appendChild(d);
@@ -2430,14 +2478,20 @@ function hpView(i){
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-hp]");if(!t)return;
   const k=t.dataset.hp,c=k.indexOf(":"),a=c<0?k:k.slice(0,c),b=c<0?"":k.slice(c+1);
-  const add=(ja,zh)=>{HPUNDO=null;const f=HP.items.filter(x=>x.ja===ja)[0];if(f)f.q++;else HP.items.push({ja:ja,zh:zh||"",q:1});hpSave();hpRefresh()};
-  if(a==="add"){const x=HPD[+b];add(x.ja,x.zh.replace(/（.*?）/g,""));t.textContent="✓";setTimeout(()=>{t.textContent="＋"},700);return}
+  const add=(ja,zh,c)=>{HPUNDO=null;let f=HP.items.filter(x=>x.ja===ja&&!(x.mods&&x.mods.length))[0];if(f)f.q++;else{f={ja:ja,zh:zh||"",q:1,mods:[],c:c};HP.items.push(f)}hpSave();hpSheetOpen(HP.items.indexOf(f))};
+  if(a==="add"){const x=HPD[+b];add(x.ja,x.zh.replace(/（.*?）/g,""),x.c);t.textContent="✓";setTimeout(()=>{t.textContent="＋"},700);return}
   if(a==="inc"){HP.items[+b].q++;hpSave();hpRefresh();return}
   if(a==="dec"){const x=HP.items[+b];if(x.q>1)x.q--;else HP.items.splice(+b,1);hpSave();hpRefresh();return}
   if(a==="del"){HP.items.splice(+b,1);hpSave();hpRefresh();return}
   if(a==="pinc"){HP.ppl=Math.min(20,HP.ppl+1);hpSave();hpRefresh();return}
   if(a==="pdec"){HP.ppl=Math.max(1,HP.ppl-1);hpSave();hpRefresh();return}
   if(a==="note"){const n=HPN[+b][0],i=HP.note.indexOf(n);if(i>=0)HP.note.splice(i,1);else HP.note.push(n);hpSave();hpRefresh();return}
+  if(a==="mod"){hpSheetOpen(+b);return}
+  if(a==="sclose"){const d=document.getElementById("hpSheet");if(d)d.remove();HPOPEN=null;return}
+  if(a==="sinc"||a==="sdec"){const x=HP.items[+b];if(x){x.q=Math.max(1,x.q+(a==="sinc"?1:-1));hpSave();hpSheetOpen(+b)}return}
+  if(a==="tm"){const p=b.split("_"),x=HP.items[+p[0]],k=hpSet(x)[+p[1]][0];x.mods=x.mods||[];const q=x.mods.indexOf(k);if(q>=0)x.mods.splice(q,1);else x.mods.push(k);hpSave();hpSheetOpen(+p[0]);return}
+  if(a==="cnote"){const c=document.getElementById("hpCn");const v=c.value.trim();if(!v)return;if(HP.note.indexOf(v)<0)HP.note.push(v);hpSave();hpRefresh();return}
+  if(a==="rmn"){const cu=HP.note.filter(n=>!HPN.some(z=>z[0]===n));HP.note.splice(HP.note.indexOf(cu[+b]),1);hpSave();hpRefresh();return}
   if(a==="clear"){HPUNDO={items:HP.items,note:HP.note};HP.items=[];HP.note=[];hpSave();hpRefresh();return}
   if(a==="undo"){if(HPUNDO){HP.items=HPUNDO.items;HP.note=HPUNDO.note;HPUNDO=null;hpSave();hpRefresh()}return}
   if(a==="copy"){copyText(hpText(),t);return}
