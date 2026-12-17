@@ -413,6 +413,16 @@ h1,h2,h3,.nm,.tg,.fest b,.dbtn,.btn,.bp-pt,.bp-mid{text-wrap:balance}
 .rf input[type=date],.rf input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left;line-height:46px}
 .rf input::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
 .rv-add{border-top:var(--line);margin-top:6px;padding-top:12px}
+.rv-info{margin:10px 0 4px;padding:2px 12px;border:1px solid rgba(35,64,107,.16);border-radius:14px;background:rgba(255,255,255,.55)}
+.rv-info .ri{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:9px 0;font-size:15px;line-height:1.6;border-top:1px dashed rgba(35,64,107,.2)}
+.rv-info .ri:first-child{border-top:0}
+.rv-info .ri.full{grid-template-columns:minmax(0,1fr)}
+.rv-info .ri b{font-weight:700;font-size:14px;color:var(--muted);line-height:1.7}
+.rv-info .ri a{font-weight:700}
+html[data-theme=dark] .rv-info{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+html[data-theme=dark] .rv-info .ri{border-top-color:rgba(255,255,255,.14)}
+html[data-theme=dark] .rv-info .ri:first-child{border-top:0}
+html[data-theme=dark] .rv-info .ri b{color:#9FB6D3}
 .opt{border-top:1.5px dashed rgba(35,64,107,.25);margin-top:10px;padding-top:8px}
 .opt.f{border-top:0;margin-top:4px;padding-top:0}
 .opt h3{font-size:18px;line-height:1.45;margin:0 0 2px}
@@ -1148,7 +1158,7 @@ const FIELD_DEF={};
 
 /* 預約餐廳（日期、時間、訂位編號可在「餐廳 → 預約」分頁選填） */
 const RES_DEF=[
- {id:"r3",name:"炭炉まん（Sumi Roman／炭火居酒屋）",date:"2027-02-02",time:"20:30",done:true,no:"",open:"已訂位（2026/12/18 經 Hot Pepper，無手續費）",url:"https://www.hotpepper.jp/strJ003498486/",note:"5 人、禁煙桌位、只訂座（餐點現場點）｜取消費：日本時間 2/2 16:00 起每人 ¥3,000｜Hot Pepper 網站可改／取消至日本時間 2/2 00:00｜用餐 2 小時，遲到 15 分鐘未聯絡可能取消｜店家電話 +81-50-1725-3365",map:"Sumi Roman 京都 烏丸"},
+ {id:"r3",name:"炭炉まん（Sumi Roman／炭火居酒屋）",date:"2027-02-02",time:"20:30",done:true,no:"",open:"已訂位（2026/12/18 經 Hot Pepper，無手續費）",url:"https://www.hotpepper.jp/strJ003498486/",note:"訂位內容：5 人・禁煙桌位・只訂座（餐點現場點）｜取消費：每人 ¥3,000（日本時間 2/2 16:00 起）｜修改／取消：Hot Pepper 網站可操作至 2/2 00:00（日本時間）｜用餐規定：限 2 小時；遲到 15 分鐘未聯絡可能取消｜店家電話：+81-50-1725-3365",map:"Sumi Roman 京都 烏丸"},
  {id:"r2",name:"京洛焼肉やぶ（河原町）",date:"2027-02-03",time:"18:30",open:"1 個月前開放（以官方訂位頁為準）",url:"https://maps.app.goo.gl/2YsqoYKssCVwkzmV9",note:"2/3 晚餐｜阪急河原町站步行約 1 分｜官方營業 17:00–翌 2:00（料理／飲料 L.O. 翌 1:00），全年無休；電話 075-746-6653。預約開放日以官方訂位頁確認。",map:"京洛焼肉やぶ"},
  {id:"r4",name:"いとおかし（日式早餐）",date:"2027-02-05",time:"09:00",open:"1 個月前，每月 1 日公布（以 TableCheck 頁面為準）",url:"https://www.tablecheck.com/zh-TW/kyoto-itookashi",note:"極厚銀鮭定食 ¥2,500｜完全預約制，使用 TableCheck；官方目前列 7:00–14:30、不定休。2/5 09:00 是否開放以訂位頁為準。",map:"京都 いとおかし"},
  {id:"r1",name:"和牛 壽喜燒 京都五天五 烏丸",date:"2027-02-05",time:"18:30",open:"1 個月前開放（以官方訂位頁為準）",url:"https://maps.app.goo.gl/wqqwBrqtephMcpgu5",note:"除夕年夜飯｜5 人｜官方目前列『並』¥5,500、『上』¥8,800、『特上』¥13,200、『極上』¥22,000（各 6 道）；用餐限 120 分鐘｜電話 075-212-0500",map:"https://maps.app.goo.gl/wqqwBrqtephMcpgu5"}
@@ -2172,13 +2182,23 @@ function resSchedHTML(){
    '<p style="font-size:15px;margin:2px 0 4px">依「開放訂位」推算的日期由早到晚排列，到時間就去訂；訂好後打勾，會自動從這裡移走。</p>'+
    (rows.length?rows.map(item).join(""):'<p style="padding:10px 0">目前沒有待訂的餐廳 🎉</p>')+'</div>';
 }
+/* 已預約餐廳的資訊：備註以「｜」分段、「：」前為標題，排成一列一列 */
+function resInfoHTML(r){
+  const rows=[];
+  if(r.alt)rows.push(["備選時間",r.alt]);
+  if(r.no)rows.push(["預約資訊",r.no]);
+  String(r.note||"").split(/\s*｜\s*/).filter(Boolean).forEach(s=>{const i=s.indexOf("：");rows.push(i>0&&i<=6?[s.slice(0,i),s.slice(i+1)]:["",s])});
+  if(!rows.length)return "";
+  const val=v=>/^\+?[\d\-\s()]{8,}$/.test(v.trim())?'<a href="tel:'+v.replace(/[^\d+]/g,"")+'">'+esc(v.trim())+'</a>':esc(v);
+  return '<div class="rv-info">'+rows.map(([k,v])=>k?'<div class="ri"><b>'+esc(k)+'</b><span>'+val(v)+'</span></div>':'<div class="ri full"><span>'+esc(v)+'</span></div>').join("")+'</div>';
+}
 function resAllHTML(){
   const cmp=(a,b)=>(a.date||"9")<(b.date||"9")?-1:(a.date||"9")>(b.date||"9")?1:(a.time||"")<(b.time||"")?-1:0;
   const all=resList().slice().sort(cmp),done=all.filter(r=>r.done),plan=all.filter(r=>!r.done);
   const fmt=d=>d?d.slice(5).replace("-","/"):"日期待定";
   const doneRow=r=>'<div class="rv is-sum" id="rc-'+r.id+'"><input type="checkbox" checked aria-label="取消已預約" data-res-done="'+r.id+'">'+
     '<div><div class="nm">'+esc(r.name)+'</div><div style="font-size:16px"><b>'+fmt(r.date)+(r.time?' '+esc(r.time):'')+'</b></div>'+
-    (r.alt?'<div style="font-size:15px">備選時間：'+esc(r.alt)+'</div>':'')+(r.no?'<div style="font-size:15px">預約資訊：'+esc(r.no)+'</div>':'')+(r.note?'<div style="font-size:15px;opacity:.85">備註：'+esc(r.note)+'</div>':'')+
+    resInfoHTML(r)+
     '<div class="acts">'+(r.map?'<a class="btn" target="_blank" rel="noopener" href="'+mapUrl(r.map)+'">'+IC.map+' 地圖</a>':'')+((r.url||r.link)?'<a class="btn" target="_blank" rel="noopener" href="'+esc(r.url||r.link)+'">'+(r.done?IC.copy+' 訂位資訊':IC.link+' 訂位連結')+'</a>':'')+'</div></div></div>';
   return '<div class="card"><div class="rv-h"><h3>✅ 所有預約餐廳</h3><span class="tg ok" style="margin:0">已預約 '+done.length+' 間</span></div>'+
    (done.length?done.map(doneRow).join(""):'<p style="padding:10px 0 2px">目前還沒有已預約的餐廳。下方打勾完成的餐廳會自動出現在這裡。</p>')+'</div>'+
