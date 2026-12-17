@@ -957,8 +957,8 @@ const DAYS=[
    rows:[["時間","2027 年實際開始時間待官方公布；2026 年官方與旅遊媒體只寫「午後」，沒有公布確切時刻，舊資料的 18:00 只當參考"],["人潮","官方例年約 50 萬人參拜、露店約 800 家（2/2、2/3 兩天，2026 資料）；占位要幾點到未查到"],["交通","節分祭期間境內臨時停車場禁止停車，官方請搭大眾運輸；京阪出町柳站步行約 15–20 分"],["攻略","入場免費；附抽獎券的厄除福豆每袋 ¥300（2026）。2/2、2/3 都是平日；2026 年有人潮即時影像，2027 年是否再辦未查到"]],map:"吉田神社 京都"},
   TR("🚌🚕","市巴士 201／計程車","吉田神社","Sumi Roman（烏丸）","巴士約 22 分＋步行；計程車約 15–20 分（約 19:15 出發）","大眾運輸：從「京大正門前」搭市巴士 201 往四条大宮方向，在「四条烏丸」下車，步行約 3–5 分到店。現行參考 ¥230／人；5 人合計約 ¥1,150。",
      "訂位 20:30，巴士候車與節分人潮可能延誤，建議提早出發；若時間緊可考慮計程車，但需確認 5 人座車型及節分交通管制。",true),
-  {id:"d1j",jp:"炭炉まん",k:"food",t:"20:30–22:30",n:"晚餐｜Sumi Roman（炭爐居酒屋，烏丸）",d:"京都町家改建的炭火居酒屋，離飯店近。訂位 20:30（若只剩 20:00 就先訂 20:00）；旺季座位限 2 小時，遲到超過 15 分鐘未聯絡會被視為取消。",
-   rows:[["推薦餐點","炭火套餐（約 ¥5,500，9 道）、阿波黑牛豪華炭燒全餐（約 ¥6,600，8 道，人氣第一），皆含無限暢飲"],["人均","約 ¥5,500–6,600（套餐；單點約 ¥4,000–6,000）"],["訂位","1 個月前，每月 1 日開放，約 2027/1/1，連結見「餐廳 → 預約」"],["營業","17:00–23:30（L.O. 23:00）"]],map:"Sumi Roman 京都 烏丸"},
+  {id:"d1j",res:"r3",jp:"炭炉まん",k:"food",t:"20:30–22:30",n:"晚餐｜Sumi Roman（炭爐居酒屋，烏丸）",d:"京都町家改建的炭火居酒屋，離飯店近。已訂 20:30（Hot Pepper，5 人，禁煙桌位）；用餐限 2 小時，遲到 15 分鐘以上請先打電話給店家，未聯絡可能被取消。",
+   rows:[["推薦餐點","炭火套餐（約 ¥5,500，9 道）、阿波黑牛豪華炭燒全餐（約 ¥6,600，8 道，人氣第一），皆含無限暢飲；只訂座位，餐點到店再點"],["人均","約 ¥5,500–6,600（套餐；單點約 ¥4,000–6,000）"],["訂位","已訂位：2/2 20:30，5 人，禁煙桌位（Hot Pepper）。取消費每人 ¥3,000（日本時間 2/2 16:00 起）；詳見「餐廳 → 預約」"],["營業","17:00–23:30（L.O. 23:00）"]],map:"Sumi Roman 京都 烏丸"},
   TR("🚶","步行","Sumi Roman","飯店","約 10 分","22:30 結束後步行回飯店；也可叫計程車"),
   {id:"d1i",k:"hotel",t:"22:30 後",n:"回飯店休息",d:"在大浴場放鬆身心。明天出發較晚，可以多睡一些，為 2/3 深夜的火爐祭保留體力。",map:HOTEL.maps}
  ],
@@ -1126,7 +1126,7 @@ const CK={
  ],
  food:[
   {id:"f4",text:"2/2 午餐｜Outlet（まめ寅或いきいき寿司）",note:"兩間都不接受預約，現場候位"},
-  {id:"f15",text:"2/2 晚餐 20:30｜Sumi Roman（烏丸）",note:"1 個月前，每月 1 日開放訂位，約 2027/1/1",pri:true,link:"https://tabelog.com/tw/kyoto/A2601/A260201/26039250/"},
+  {id:"f15",text:"2/2 晚餐 20:30｜Sumi Roman（烏丸）",note:"已訂位（2026/12/18 經 Hot Pepper，5 人）",done:true,link:"https://www.hotpepper.jp/strJ003498486/"},
   {id:"f16",text:"2/3 早餐｜Smart Coffee（09:25–10:10）",note:"吃完約 10:10 前往下鴨神社",link:"https://maps.app.goo.gl/A1Hqvw9NG5EGdXGV6"},
   {id:"f3",text:"2/3 晚餐 18:30｜京洛焼肉やぶ（河原町）",note:"1 個月前開放訂位；訂位時說明 21:45 前要出發",pri:true,link:"https://maps.app.goo.gl/2YsqoYKssCVwkzmV9"},
   {id:"f7",text:"2/4 午餐｜天橋立",note:"建議先在伊根買點心墊肚子"},
@@ -1172,7 +1172,7 @@ const MEALS={
   {n:"札幌魚河岸57番 いきいき寿司 りんくうプレミアム・アウトレット店（IKI-IKI Sushi）",jp:"札幌魚河岸57番 いきいき寿司 りんくうプレミアム・アウトレット店",tabelog:"3.15（27 則）",google:"未查到",area:"Outlet 內 2F",kind:"迴轉壽司（北海道直送）",dishes:"北海道直送海鮮、紅シャリ（紅醋飯）壽司",pp:"約 ¥2,000–3,999（Tabelog 預算帶，依點量）",map:"https://maps.app.goo.gl/cDCH62z2deZacGNeA",note:"11:00–20:00（食物 L.O. 19:00）；不接受預約。2026/1 才開幕，評論少，Google 評分沒查到。"},
   {n:"Rinku Premium Outlets 美食街",area:"Outlet 內，現場選店",kind:"美食街",dishes:"拉麵、丼飯、定食、炸物（現場挑選）",pp:"約 ¥1,000–1,800",map:"りんくうプレミアム・アウトレット フードコート",note:"免訂位"}]},
  {slot:"晚餐",time:"20:30–22:30",st:"ok",note:"✅ 已訂 20:30（Hot Pepper，5 人）。追儺式後前往，遲到 15 分鐘以上請先打電話給店家。",opts:[
-  {n:"炭炉まん（Sumi Roman／炭爐居酒屋）",resId:"r3",area:"阪急烏丸站步行約 3 分，離飯店近",kind:"炭火居酒屋",dishes:"炭火套餐、豪華套餐（¥5,500／¥6,600／¥8,800，另收席料 ¥330）",pp:"約 ¥5,500–8,800（另有席料 ¥330）",map:"Sumi Roman 京都 烏丸",note:"17:00–23:30（料理 L.O. 23:00）。旺季限 2 小時；遲到超過 15 分鐘未聯絡可能視為取消。"}]}
+  {n:"炭炉まん（Sumi Roman／炭爐居酒屋）",resId:"r3",area:"阪急烏丸站步行約 3 分，離飯店近",kind:"炭火居酒屋",dishes:"炭火套餐、豪華套餐（¥5,500／¥6,600／¥8,800，另收席料 ¥330）",pp:"約 ¥5,500–8,800（另有席料 ¥330）",map:"Sumi Roman 京都 烏丸",note:"已訂位：2/2 20:30，5 人，禁煙桌位（Hot Pepper）。17:00–23:30（料理 L.O. 23:00）。旺季限 2 小時；遲到超過 15 分鐘未聯絡可能視為取消。"}]}
 ],
 2:[
   {slot:"早餐",time:"約 09:25–10:10",st:"sug",note:"悠閒用餐，約 10:10 前往下鴨神社。",opts:[
@@ -1582,7 +1582,9 @@ function ckAll(cat){
   const base=CK[cat].filter(x=>!S.ck.removed[x.id]).map(x=>pw&&pw.notes[x.id]?Object.assign({},x,{note:pw.notes[x.id],wx:true}):x);
   return base.concat(S.ck.custom[cat]||[]);
 }
-function ckStat(){let t=0,d=0;Object.keys(CK).forEach(c=>ckAll(c).forEach(x=>{t++;if(S.ck.done[x.id])d++}));return{t,d,p:t?Math.round(d/t*100):0}}
+/* 清單項目可用 done:true 預設為已完成；使用者手動勾選／取消後以手動為準 */
+const ckIsDone=x=>Object.prototype.hasOwnProperty.call(S.ck.done,x.id)?!!S.ck.done[x.id]:!!x.done;
+function ckStat(){let t=0,d=0;Object.keys(CK).forEach(c=>ckAll(c).forEach(x=>{t++;if(ckIsDone(x))d++}));return{t,d,p:t?Math.round(d/t*100):0}}
 function nuItem(it,label){
   return '<div class="nu-i"><span class="nu-t">'+(label?'<span class="nu-k">'+label+'</span><br>':'')+esc(it.t)+'</span><span class="nu-n">'+it.n+'</span>'+
    (it.map&&it.k!=="air"?'<a class="nu-m" target="_blank" rel="noopener" href="'+mapUrl(it.map)+'">地圖導航 ↗</a>':'')+'</div>';
@@ -1947,7 +1949,7 @@ function copyText(t,btn){
 }
 const PICK_ICON='<span class="pick-icon" role="img" aria-label="推薦首選" title="推薦首選"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.75 5.58 6.16.9-4.46 4.35 1.05 6.14L12 16.87l-5.5 2.9 1.05-6.14L3.1 9.28l6.16-.9L12 2.8z"/></svg></span>';
 function tagsOf(it,extra){
-  return (it.must?'<span class="tg must">必去</span>':'')+(it.tbc?'<span class="tg tbc">待確認</span>':'')+(it.mid?'<span class="tg mid">跨午夜</span>':'')+(it.awardLabel?'<span class="tg award">'+it.awardLabel+'</span>':'')+(extra||'');
+  return (it.res&&(resGet(it.res)||{}).done?'<span class="tg ok">已訂位</span>':'')+(it.must?'<span class="tg must">必去</span>':'')+(it.tbc?'<span class="tg tbc">待確認</span>':'')+(it.mid?'<span class="tg mid">跨午夜</span>':'')+(it.awardLabel?'<span class="tg award">'+it.awardLabel+'</span>':'')+(extra||'');
 }
 function itHTML(it,i,orig){
   const rows=it.rows||[],links=it.links||[],longD=it.d&&_plain(it.d).length>64,jf=jpFoodHTML(itFoodText(it)),wsF=worshipFull(it.id),fold=rows.length>0||links.length>0||longD||!!jf||!!wsF,open=!!EXP[it.id];
@@ -2031,7 +2033,7 @@ function dailyHTML(){
 
 /* ---------- 行前清單 ---------- */
 function ckRow(cat,x,custom){
-  const done=!!S.ck.done[x.id];
+  const done=ckIsDone(x);
   const note=x.note?'<small>'+esc(x.note)+'</small>':'';
   return '<div class="ck'+(done?' is-done':'')+'"><label class="ckl"><input type="checkbox" data-ck="'+esc(x.id)+'"'+(done?' checked':'')+'><span class="txt">'+esc(x.text)+
    (x.pri?'<span class="tg pri">優先</span>':'')+(x.wx?'<span class="tg ok">依預報</span>':'')+note+'</span></label>'+
@@ -2042,7 +2044,7 @@ function listHTML(){
   const st=ckStat();
   let h='<h2 class="stitle">行前清單</h2><div class="card"><b>整體準備進度：'+st.d+' / '+st.t+'（'+st.p+'%）</b><div class="prog" style="margin-top:8px"><i style="width:'+st.p+'%"></i></div></div>';
   Object.keys(CK).forEach(cat=>{
-    const items=ckAll(cat);const d=items.filter(x=>S.ck.done[x.id]).length;
+    const items=ckAll(cat);const d=items.filter(ckIsDone).length;
     h+='<div class="card"><h3 style="font-size:19px">'+CK_TITLE[cat]+'<span class="tg ok">'+d+' / '+items.length+'</span></h3>'+
       (cat==="pack"?'<p style="font-size:15px;margin:4px 0 8px">'+packInfo()+'</p>':'')+
       items.map(x=>ckRow(cat,x)).join("")+
@@ -2270,7 +2272,7 @@ function foodHTML(){
 /* ---------- 待確認事項 ---------- */
 const TODO=[
  ["t1","吉田神社 2027 節分祭時間","官方公告後再核對（公告日未定，約出發前 1–2 個月）"],
- ["t2","八坂神社 花街撒豆時段","同上；公告後也要確認 Sumi Roman 20:30 是否來得及"],
+ ["t2","八坂神社 花街撒豆時段","同上；公告後也要確認 Sumi Roman（已訂 20:30）是否來得及，來不及請先打電話給店家"],
  ["t3","Haruka 2027 時刻表","出發前 1–2 個月 JR 西日本官網確認"],
  ["t4","勝尾寺：回程巴士＋冬季路況","出發前 1–2 週看官網與巴士時刻"],
  ["t5","訂位開放日","Sumi Roman ✅ 已訂好（2/2 20:30）、壽喜燒約 1/5、いとおかし約 1/1 <a href=\"#food/0\">看預約清單</a>"],
