@@ -2138,7 +2138,7 @@ function resCard(r){
    (RES_DEF.some(d=>d.id===r.id&&d.url)?'':'<label class="full">訂位連結<input type="url" value="'+esc(r.url||"")+'" placeholder="貼上訂位網址" maxlength="300" data-res-f="'+r.id+':url"></label>')+
    '<label class="full">預約資訊（訂位人名、人數、編號、電話）<input type="text" value="'+esc(r.no||"")+'" placeholder="訂好再填" maxlength="80" data-res-f="'+r.id+':no"></label>'+
    '<label class="full">備註<textarea maxlength="300" placeholder="取消規則、特殊需求、候補店家…" data-res-f="'+r.id+':note">'+esc(r.note||"")+'</textarea></label></div>'+
-   '<div class="acts">'+(r.map?'<a class="btn" target="_blank" rel="noopener" href="'+mapUrl(r.map)+'">'+IC.map+' 地圖</a>':'')+((r.url||r.link)?'<a class="btn pri" target="_blank" rel="noopener" href="'+esc(r.url||r.link)+'">'+IC.link+' 前往訂位</a>':'')+'<button class="btn" data-res-del="'+r.id+'">移除</button></div></div></div>';
+   '<div class="acts">'+(r.map?'<a class="btn" target="_blank" rel="noopener" href="'+mapUrl(r.map)+'">'+IC.map+' 地圖</a>':'')+((r.url||r.link)?'<a class="btn'+(r.done?'':' pri')+'" target="_blank" rel="noopener" href="'+esc(r.url||r.link)+'">'+(r.done?IC.copy+' 訂位資訊':IC.link+' 前往訂位')+'</a>':'')+'<button class="btn" data-res-del="'+r.id+'">移除</button></div></div></div>';
 }
 
 function lantern(x,sc){return '<g transform="translate('+x+',0) scale('+sc+')"><path d="M20 0V14" stroke="#7a5a2a" stroke-width="2"/><rect x="12" y="12" width="16" height="5" rx="2" fill="#E8B64A"/><ellipse cx="20" cy="34" rx="17" ry="18" fill="#D9482F"/><path d="M20 16C12 24 12 44 20 52M20 16C28 24 28 44 20 52" stroke="#B3321F" stroke-width="1.6" fill="none"/><rect x="12" y="50" width="16" height="5" rx="2" fill="#E8B64A"/><path d="M20 55V70M16 55L14 68M24 55L26 68" stroke="#E8B64A" stroke-width="2" stroke-linecap="round"/><text x="20" y="40" font-size="15" font-weight="900" text-anchor="middle" fill="#F8D77A">福</text></g>'}
@@ -2179,7 +2179,7 @@ function resAllHTML(){
   const doneRow=r=>'<div class="rv is-sum" id="rc-'+r.id+'"><input type="checkbox" checked aria-label="取消已預約" data-res-done="'+r.id+'">'+
     '<div><div class="nm">'+esc(r.name)+'</div><div style="font-size:16px"><b>'+fmt(r.date)+(r.time?' '+esc(r.time):'')+'</b></div>'+
     (r.alt?'<div style="font-size:15px">備選時間：'+esc(r.alt)+'</div>':'')+(r.no?'<div style="font-size:15px">預約資訊：'+esc(r.no)+'</div>':'')+(r.note?'<div style="font-size:15px;opacity:.85">備註：'+esc(r.note)+'</div>':'')+
-    '<div class="acts">'+(r.map?'<a class="btn" target="_blank" rel="noopener" href="'+mapUrl(r.map)+'">'+IC.map+' 地圖</a>':'')+((r.url||r.link)?'<a class="btn" target="_blank" rel="noopener" href="'+esc(r.url||r.link)+'">'+IC.link+' 訂位連結</a>':'')+'</div></div></div>';
+    '<div class="acts">'+(r.map?'<a class="btn" target="_blank" rel="noopener" href="'+mapUrl(r.map)+'">'+IC.map+' 地圖</a>':'')+((r.url||r.link)?'<a class="btn" target="_blank" rel="noopener" href="'+esc(r.url||r.link)+'">'+(r.done?IC.copy+' 訂位資訊':IC.link+' 訂位連結')+'</a>':'')+'</div></div></div>';
   return '<div class="card"><div class="rv-h"><h3>✅ 所有預約餐廳</h3><span class="tg ok" style="margin:0">已預約 '+done.length+' 間</span></div>'+
    (done.length?done.map(doneRow).join(""):'<p style="padding:10px 0 2px">目前還沒有已預約的餐廳。下方打勾完成的餐廳會自動出現在這裡。</p>')+'</div>'+
    resSchedHTML()+
