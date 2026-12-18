@@ -1792,7 +1792,7 @@ function sayJa(txt,btn){
 function ovHTML(){
   const st=ckStat(),dn=tripDay(),trip=nowMs()>=Date.parse(TRIP.start)&&dn>=1&&dn<=6;
   return FLIGHTS.map(bp).join("")+
-   '<div class="card"><h3 style="font-size:18px">住宿｜全程同一間</h3><p class="nm" style="margin-top:6px">'+HOTEL.name+'</p><p style="font-size:15px;opacity:.8">'+HOTEL.jp+'</p>'+
+   '<div class="card"><h3 style="font-size:18px">住宿｜全程同一間</h3><p class="nm" style="margin-top:6px;font-size:17px;font-weight:700">'+HOTEL.name+'</p><p style="font-size:15px;opacity:.8">'+HOTEL.jp+'</p>'+
    '<dl class="kv" style="margin-top:8px">'+
    '<dt>地址</dt><dd>'+HOTEL.addrJp+'<br><span style="font-size:14px;opacity:.8">計程車可直接出示這行日文地址</span></dd>'+
    '<dt>最近車站</dt><dd>地鐵烏丸線「五條」站步行約 4 分；阪急「烏丸」站步行約 7 分</dd>'+
