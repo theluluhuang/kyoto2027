@@ -316,7 +316,7 @@ html[data-theme=dark] .bnav button:not(.on){color:#9FB6D3}
 .bpi{border:var(--line);border-radius:10px;min-height:40px;width:100%;padding:0 8px;font-size:16px;background:#fff}
 /* 旅途模式：朱印風小章 */
 .chips{align-items:center}
-.tseal{margin-left:auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border:2px solid var(--shu);border-radius:10px;color:var(--shu);background:rgba(255,253,248,.75);box-shadow:inset 0 0 0 3px rgba(255,253,248,.9),inset 0 0 0 4px var(--shu);transform:rotate(-6deg);line-height:1.1;flex:none;margin-top:-18px}
+.tseal{margin-left:auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border:2px solid var(--shu);border-radius:10px;color:var(--shu);background:rgba(255,253,248,.75);box-shadow:inset 0 0 0 3px rgba(255,253,248,.9),inset 0 0 0 4px var(--shu);transform:rotate(-6deg);line-height:1.1;flex:none;margin-top:-8px}
 .tseal[hidden]{display:none}
 .tseal b{font-size:13px;letter-spacing:.12em;font-weight:800;margin-right:-.12em}
 .tseal i{font-style:normal;font-family:"Noto Serif TC","Shippori Mincho",serif;font-size:17px;font-weight:700;margin-top:2px}
@@ -328,13 +328,16 @@ html[data-theme=dark] .tseal{background:rgba(12,18,29,.6);box-shadow:inset 0 0 0
 @media (prefers-reduced-motion:reduce){.tseal.stamp,.tm-fade{animation:none}}
 .tm-alert{border-color:rgba(200,70,40,.35)!important;background:rgba(255,240,232,.85)!important}
 .tm-alert h3{color:var(--shu);font-size:17px;display:flex;align-items:center;gap:6px}
+.tm-alert h3 svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card.tm-alert{box-shadow:inset 4px 0 0 var(--shu),0 8px 24px -16px rgba(35,64,107,.35)!important;background:linear-gradient(rgba(255,244,236,.92),rgba(255,250,245,.9))!important}
 .tm-alert ul{margin:6px 0 8px 1.2em;font-size:15px;line-height:1.6}
 .tm-fold{margin:0 0 14px}
 .tm-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 16px;border:1px solid var(--hair2,rgba(35,64,107,.16));border-radius:16px;background:var(--card,rgba(255,255,255,.62));font-weight:700;font-size:16px;color:var(--kyo)}
 .tm-fold>summary::-webkit-details-marker{display:none}
 .tm-fold>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
 .tm-fold[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
-.tm-fold>summary small{font-weight:400;font-size:14px;opacity:.7;margin-left:auto}
+.tm-fold>summary small{font-weight:400;font-size:14px;opacity:.7;margin-left:auto;white-space:nowrap}
+.tm-fold>summary{white-space:nowrap}
 .tm-fold>.in{padding-top:10px}
 html[data-theme=dark] .tm-alert{background:rgba(80,30,20,.5)!important}
 .dh-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}
