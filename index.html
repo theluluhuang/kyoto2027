@@ -397,6 +397,17 @@ html[data-theme=dark] .tseal{background:rgba(12,18,29,.6);box-shadow:inset 0 0 0
 html[data-theme=dark] .tm-alert{background:rgba(80,30,20,.5)!important}
 .dh-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}
 .dh-map{min-height:40px;padding:0 12px;font-size:15px;margin-left:auto}
+.bpf{margin:0 0 12px}
+.bpf>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:12px 14px;border-radius:16px;background:linear-gradient(#2C4B7C,#1D3760);color:#fff;min-height:56px}
+.bpf>summary::-webkit-details-marker{display:none}
+.bpf>summary::after{content:"";grid-column:4;grid-row:1/3;width:8px;height:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg);margin:-4px 4px 0;transition:transform .2s}
+.bpf[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.bpf-k{font-size:12px;letter-spacing:.1em;padding:1px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.5)}
+.bpf>summary b{font-size:18px;letter-spacing:.04em}
+.bpf-r{font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bpf>summary small{grid-column:2/4;font-size:12px;opacity:.75}
+.bpf[open]>summary{border-radius:16px 16px 0 0}
+.bpf>.bp{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
 .bp-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 14px 0}
 .bp-acts .btn{width:100%;padding:0 8px;white-space:nowrap}
 .bp-help{margin:8px 14px 0}
@@ -993,8 +1004,18 @@ const FLIGHTS=[
  { id:"ret", dir:"回程 RETURN", air:"台灣虎航 Tigerair Taiwan", no:"IT285", date:"2027/2/7（日）",
    from:{c:"KIX",n:"關西國際機場",t:"11:30",z:"日本時間（台灣 10:30）",term:"第 1 航廈"},
    to:{c:"KHH",n:"高雄國際機場",t:"14:00",z:"台灣時間",term:"第 1 航廈"},
-   dur:"約 3 小時 30 分" }
+   dur:"約 3 小時 30 分" },
+ { id:"ret2", dir:"回程 RETURN", air:"台灣虎航 Tigerair Taiwan", no:"IT213", date:"2027/2/7（日）",
+   from:{c:"KIX",n:"關西國際機場",t:"18:55",z:"日本時間（台灣 17:55）",term:"第 1 航廈"},
+   to:{c:"TPE",n:"桃園國際機場",t:"21:20",z:"台灣時間",term:"第 1 航廈"},
+   dur:"約 3 小時 25 分" }
 ];
+/* 回程有兩班：預設收合，搭哪班的人自己點開 */
+function bpFold(f){
+  return '<details class="bpf"><summary><span class="bpf-k">'+f.dir.split(" ")[0]+'</span><b>'+f.no+'</b><span class="bpf-r">'+f.from.c+' '+f.from.t+' → '+f.to.c+' '+f.to.t+'</span><small>'+f.to.n.replace("國際機場","")+'</small></summary>'+bp(f)+'</details>';
+}
+const fltAll=()=>FLIGHTS.map(f=>/^ret/.test(f.id)?bpFold(f):bp(f)).join("");
+const fltRet=()=>FLIGHTS.filter(f=>/^ret/.test(f.id)).map(bpFold).join("");
 
 const HOTEL={
  name:"京王普雷利亞飯店 京都烏丸五條", jp:"京王プレリアホテル京都烏丸五条",
@@ -1924,8 +1945,8 @@ function ovHTML(){
   const st=ckStat(),dn=tripDay(),trip=nowMs()>=Date.parse(TRIP.start)&&dn>=1&&dn<=6;
   const T=tripMode(),now=nowMs();
   /* 旅途模式的航班：抵達前只放去程、回程當天只放回程，其他時間收成一條 */
-  const fltFold='<details class="tm-fold"><summary>航班<small>IT284 去程・IT285 回程</small></summary><div class="in">'+FLIGHTS.map(bp).join("")+'</div></details>';
-  const fltHTML=!T?FLIGHTS.map(bp).join(""):now<Date.parse('2027-02-02T10:40:00+09:00')?bp(FLIGHTS[0]):dn>=6?bp(FLIGHTS[1]):'';
+  const fltFold='<details class="tm-fold"><summary>航班<small>去程 IT284・回程 IT285／IT213</small></summary><div class="in">'+fltAll()+'</div></details>';
+  const fltHTML=!T?fltAll():now<Date.parse('2027-02-02T10:40:00+09:00')?bp(FLIGHTS[0]):dn>=6?fltRet():'';
   /* 出發當天、起飛前：還沒勾的行前清單提醒 */
   const left=Object.keys(CK).flatMap(c=>ckAll(c)).filter(x=>!ckIsDone(x));
   const alertHTML=T&&now<Date.parse(TRIP.start)&&left.length?'<div class="card tm-alert"><h3>'+IC.list+' 行前清單還有 '+left.length+' 項沒勾</h3><ul>'+left.slice(0,3).map(x=>'<li>'+esc(x.text)+'</li>').join('')+(left.length>3?'<li>…等 '+left.length+' 項</li>':'')+'</ul><button class="btn" type="button" data-nav="list">看行前清單</button></div>':'';
