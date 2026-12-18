@@ -329,6 +329,19 @@ html[data-theme=dark] .bnav button:not(.on){color:#9FB6D3}
 .bp-grid div small{display:block;font-size:14px;opacity:.8;line-height:1.4}
 .bp-grid div b{font-size:17px}
 .bpi{border:var(--line);border-radius:10px;min-height:40px;width:100%;padding:0 8px;font-size:16px;background:#fff}
+/* 首頁「目前行程」卡：配色跟首頁一致（中性底＋左側細色條） */
+#now .it,#now .it.food,#now .it.sight,#now .it.shop{background:var(--card,rgba(255,255,255,.62))!important;box-shadow:inset 4px 0 0 var(--kacc,rgba(35,64,107,.35)),0 0 0 1px var(--hair,rgba(35,64,107,.1)),0 8px 20px -14px rgba(30,43,63,.3)!important}
+#now .it.food{--kacc:#E2B54A}#now .it.sight{--kacc:#7FB3D5}#now .it.shop{--kacc:#E59AB0}
+.nx{border:1px solid var(--hair2,rgba(35,64,107,.16))!important;background:var(--card,rgba(255,255,255,.62))!important}
+.nx-k{color:var(--muted)!important}
+.nx-m b{font-weight:700}
+/* 住宿精簡列 */
+.htl{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.htl-m{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;background:transparent;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.htl-m small{font-size:12px;letter-spacing:.1em;opacity:.65}
+.htl-m b{font-size:16px;line-height:1.4}
+.htl-m span{font-size:13px;color:var(--muted)}
+.htl .btn{flex:none;margin:0;min-height:42px;padding:0 14px;width:auto}
 /* 旅途中「現在」卡 */
 .cdt{text-align:left;padding:2px 6px;display:grid;gap:10px}
 .cdt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -1664,11 +1677,10 @@ function nowHTML(day){
 const trWin=t=>{const m=/(\d{1,2}):(\d{2})\s*[–—~〜-]\s*(\d{1,2}):(\d{2})/.exec((t&&t.dur)||"");if(!m)return null;const s=+m[1]*60+ +m[2];let e=+m[3]*60+ +m[4];if(e<s)e+=1440;return{s,e}};
 /* 目前項目之後、下一個項目之前的交通 */
 function trAfter(D,it){const i=D.items.indexOf(it),a=[];for(let k=i+1;k<D.items.length&&D.items[k].k==="tr";k++)a.push(D.items[k]);return a}
-function nxHTML(trs,nx,label){
-  if(!nx&&!trs.length)return "";
-  const t0=trs[0],head='<div class="nx-h"><span class="nx-k">'+label+'</span>'+(nx?'<b>'+esc(((nx.t||"").replace(/^約\s*/,"").match(/\d{1,2}:\d{2}/)||[""])[0])+'</b><span class="nx-n">'+esc(nx.n)+'</span>':'')+'</div>';
-  if(!t0)return '<div class="nx">'+head+'</div>';
-  return '<div class="nx">'+head+'<div class="nx-m">'+t0.mode+' <span>'+esc(String(t0.dur||"").replace(/（[^）]*）/,""))+'</span></div>'+
+/* 下一站的名稱與時間已在上方「現在」卡，這裡只放「怎麼去」 */
+function nxHTML(trs){
+  const t0=trs[0];if(!t0)return "";
+  return '<div class="nx"><div class="nx-h"><span class="nx-k">怎麼去下一站</span></div><div class="nx-m">'+t0.mode+' <b>'+esc(t0.route||"")+'</b><span>'+esc(String(t0.dur||"").replace(/（[^）]*）/,""))+'</span></div>'+
    '<details class="nx-d"><summary>路線詳情</summary>'+trs.map((t,k)=>trHTML(t,k)).join("")+'</details></div>';
 }
 function nowMainHTML(D,items,fi,it,chip,manual,nowMin,live){
@@ -1678,8 +1690,8 @@ function nowMainHTML(D,items,fi,it,chip,manual,nowMin,live){
   const nav='<span class="nw-pg"><button type="button" class="pgb" aria-label="上一個" data-focus="'+(prev?prev.id:'')+'"'+(prev?'':' disabled')+'>‹</button><button type="button" class="pgb" aria-label="下一個" data-focus="'+(next?next.id:'')+'"'+(next?'':' disabled')+'>›</button></span>';
   const lab=t=>'<div class="lab"><b>'+t+'</b>'+chip+(manual?'<button class="btn back" type="button" data-focus="">回到現在</button>':'')+nav+'</div>';
   if(moving&&next)return lab('移動中').replace(chip,'<span class="tg ok">前往下一站</span>')+trs.map((t,k)=>trHTML(t,k)).join("")+
-    '<div class="nx-after">'+nxHTML([],next,'抵達後')+'</div>'+itHTML(next,0);
-  return lab('目前行程')+itHTML(it,0)+nxHTML(trs,next,'下一步');
+    '<div class="lab" style="margin-top:12px"><b>抵達後</b></div>'+itHTML(next,0);
+  return lab('目前行程')+itHTML(it,0)+nxHTML(trs);
 }
 /* ---------- 倒數／每日摘要 ---------- */
 function setCd(el,h){if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}}
@@ -1965,14 +1977,9 @@ function ovHTML(){
    '<div class="acts"><button class="btn" data-nav="list">看行前清單</button><button class="btn" data-nav="daily">看每日行程</button></div></div>';
   const tdN=TODO.filter(x=>TD[x[0]]).length;
   return alertHTML+fltHTML+
-   '<div class="card"><h3 style="font-size:18px">住宿｜全程同一間</h3><p class="nm" style="margin-top:6px;font-size:17px;font-weight:700">'+HOTEL.name+'</p><p style="font-size:15px;opacity:.8">'+HOTEL.jp+'</p>'+
-   '<dl class="kv" style="margin-top:8px">'+
-   '<dt>地址</dt><dd>'+HOTEL.addrJp+'<br><span style="font-size:14px;opacity:.8">計程車可直接出示這行日文地址</span></dd>'+
-   '<dt>最近車站</dt><dd>地鐵烏丸線「五條」站步行約 4 分；阪急「烏丸」站步行約 7 分</dd>'+
-   '<dt>入住／退房</dt><dd>'+HOTEL.checkin+'／'+HOTEL.checkout+'</dd></dl>'+
-   '<div class="acts"><a class="btn" target="_blank" rel="noopener" href="'+mapUrl(HOTEL.maps)+'">'+IC.map+' 地圖</a>'+
-   '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(HOTEL.jp)+'">'+IC.nav+' 導航回飯店</a>'+
-   '<button class="btn" type="button" data-nav="stay">'+IC.book+' 住宿速查</button></div></div>'+
+   /* 住宿：精簡成一條，地址等細節在「住宿速查」 */
+   '<div class="card htl"><button class="htl-m" type="button" data-nav="stay"><small>住宿・全程同一間</small><b>'+HOTEL.name+'</b><span>地址、計程車日文、入住退房 ›</span></button>'+
+   '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(HOTEL.jp)+'">'+IC.nav+' 回飯店</a></div>'+
    (T?(fltHTML?'':fltFold)+worshipHomeHTML()+
      '<details class="tm-fold"><summary>出發前項目（已收起）<small>清單 '+st.d+'/'+st.t+'・待確認 '+tdN+'/'+TODO.length+'</small></summary><div class="in">'+progHTML+todoHomeHTML()+'</div></details>'
    :progHTML+todoHomeHTML()+worshipHomeHTML()+'<div class="card"><h3 style="font-size:18px">常用日文</h3><p class="pbnote" style="margin-bottom:8px">點餐、購物、交通、緊急等中日對照，已移到「地圖與小抄」裡的日文分頁。</p><a class="btn" href="#map/1">打開常用日文</a></div>')+'<p class="foot">資料皆存在這支手機的瀏覽器裡，換手機或清除瀏覽資料會消失，也不會與同行者同步。可到「住宿速查」最下方匯出備份。</p>'+backBtn();
