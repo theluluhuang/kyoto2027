@@ -256,9 +256,24 @@ html[data-theme=dark] .bnav button:not(.on){color:#9FB6D3}
 .now .card{margin-bottom:10px}
 .now .tl{list-style:none;margin:6px 0 0;padding:0}
 .now .tl li{margin:0}
-.now .tl button{width:100%;text-align:left;display:grid;grid-template-columns:5.8em minmax(0,1fr);gap:6px;align-items:baseline;padding:9px 6px;min-height:44px;border:0;border-top:1px solid rgba(35,64,107,.12);background:transparent;font-size:15px;line-height:1.5}
+.now .tl button{width:100%;text-align:left;display:grid;grid-template-columns:4.6em minmax(0,1fr);column-gap:12px;align-items:start;padding:10px 10px;min-height:48px;border:0;border-top:1px solid rgba(35,64,107,.10);background:transparent;font-size:15px;line-height:1.5;color:inherit}
+.now .tl .tm{display:flex;flex-direction:column;align-items:flex-end;text-align:right;padding-right:12px;border-right:2px solid rgba(35,64,107,.14);font-variant-numeric:tabular-nums;line-height:1.25}
+.now .tl .tm b{font-size:16px;font-weight:700;letter-spacing:.02em;color:var(--kyo)}
+.now .tl .tm small{font-size:12px;opacity:.6;margin-top:2px;white-space:nowrap}
+.now .tl .tm-x{font-size:13px;opacity:.7;justify-content:center}
+.now .tl .tn{padding-top:1px;font-weight:500}
+.now .tl .cur .tm{border-right-color:var(--shu)}
+.now .tl .cur .tm b{color:var(--shu)}
+.nowd{margin:4px 0 0}
+.nowd>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab ar" "nm ar";align-items:center;column-gap:10px;row-gap:4px;padding:12px 14px;border:1px solid var(--hair2,rgba(35,64,107,.16));border-radius:16px;background:var(--card,rgba(255,255,255,.62))}
+.nowd>summary::-webkit-details-marker{display:none}
+.nowd>summary .lab{grid-area:lab;margin:0!important}
+.nowd>summary::after{grid-area:ar;content:"";width:9px;height:9px;border-right:2px solid var(--kyo);border-bottom:2px solid var(--kyo);transform:rotate(45deg);margin:-4px 4px 0;transition:transform .2s}
+.nowd[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.nowd[open]>summary{margin-bottom:10px}
+.nowd-n{grid-area:nm;display:flex;gap:8px;align-items:baseline;font-size:15px;min-width:0}
+.nowd-t{font-weight:700;color:var(--shu);font-variant-numeric:tabular-nums;flex:none}
 .now .tl li:first-child button{border-top:0}
-.now .tl .tm{opacity:.75;font-size:14px}
 .now .tl .cur button{background:rgba(217,72,47,.10);font-weight:700;border-radius:10px}
 .now .tl .past button{opacity:.55}
 .now .lab{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
@@ -1525,7 +1540,13 @@ function openSheet(id){
 function closeSheet(){const sh=$("#sheet");if(sh){sh.hidden=true;sh.innerHTML=""}document.body.style.overflow=""}
 
 /* ---------- 旅行中：每日摘要／注意事項＋目前行程完整資訊 ---------- */
-let FOCUS=null;
+let FOCUS=null,NOW_OPEN=false;
+/* 「目前行程」預設收起；記住使用者開／關，避免每 30 秒更新時被收回 */
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.nowd)NOW_OPEN=d.open},true);
+/* 時間欄：開始時間放大、結束時間小字換行，對齊整齊 */
+function tmHTML(t){const s=(t||"").replace(/^約\s*/,"");const m=s.match(/^(\d{1,2}:\d{2})\s*(?:[–—~〜-]\s*(\d{1,2}:\d{2}))?(.*)$/);
+  if(!m)return '<span class="tm tm-x">'+esc(s)+'</span>';
+  return '<span class="tm"><b>'+m[1]+'</b>'+(m[2]?'<small>–'+m[2]+'</small>':'')+(m[3]&&m[3].trim()?'<small>'+esc(m[3].trim())+'</small>':'')+'</span>'}
 const endMin=(t,st)=>{const m=[...(t||"").matchAll(/(\d{1,2}):(\d{2})/g)];if(m.length<2)return null;let e=+m[1][1]*60+ +m[1][2];if(e<=st)e+=1440;return e};
 function focusPick(D,nowMin){
   const items=D.items.filter(x=>x.k!=="tr");
@@ -1560,15 +1581,16 @@ function nowHTML(day){
   const notes=(useD.info||[]).map(x=>'<li>'+esc(x)+'</li>').join("")+(w&&w.alert?'<li>'+esc(w.alert)+'</li>':'');
   const tl=useItems.filter(x=>parseStart(x.t)!=null||/提醒/.test(x.t||"")).map((x,k)=>{
     const sx=parseStart(x.t),cls=x.id===it.id?' cur':(sx!=null&&useD===D&&!manual&&sx<parseStart(it.t||"")?' past':'');
-    return '<li class="'+cls.trim()+'"><button type="button" data-focus="'+x.id+'"><span class="tm">'+esc(x.t.replace(/^約\s*/,""))+'</span><span>'+esc(x.n)+'</span></button></li>'}).join("");
+    return '<li class="'+cls.trim()+'"><button type="button" data-focus="'+x.id+'">'+tmHTML(x.t)+'<span class="tn">'+esc(x.n)+'</span></button></li>'}).join("");
   const prev=fi>0?useItems[fi-1]:null,next=fi<useItems.length-1?useItems[fi+1]:null;
   const idxFull=useD.items.indexOf(it);
   return '<div class="card"><h3 style="font-size:18px">每日摘要與注意事項</h3>'+
     '<details open><summary>第 '+useD.n+' 天・'+esc(useD.title)+'</summary><ul class="tl">'+tl+'</ul></details>'+
     (notes?'<div class="cd-sec" style="margin-top:10px">注意事項</div><ul>'+notes+'</ul>':'')+'</div>'+
-    '<div class="lab"><b>目前行程</b>'+chip+(manual?'<button class="btn" type="button" data-focus="">回到現在</button>':'')+'</div>'+
+    '<details class="nowd" data-nowd="1"'+(NOW_OPEN?' open':'')+'><summary><span class="lab"><b>目前行程</b>'+chip+'</span><span class="nowd-n"><span class="nowd-t">'+esc((it.t||"").replace(/^約\s*/,"").split(/[–—~〜-]/)[0].trim())+'</span>'+esc(it.n)+'</span></summary>'+
+    (manual?'<div class="lab"><button class="btn" type="button" data-focus="">回到現在</button></div>':'')+
     trBefore(useD,idxFull)+cardOpen(it)+
-    '<div class="pg"><button class="btn" type="button" data-focus="'+(prev?prev.id:'')+'"'+(prev?'':' disabled')+'>‹ 上一個</button><button class="btn" type="button" data-focus="'+(next?next.id:'')+'"'+(next?'':' disabled')+'>下一個 ›</button></div>';
+    '<div class="pg"><button class="btn" type="button" data-focus="'+(prev?prev.id:'')+'"'+(prev?'':' disabled')+'>‹ 上一個</button><button class="btn" type="button" data-focus="'+(next?next.id:'')+'"'+(next?'':' disabled')+'>下一個 ›</button></div></details>';
 }
 /* ---------- 倒數／每日摘要 ---------- */
 function setCd(el,h){if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}}
@@ -2719,7 +2741,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.hs){openSheet(t.dataset.hs);return}
   if(t.dataset.sheetclose){closeSheet();return}
   if(t.dataset.sheetgo){const[n,id]=t.dataset.sheetgo.split(":");closeSheet();EXP[id]=true;S.day=+n;save();go("daily",+n);setTimeout(()=>{const c=document.getElementById("c-"+id);if(c)c.scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"})},150);return}
-  if(t.dataset.focus!==undefined){FOCUS=t.dataset.focus||null;const d=tripDay();const nw=$("#now");if(nw&&d>=1&&d<=6){nw.dataset.h="";setCd(nw,nowHTML(d));nw.scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"})}return}
+  if(t.dataset.focus!==undefined){FOCUS=t.dataset.focus||null;NOW_OPEN=true;const d=tripDay();const nw=$("#now");if(nw&&d>=1&&d<=6){nw.dataset.h="";setCd(nw,nowHTML(d));nw.scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"})}return}
   if(t.dataset.jpf){const c=t.closest('.it');if(!c)return;c.classList.add('open');EXP[t.dataset.jpf]=true;const tg=c.querySelector('[data-exp]');if(tg)tg.setAttribute('aria-expanded',true);
     const d=c.querySelector('.jpf');if(d){d.open=true;d.scrollIntoView({block:'start',behavior:reduce()?'auto':'smooth'})}return}
   if(t.dataset.exp){const c=t.closest('.it'),o=!c.classList.contains('open');c.classList.toggle('open',o);EXP[t.dataset.exp]=o;t.setAttribute('aria-expanded',o);return}
