@@ -312,6 +312,11 @@ button,input,textarea{font:inherit;color:inherit}
 .bp-grid div small{display:block;font-size:14px;opacity:.8;line-height:1.4}
 .bp-grid div b{font-size:17px}
 .bpi{border:var(--line);border-radius:10px;min-height:40px;width:100%;padding:0 8px;font-size:16px;background:#fff}
+.bp-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 14px 0}
+.bp-acts .btn{width:100%;padding:0 8px;white-space:nowrap}
+.bp-help{margin:8px 14px 0}
+.bp-help summary{font-size:15px;min-height:40px}
+.bp-help p{margin:0 0 6px;font-size:15px;line-height:1.6}
 .barcode{display:block;width:70%;height:28px;margin:8px 14px 14px}
 
 /* ===== Lists / forms ===== */
@@ -365,6 +370,8 @@ textarea{padding:10px 12px;min-height:90px}
 
 body{text-wrap:pretty;line-break:strict;word-break:normal;overflow-wrap:anywhere}
 h1,h2,h3,.nm,.tg,.fest b,.dbtn,.btn,.bp-pt,.bp-mid{text-wrap:balance}
+/* 標題、名稱、資料欄：只在空格與標點換行，避免「美／山」這種斷在詞中間；真的放不下才強制斷 */
+h1,h2,h3,.nm,.stitle,.kv dd,.tr .m,.rv-info .ri span,.bp-pt .nm{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
 .kv{display:grid;grid-template-columns:6.5em 1fr;gap:4px 10px;margin:0}
 .kv dt{font-weight:700}
 .kv dd{margin:0}
@@ -594,7 +601,7 @@ h1,.stitle,.cd-n b,.dbtn b,.bp-pt{font-family:var(--mincho)}
 .bnav{width:calc(100% - 24px);max-width:616px;bottom:max(4px, calc(env(safe-area-inset-bottom) - 16px));padding:6px;border-radius:26px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 0 0 1px var(--hair),0 16px 34px -12px rgba(30,43,63,.4)}
 .bnav button{border-radius:20px}
 .bnav button.on{background:linear-gradient(160deg,var(--sel1),var(--sel2));box-shadow:0 8px 16px -8px rgba(29,55,96,.8)}
-.totop{bottom:calc(92px + env(safe-area-inset-bottom));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.totop{bottom:calc(88px + max(4px, calc(env(safe-area-inset-bottom) - 16px)));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .sheet .sp{border-radius:28px 28px 0 0}
 .bp{box-shadow:0 14px 30px -16px rgba(30,43,63,.45);border-radius:20px}
 .stitle+p.d{margin:0 0 14px;padding:12px 16px 12px 18px;font-size:15px;line-height:1.75;letter-spacing:.04em;text-align:justify;border-radius:18px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);box-shadow:0 0 0 1px var(--hair);position:relative;opacity:1}
@@ -1574,8 +1581,8 @@ function bp(f){
   '<div class="bp-cut"></div>'+
   '<div class="bp-grid"><div><small>航班</small><b>'+f.no+'</b></div><div><small>日期</small><b>'+f.date+'</b></div>'+
   '<div><small>出發航廈</small><b>'+f.from.term+'</b></div><div><small>抵達航廈</small><b>'+f.to.term+'</b></div>'+
-  '<div><small>登機門</small><input class="bpi" data-field="gate_'+f.id+'" value="'+esc(fieldVal('gate_'+f.id))+'" placeholder="待確認" aria-label="登機門"></div>'+'<div><small>座位</small><input class="bpi" data-field="seat_'+f.id+'" value="'+esc(fieldVal('seat_'+f.id))+'" placeholder="待確認" aria-label="座位"></div></div>'+'<div class="acts" style="padding:0 14px"><a class="btn" target="_blank" rel="noopener" href="https://www.flightaware.com/live/flight/TTW'+f.no.slice(2)+'">即時狀態 FlightAware</a>'+'<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q='+f.no+'+flight+status">Google 查詢</a></div>'+'<p style="padding:6px 14px 0;font-size:15px">航班即時狀態通常在起飛前 1–2 天才查得到，點上面連結會開啟即時頁面。登機門、座位可直接在欄位填寫。</p>'+
-  '<p style="padding:6px 14px 0;font-size:15px">日本比台灣快 1 小時，以上時間已依各地當地時間標示。</p>'+barcode()+'</div>';
+  '<div><small>登機門</small><input class="bpi" data-field="gate_'+f.id+'" value="'+esc(fieldVal('gate_'+f.id))+'" placeholder="待確認" aria-label="登機門"></div>'+'<div><small>座位</small><input class="bpi" data-field="seat_'+f.id+'" value="'+esc(fieldVal('seat_'+f.id))+'" placeholder="待確認" aria-label="座位"></div></div>'+'<div class="bp-acts"><a class="btn" target="_blank" rel="noopener" href="https://www.flightaware.com/live/flight/TTW'+f.no.slice(2)+'">'+IC.nav+' FlightAware</a>'+'<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q='+f.no+'+flight+status">'+IC.link+' Google 查詢</a></div>'+
+  '<details class="jpf bp-help"><summary>說明</summary><p>航班即時狀態通常在起飛前 1–2 天才查得到，點上面按鈕會開啟即時頁面。登機門、座位可直接在欄位填寫。</p><p>日本比台灣快 1 小時，以上時間已依各地當地時間標示。</p></details>'+barcode()+'</div>';
 }
 function ckAll(cat){
   const pw=cat==="pack"?packWx():null;
@@ -1785,12 +1792,14 @@ function sayJa(txt,btn){
 function ovHTML(){
   const st=ckStat(),dn=tripDay(),trip=nowMs()>=Date.parse(TRIP.start)&&dn>=1&&dn<=6;
   return FLIGHTS.map(bp).join("")+
-   '<div class="card"><h3 style="font-size:18px">旅行資訊</h3><dl class="kv" style="margin-top:6px">'+
-   '<dt>日期</dt><dd>2027/2/2（二）– 2/7（日）<br>6 天 5 夜</dd>'+
-   '<dt>人數</dt><dd>5 人同行</dd>'+
-   '<dt>主題</dt><dd>節分祭典＋京都近郊小眾路線<br>伊根、天橋立、美山、大阪近郊</dd>'+
-   '<dt>住宿</dt><dd>'+HOTEL.name+'<br>（全程同一間）</dd>'+
-   '<dt>節日</dt><dd>2/3 節分<br>2/5 除夕<br>2/6 農曆新年</dd></dl></div>'+
+   '<div class="card"><h3 style="font-size:18px">住宿｜全程同一間</h3><p class="nm" style="margin-top:6px">'+HOTEL.name+'</p><p style="font-size:15px;opacity:.8">'+HOTEL.jp+'</p>'+
+   '<dl class="kv" style="margin-top:8px">'+
+   '<dt>地址</dt><dd>'+HOTEL.addrJp+'<br><span style="font-size:14px;opacity:.8">計程車可直接出示這行日文地址</span></dd>'+
+   '<dt>最近車站</dt><dd>地鐵烏丸線「五條」站步行約 4 分；阪急「烏丸」站步行約 7 分</dd>'+
+   '<dt>入住／退房</dt><dd>'+HOTEL.checkin+'／'+HOTEL.checkout+'</dd></dl>'+
+   '<div class="acts"><a class="btn" target="_blank" rel="noopener" href="'+mapUrl(HOTEL.maps)+'">'+IC.map+' 地圖</a>'+
+   '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(HOTEL.jp)+'">'+IC.nav+' 導航回飯店</a>'+
+   '<button class="btn" type="button" data-nav="stay">'+IC.book+' 住宿速查</button></div></div>'+
    '<div class="card"><h3 style="font-size:18px">目前進度</h3>'+
    '<p style="margin:6px 0 4px">行前清單 '+st.d+' / '+st.t+' 項（'+st.p+'%）</p><div class="prog"><i style="width:'+st.p+'%"></i></div>'+
    '<div class="acts"><button class="btn" data-nav="list">看行前清單</button><button class="btn" data-nav="daily">看每日行程</button></div></div>'+
@@ -1958,11 +1967,12 @@ function itHTML(it,i,orig){
    (orig?'<div class="orig">原：'+orig+'</div>':'')+
    '<h3>'+it.n+'</h3>'+(it.stay?'<div class="stay">⏱ 預計停留 '+it.stay+'</div>':'')+
    (it.d?(fold&&longD?'<p class="d"><span class="d-s">'+_plain(it.d)+'</span><span class="d-f">'+fmtP(it.d)+'</span></p>':'<p class="d">'+fmtP(it.d)+'</p>'):'')+
-   (it.k==='food'?jpTeaserHTML(itFoodText(it)):'')+worshipTeaser(it.id)+
+   worshipTeaser(it.id)+
    ((rows.length||links.length||jf||wsF)?'<div class="more">'+rows.map(r=>'<div class="row"><b>'+r[0]+(r[2]==='pick'?' '+PICK_ICON:'')+'</b><span>'+rowVal(r[0],r[1])+'</span></div>').join('')+(links.length?'<div class="row"><b>官方資訊</b><span><ul class="bl">'+links.map(l=>'<li><a class="olink" target="_blank" rel="noopener" href="'+l.u+'">'+l.t+' ↗</a></li>').join('')+'</ul></span></div>':'')+wsF+jf+'</div>':'')+
    '<div class="acts">'+
    (it.map?'<a class="btn" target="_blank" rel="noopener" href="'+mapUrl(it.map)+'">'+IC.map+' 地圖</a>':'')+
    (it.k!=="air"&&!it.nonav?jpBtn(it.n,it.map,it.jp):'')+
+   (jf?'<button class="btn" type="button" data-jpf="'+it.id+'">'+IC.menu+' 點餐小抄</button>':'')+
    (fold?'<button class="tgl mtg" data-exp="'+it.id+'" aria-expanded="'+open+'" aria-label="詳細內容"><span class="ln"></span><span class="kn">'+CHV+'</span><span class="ln"></span></button>':'')+'</div></div>';
 }
 const STEPS={};
@@ -2639,8 +2649,12 @@ const EI=(()=>{
     const m=document.querySelector('meta[name=theme-color]');if(m)m.content=n==="dark"?"#0C121D":"#23406B"});
 })();
 (()=>{const b=document.getElementById("totop");if(!b)return;
-  const upd=()=>{b.classList.toggle("show",(window.scrollY||0)>380)};
-  window.addEventListener("scroll",upd,{passive:true});upd();
+  /* 只在往上滑、且已離頂部一段距離時出現；停止捲動 2 秒後自動收起，避免一直蓋住內容 */
+  let lastY=window.scrollY||0,hideT=0;
+  const upd=()=>{const y=window.scrollY||0;
+    if(y<600||y>lastY+2)b.classList.remove("show");else if(y<lastY-2)b.classList.add("show");
+    lastY=y;clearTimeout(hideT);hideT=setTimeout(()=>b.classList.remove("show"),2000)};
+  window.addEventListener("scroll",upd,{passive:true});
   b.addEventListener("click",()=>{window.scrollTo({top:0,behavior:reduce()?"auto":"smooth"})});
   const fb=document.getElementById("fsb");if(fb)fb.addEventListener("click",()=>{const r=document.documentElement,n=((+r.dataset.fs||0)+1)%3;r.dataset.fs=n;fb.setAttribute("aria-label","字體大小："+["標準","大","特大"][n]);try{localStorage.setItem("kyoto-fs",n)}catch(e){}});
 })();
@@ -2653,6 +2667,8 @@ document.addEventListener("click",e=>{
   if(t.dataset.sheetclose){closeSheet();return}
   if(t.dataset.sheetgo){const[n,id]=t.dataset.sheetgo.split(":");closeSheet();EXP[id]=true;S.day=+n;save();go("daily",+n);setTimeout(()=>{const c=document.getElementById("c-"+id);if(c)c.scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"})},150);return}
   if(t.dataset.focus!==undefined){FOCUS=t.dataset.focus||null;const d=tripDay();const nw=$("#now");if(nw&&d>=1&&d<=6){nw.dataset.h="";setCd(nw,nowHTML(d));nw.scrollIntoView({block:"start",behavior:reduce()?"auto":"smooth"})}return}
+  if(t.dataset.jpf){const c=t.closest('.it');if(!c)return;c.classList.add('open');EXP[t.dataset.jpf]=true;const tg=c.querySelector('[data-exp]');if(tg)tg.setAttribute('aria-expanded',true);
+    const d=c.querySelector('.jpf');if(d){d.open=true;d.scrollIntoView({block:'start',behavior:reduce()?'auto':'smooth'})}return}
   if(t.dataset.exp){const c=t.closest('.it'),o=!c.classList.contains('open');c.classList.toggle('open',o);EXP[t.dataset.exp]=o;t.setAttribute('aria-expanded',o);return}
   if(t.dataset.expall){const cs=[...document.querySelectorAll('#content .it.fold')],all=cs.every(c=>c.classList.contains('open'));cs.forEach(c=>{c.classList.toggle('open',!all);const b=c.querySelector('[data-exp]');if(b){EXP[b.dataset.exp]=!all;b.textContent=!all?'收合 ▴':'展開細節 ▾';b.setAttribute('aria-expanded',!all)}});t.textContent=all?'全部展開 ▾':'全部收合 ▴';return}
   if(t.dataset.jp!==undefined){copyText(decodeURIComponent(t.dataset.jp),t);return}
