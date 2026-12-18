@@ -1024,11 +1024,12 @@ const FLIGHTS=[
    dur:"約 3 小時 25 分" }
 ];
 /* 回程有兩班：預設收合，搭哪班的人自己點開 */
-function bpFold(f){
-  return '<details class="bpf"><summary><span class="bpf-k">'+f.dir.split(" ")[0]+'</span><b>'+f.no+'</b><span class="bpf-r">'+f.from.c+' '+f.from.t+' → '+f.to.c+' '+f.to.t+'</span><small>'+f.to.n.replace("國際機場","")+'</small></summary>'+bp(f)+'</details>';
+function bpFold(f,open){
+  return '<details class="bpf"'+(open?' open':'')+'><summary><span class="bpf-k">'+f.dir.split(" ")[0]+'</span><b>'+f.no+'</b><span class="bpf-r">'+f.from.c+' '+f.from.t+' → '+f.to.c+' '+f.to.t+'</span><small>'+f.to.n.replace("國際機場","")+'</small></summary>'+bp(f)+'</details>';
 }
 const fltAll=()=>FLIGHTS.map(f=>/^ret/.test(f.id)?bpFold(f):bp(f)).join("");
-const fltRet=()=>FLIGHTS.filter(f=>/^ret/.test(f.id)).map(bpFold).join("");
+/* 最後一天：回高雄的 IT285 預設打開，其他回程收合 */
+const fltRet=()=>FLIGHTS.filter(f=>/^ret/.test(f.id)).map(f=>bpFold(f,f.id==="ret")).join("");
 
 const HOTEL={
  name:"京王普雷利亞飯店 京都烏丸五條", jp:"京王プレリアホテル京都烏丸五条",
