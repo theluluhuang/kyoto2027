@@ -190,7 +190,9 @@ button,input,textarea{font:inherit;color:inherit}
 .navbtn:active{transform:translateY(1px)}
 .bnav button svg{stroke-width:1.7}
 .bnav button.on{background:linear-gradient(#2C4B7C,#1D3760);box-shadow:inset 0 0 0 2px #23406B,inset 0 0 0 3px rgba(201,162,77,.85)}
-.bnav button:not(.on) svg{color:var(--torii)}
+.bnav button:not(.on){color:var(--muted)}
+.bnav button:not(.on) svg{color:inherit;opacity:.85}
+html[data-theme=dark] .bnav button:not(.on){color:#9FB6D3}
 .tgl{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:6px;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tgl .ln{flex:1;height:0;border-top:1.5px dashed rgba(35,64,107,.32)}
 .kn{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--torii);background:var(--washi);color:var(--torii);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px var(--washi),inset 0 0 0 3px rgba(217,72,47,.35)}
@@ -312,6 +314,8 @@ button,input,textarea{font:inherit;color:inherit}
 .bp-grid div small{display:block;font-size:14px;opacity:.8;line-height:1.4}
 .bp-grid div b{font-size:17px}
 .bpi{border:var(--line);border-radius:10px;min-height:40px;width:100%;padding:0 8px;font-size:16px;background:#fff}
+.dh-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}
+.dh-map{min-height:40px;padding:0 12px;font-size:15px;margin-left:auto}
 .bp-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 14px 0}
 .bp-acts .btn{width:100%;padding:0 8px;white-space:nowrap}
 .bp-help{margin:8px 14px 0}
@@ -450,8 +454,8 @@ html[data-theme=dark] .rv-info .ri b{color:#9FB6D3}
 .sticky{position:static!important}
 .bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:50;width:100%;max-width:640px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:rgba(255,255,255,.96);border-top:1px solid rgba(255,255,255,.7);padding:6px 10px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(35,64,107,.10)}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.bnav{background:rgba(255,255,255,.68);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}}
-.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border:0;border-radius:12px;background:transparent;color:var(--kyo);font:inherit;font-weight:700;font-size:13px;line-height:1.3;cursor:pointer}
-.bnav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border:0;border-radius:12px;background:transparent;color:var(--kyo);font:inherit;font-weight:700;font-size:14px;line-height:1.3;cursor:pointer}
+.bnav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bnav button.on{background:var(--kyo);color:#fff}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #F2B441;outline-offset:2px;box-shadow:0 0 0 1px var(--kyo)}
 .it.fold:not(.open) .more{display:none}
@@ -1274,7 +1278,8 @@ const ICON={
  budget:'<svg viewBox="0 0 24 24"><path d="M12 2.800c3.900 0 7 4.200 7 9.200s-3.100 9.200-7 9.200S5 17 5 12s3.100-9.200 7-9.200z"/><path d="M9.300 8.300l2.700 4 2.700-4M12 12.300V17M9.600 13.600h4.800M9.600 15.400h4.800"/></svg>',
  stay:'<svg viewBox="0 0 24 24"><path d="M2 11.500c3.500-.5 6.500-3.500 10-7.500 3.500 4 6.500 7 10 7.500"/><path d="M5 11.800V20h14v-8.200"/><path d="M10 20v-5h4v5"/><path d="M7.500 14h2M14.500 14h2"/></svg>'
 };
-const NAV=[["map","地圖與小抄"],["list","行前清單"],["food","餐廳"],["daily","每日行程"],["budget","旅遊預算"],["stay","住宿速查"]];
+/* 首頁入口 2×2；餐廳、每日行程在底部導覽列，不重複放 */
+const NAV=[["map","地圖與小抄"],["list","行前清單"],["budget","旅遊預算"],["stay","住宿速查"]];
 
 /* ---------- 狀態 ---------- */
 const defState=()=>({done:{},mode:{},exp:{},res:{},resRemoved:{},resCustom:[],fday:0,rate:0.2,ck:{done:{},removed:{},custom:{todo:[],pack:[],food:[]}},fields:{},day:0,sum:false});
@@ -2031,7 +2036,8 @@ function dailyHTML(){
   return '<h2 class="stitle">每日行程</h2>'+
    '<div class="days">'+DAYS.map(d=>'<button class="dbtn'+(d.n===S.day?' on':'')+'" data-day="'+d.n+'"><b>'+d.date+'</b><span>'+d.wd+'・Day '+d.n+'</span>'+(d.n===2?'<i>節分</i>':d.n===4?'<i>除夕</i>':d.n===5?'<i>農曆新年</i>':'')+'</button>').join("")+'</div>'+
    wxHTML(D)+
-   '<div class="dayhead"><h2>Day '+D.n+'｜'+D.date+'（'+D.wd+'）'+D.title+'</h2><div class="meta">'+D.tags.map(t=>'<span class="tg pri" style="margin:0 6px 0 0">'+t+'</span>').join("")+'</div></div>'+
+   '<div class="dayhead"><h2>Day '+D.n+'｜'+D.date+'（'+D.wd+'）'+D.title+'</h2><div class="meta dh-row"><span>'+D.tags.map(t=>'<span class="tg pri" style="margin:0 6px 0 0">'+t+'</span>').join("")+'</span>'+
+   '<button class="btn dh-map" type="button" data-nav="map">'+IC.map+' 地圖與小抄</button></div></div>'+
    festHTML(D)+
    (D.alert?'<div class="info"><p>😴 '+D.alert+'</p></div>':'')+
    '<div class="info">'+D.info.map(x=>'<p>'+fmtP(x)+'</p>').join("")+'</div>'+
