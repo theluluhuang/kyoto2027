@@ -329,6 +329,46 @@ html[data-theme=dark] .bnav button:not(.on){color:#9FB6D3}
 .bp-grid div small{display:block;font-size:14px;opacity:.8;line-height:1.4}
 .bp-grid div b{font-size:17px}
 .bpi{border:var(--line);border-radius:10px;min-height:40px;width:100%;padding:0 8px;font-size:16px;background:#fff}
+/* 旅途中「現在」卡 */
+.cdt{text-align:left;padding:2px 6px;display:grid;gap:10px}
+.cdt-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.cdt-d{font-weight:700;font-size:15px;line-height:1.4;padding-top:3px}
+.cdt-clk{display:flex;flex-direction:column;align-items:flex-end;flex:none;font-size:12px;opacity:.85;line-height:1.2;font-variant-numeric:tabular-nums}
+.cdt-clk b{font-size:20px;font-family:var(--mincho);color:var(--kyo)}
+.cdt-clk small{font-size:12px;opacity:.75;margin-top:2px}
+.cdt-nx{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"k t n" "c c c";align-items:baseline;column-gap:8px;row-gap:2px;padding:10px 12px;border-radius:14px;background:rgba(35,64,107,.06)}
+.cdt-k{grid-area:k;font-size:12px;letter-spacing:.1em;opacity:.65}
+.cdt-t{grid-area:t;font-size:22px;font-family:var(--mincho);color:var(--kyo);font-variant-numeric:tabular-nums}
+.cdt-n{grid-area:n;font-weight:700;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cdt-c{grid-area:c;font-size:13px;opacity:.75}
+.cdt-nx.soon{background:rgba(217,72,47,.10)}
+.cdt-nx.soon .cdt-t,.cdt-nx.soon .cdt-c{color:var(--shu);opacity:1;font-weight:700}
+.cdt-b{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cdt-w{display:flex;align-items:center;gap:6px;font-size:15px}
+.cdt-w small{font-size:11px;opacity:.6;border:1px solid currentColor;border-radius:6px;padding:0 4px}
+.cdt-b .btn{min-height:40px;padding:0 14px;font-size:15px;margin:0}
+html[data-theme=dark] .cdt-nx{background:rgba(255,255,255,.06)}
+/* 目前行程：上下個小箭頭、下一步交通 */
+.now .lab .nw-pg{margin-left:auto;display:flex;gap:6px}
+.now .pgb{width:36px;height:36px;border-radius:50%;border:1px solid var(--hair2,rgba(35,64,107,.18));background:var(--card,rgba(255,255,255,.7));font-size:20px;line-height:1;color:var(--kyo);display:grid;place-items:center;cursor:pointer;padding:0 0 2px}
+.now .pgb:disabled{opacity:.3;cursor:default}
+.now .lab .back{min-height:32px;padding:0 10px;font-size:13px}
+.nx{margin:10px 0 4px;padding:12px 14px;border-radius:16px;border:1px dashed rgba(217,72,47,.45);background:rgba(255,255,255,.45)}
+.nx-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.nx-k{font-size:12px;letter-spacing:.1em;color:var(--shu);font-weight:700}
+.nx-h b{font-family:var(--mincho);font-size:18px;color:var(--kyo);font-variant-numeric:tabular-nums}
+.nx-n{font-weight:700}
+.nx-m{margin-top:6px;font-size:15px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nx-m span{opacity:.8}
+.nx-d{margin-top:6px}
+.nx-d>summary{cursor:pointer;color:var(--shu);font-size:14px;min-height:36px;display:flex;align-items:center;list-style:none}
+.nx-d>summary::-webkit-details-marker{display:none}
+.nx-d>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-3px 0 0 8px;transition:transform .2s}
+.nx-d[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
+.nx-d .tr{margin-left:0}
+.nx-after .nx{margin:8px 0}
+#now .tg.tbc{display:none}
+html[data-theme=dark] .nx{background:rgba(255,255,255,.04)}
 /* 旅途模式：朱印風小章 */
 .chips{align-items:center}
 .tseal{margin-left:auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:62px;height:62px;border:2px solid var(--shu);border-radius:10px;color:var(--shu);background:rgba(255,253,248,.75);box-shadow:inset 0 0 0 3px rgba(255,253,248,.9),inset 0 0 0 4px var(--shu);transform:rotate(-6deg);line-height:1.1;flex:none;margin-top:-8px}
@@ -1587,17 +1627,44 @@ function nowHTML(day){
   return '<div class="card"><h3 style="font-size:18px">每日摘要與注意事項</h3>'+
     '<details open><summary>第 '+useD.n+' 天・'+esc(useD.title)+'</summary><ul class="tl">'+tl+'</ul></details>'+
     (notes?'<div class="cd-sec" style="margin-top:10px">注意事項</div><ul>'+notes+'</ul>':'')+'</div>'+
-    '<details class="nowd" data-nowd="1"'+(NOW_OPEN?' open':'')+'><summary><span class="lab"><b>目前行程</b>'+chip+'</span><span class="nowd-n"><span class="nowd-t">'+esc((it.t||"").replace(/^約\s*/,"").split(/[–—~〜-]/)[0].trim())+'</span>'+esc(it.n)+'</span></summary>'+
-    (manual?'<div class="lab"><button class="btn" type="button" data-focus="">回到現在</button></div>':'')+
-    trBefore(useD,idxFull)+cardOpen(it)+
-    '<div class="pg"><button class="btn" type="button" data-focus="'+(prev?prev.id:'')+'"'+(prev?'':' disabled')+'>‹ 上一個</button><button class="btn" type="button" data-focus="'+(next?next.id:'')+'"'+(next?'':' disabled')+'>下一個 ›</button></div></details>';
+    nowMainHTML(useD,useItems,fi,it,chip,manual,nowMin,useD===D&&!manual);
+}
+/* 交通時段（從 dur 取「（11:50–12:25）」） */
+const trWin=t=>{const m=/(\d{1,2}):(\d{2})\s*[–—~〜-]\s*(\d{1,2}):(\d{2})/.exec((t&&t.dur)||"");if(!m)return null;const s=+m[1]*60+ +m[2];let e=+m[3]*60+ +m[4];if(e<s)e+=1440;return{s,e}};
+/* 目前項目之後、下一個項目之前的交通 */
+function trAfter(D,it){const i=D.items.indexOf(it),a=[];for(let k=i+1;k<D.items.length&&D.items[k].k==="tr";k++)a.push(D.items[k]);return a}
+function nxHTML(trs,nx,label){
+  if(!nx&&!trs.length)return "";
+  const t0=trs[0],head='<div class="nx-h"><span class="nx-k">'+label+'</span>'+(nx?'<b>'+esc(((nx.t||"").replace(/^約\s*/,"").match(/\d{1,2}:\d{2}/)||[""])[0])+'</b><span class="nx-n">'+esc(nx.n)+'</span>':'')+'</div>';
+  if(!t0)return '<div class="nx">'+head+'</div>';
+  return '<div class="nx">'+head+'<div class="nx-m">'+t0.mode+' <span>'+esc(String(t0.dur||"").replace(/（[^）]*）/,""))+'</span></div>'+
+   '<details class="nx-d"><summary>路線詳情</summary>'+trs.map((t,k)=>trHTML(t,k)).join("")+'</details></div>';
+}
+function nowMainHTML(D,items,fi,it,chip,manual,nowMin,live){
+  const prev=fi>0?items[fi-1]:null,next=fi<items.length-1?items[fi+1]:null;
+  const trs=trAfter(D,it),w=live&&trs.length?trWin(trs[0]):null;
+  const moving=!!(w&&nowMin>=w.s&&nowMin<w.e);
+  const nav='<span class="nw-pg"><button type="button" class="pgb" aria-label="上一個" data-focus="'+(prev?prev.id:'')+'"'+(prev?'':' disabled')+'>‹</button><button type="button" class="pgb" aria-label="下一個" data-focus="'+(next?next.id:'')+'"'+(next?'':' disabled')+'>›</button></span>';
+  const lab=t=>'<div class="lab"><b>'+t+'</b>'+chip+(manual?'<button class="btn back" type="button" data-focus="">回到現在</button>':'')+nav+'</div>';
+  if(moving&&next)return lab('移動中').replace(chip,'<span class="tg ok">前往下一站</span>')+trs.map((t,k)=>trHTML(t,k)).join("")+
+    '<div class="nx-after">'+nxHTML([],next,'抵達後')+'</div>'+itHTML(next,0);
+  return lab('目前行程')+itHTML(it,0)+nxHTML(trs,next,'下一步');
 }
 /* ---------- 倒數／每日摘要 ---------- */
 function setCd(el,h){if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h}}
+/* 旅途中上方「現在」卡：日期、日本／台灣時間、下一個行程倒數、天氣、導航 */
 function dayBrief(day){
-  const D=DAYS[day-1],live=wxGet(D.n),w=live||WEATHER[D.n];
-  return '<div class="cd-l">旅行中・日本時間</div><div class="cd-n">第 <b>'+day+'</b> 天 <span style="font-size:16px">'+D.date+'（'+D.wd+'）'+esc(D.title)+'</span></div>'+
-   '<div class="cd-w"><span aria-hidden="true">'+w.i+'</span><b>'+w.hi+'° / '+w.lo+'°C</b><span class="tg '+(live?'ok':'tbc')+'">'+(live?'即時':'預估')+'</span><span>'+w.u+' '+w.p+'%</span></div>';
+  const D=DAYS[day-1],live=wxGet(D.n),w=live||WEATHER[D.n],j=jstNow(),now=j.h*60+j.mi;
+  const p2=x=>String(x).padStart(2,"0"),tw=(now+1440-60)%1440;
+  const nx=D.items.find(x=>x.k!=="tr"&&!/^提醒/.test(x.t||"")&&parseStart(x.t)!=null&&parseStart(x.t)>now);
+  let nxH,navH;
+  if(nx){const s=parseStart(nx.t),left=s-now,h=Math.floor(left/60),m=left%60;
+    nxH='<div class="cdt-nx'+(left<=10?' soon':'')+'"><span class="cdt-k">下一個</span><b class="cdt-t">'+p2(Math.floor(s/60))+':'+p2(s%60)+'</b><span class="cdt-n">'+esc(nx.n)+'</span><span class="cdt-c">還有 '+(h?h+' 小時 ':'')+(m||!h?m+' 分':'')+'</span></div>';
+    navH=nx.nonav?'':jpBtn(nx.n,nx.map,nx.jp);
+  }else{nxH='<div class="cdt-nx"><span class="cdt-k">今天</span><span class="cdt-n">行程都結束了，辛苦了</span></div>';
+    navH='<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(HOTEL.jp)+'">'+IC.nav+' 回飯店</a>'}
+  return '<div class="cdt"><div class="cdt-top"><span class="cdt-d">'+D.date+'（'+D.wd+'）'+esc(D.title)+'</span><span class="cdt-clk"><b>'+p2(j.h)+':'+p2(j.mi)+'</b> 日本<small>台灣 '+p2(Math.floor(tw/60))+':'+p2(tw%60)+'</small></span></div>'+nxH+
+   '<div class="cdt-b"><span class="cdt-w"><span aria-hidden="true">'+w.i+'</span><b>'+w.hi+'° / '+w.lo+'°C</b><span>'+w.u+' '+w.p+'%</span>'+(live?'':'<small>預估</small>')+'</span>'+(navH||'')+'</div></div>';
 }
 const PANEL_START=Date.parse('2027-02-02T04:30:00+08:00');
 const panelOn=()=>{const d=tripDay();return nowMs()>=PANEL_START&&d>=1&&d<=6};
