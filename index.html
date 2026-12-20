@@ -880,6 +880,15 @@ html[data-theme=dark] .thm{background:rgba(32,42,60,.6);color:#F2D58A;border-col
 html[data-theme=dark] .thm .sun{display:block}
 html[data-theme=dark] .thm .moon{display:none}
 html[data-theme=dark] img.scene,html[data-theme=dark] .ovimg img{filter:brightness(.88) saturate(.95)}
+/* 天氣收合鈕：無框，只留箭頭 */
+#sum .sum-btn,html[data-theme=dark] #sum .sum-btn{border:0!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+#sum .sum-btn .kn,html[data-theme=dark] #sum .sum-btn .kn{border:0!important;background:transparent!important;box-shadow:none!important}
+button.wst{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+button.wst>div{flex:1;min-width:0}
+.wst .ws-go{font-size:22px;opacity:.5;line-height:1;flex:none}
+button.wst:active{transform:scale(.98)}
+/* 防孤字：用不換行 span，不插隱形字元（隱形字元在 iPhone 會讓旁邊的字換成別的字型） */
+.tt{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1025,7 +1034,7 @@ const FLIGHTS=[
 ];
 /* 回程有兩班：預設收合，搭哪班的人自己點開 */
 function bpFold(f,open){
-  return '<details class="bpf"'+(open?' open':'')+'><summary><span class="bpf-k">'+f.dir.split(" ")[0]+'</span><b>'+f.no+'</b><span class="bpf-r">'+f.from.c+' '+f.from.t+' → '+f.to.c+' '+f.to.t+'</span><small>'+f.to.n.replace("國際機場","")+'</small></summary>'+bp(f)+'</details>';
+  return '<details class="bpf" name="retflt"'+(open?' open':'')+'><summary><span class="bpf-k">'+f.dir.split(" ")[0]+'</span><b>'+f.no+'</b><span class="bpf-r">'+f.from.c+' '+f.from.t+' → '+f.to.c+' '+f.to.t+'</span><small>'+f.to.n.replace("國際機場","")+'</small></summary>'+bp(f)+'</details>';
 }
 const fltAll=()=>FLIGHTS.map(f=>/^ret/.test(f.id)?bpFold(f):bp(f)).join("");
 /* 最後一天：回高雄的 IT285 預設打開，其他回程收合 */
@@ -1588,14 +1597,13 @@ const WK={
  d5b:{t:"s",x:["難波八阪神社有巨大獅子殿，據說獅子張口能吞下厄運，是熱門拍照點"]}
 };
 function worshipTeaser(id){const w=WK[id];if(!w)return"";const k=WS[w.t];
-  return '<div class="wst"><span class="ws-i">'+k.ic+'</span><div><b>'+k.name+'參拜</b><span>'+k.mantra+'</span></div></div>'}
+  return '<button type="button" class="wst" data-ws="'+w.t+'" aria-label="到首頁看'+k.name+'參拜方式"><span class="ws-i">'+k.ic+'</span><div><b>'+k.name+'參拜</b><span>'+k.mantra+'</span></div><span class="ws-go" aria-hidden="true">›</span></button>'}
 function worshipFull(id){const w=WK[id];if(!w)return"";const k=WS[w.t];
-  return '<div class="wsp"><p class="sub">'+k.ic+' '+k.name+'參拜方式</p><ol class="wsl">'+k.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol>'+
-   (w.x.length?'<p class="sub">這裡要注意</p><ul class="wsu">'+w.x.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+
-   '<ul class="wsu wsg">'+k.tips.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>'}
+  /* 完整拜法統一放首頁（點上方參拜按鈕前往），卡片裡只留這個地方的注意事項 */
+  return w.x.length?'<div class="wsp"><p class="sub">這裡要注意</p><ul class="wsu">'+w.x.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':''}
 function worshipHomeHTML(){
-  return '<div class="card"><h3 style="font-size:18px">'+'⛩ 參拜方式'+'</h3><p class="pbnote">神社與寺院的拜法不一樣，行程裡的神社、寺院卡片也各有對應的說明。</p>'+
-   ['s','t'].map((k,i)=>{const o=WS[k];return '<details class="wsd"'+(i===0?' open':'')+'><summary>'+o.ic+' '+o.name+'</summary><ol class="wsl">'+o.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol><ul class="wsu wsg">'+o.tips.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>'}).join('')+'</div>';
+  return '<div class="card" id="wsh"><h3 style="font-size:18px">'+'⛩ 參拜方式'+'</h3><p class="pbnote">神社與寺院的拜法不一樣，行程裡的神社、寺院卡片也各有對應的說明。</p>'+
+   ['s','t'].map((k,i)=>{const o=WS[k];return '<details class="wsd" data-wsk="'+k+'"><summary>'+o.ic+' '+o.name+'</summary><ol class="wsl">'+o.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol><ul class="wsu wsg">'+o.tips.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>'}).join('')+'</div>';
 }
 function spotOf(id){
   const k=SM[id];if(k&&SPOTS[k])return{k,...SPOTS[k]};
@@ -2812,11 +2820,26 @@ const EI=(()=>{
     const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
       const p=n.parentNode;if(!p||SKIP[p.nodeName]||p.nodeName==="A"&&/^https?:/.test(p.textContent))return NodeFilter.FILTER_REJECT;
       if(n.nextSibling&&!(n.nextSibling.nodeType===3&&!n.nextSibling.nodeValue.trim()))return NodeFilter.FILTER_REJECT;
+      if(p.classList&&p.classList.contains("tt"))return NodeFilter.FILTER_REJECT;
       const t=n.nodeValue;if(t.trim().length<8||t.indexOf(WJ)>-1)return NodeFilter.FILTER_REJECT;
       return TAIL.test(t)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
     const L=[];while(w.nextNode())L.push(w.currentNode);
-    L.forEach(n=>{n.nodeValue=n.nodeValue.replace(TAIL,"$1"+WJ+"$2"+WJ+"$3"+WJ+"$4$5")});
+    L.forEach(n=>{const m=n.nodeValue.match(TAIL);if(!m)return;const i=n.nodeValue.length-m[0].length;
+      const s=document.createElement("span");s.className="tt";s.textContent=m[1]+m[2]+m[3]+m[4];
+      const tail=n.splitText(i);tail.nodeValue=m[5];n.parentNode.insertBefore(s,tail)});
     root.querySelectorAll("b,strong").forEach(e=>{if(e.textContent.length<=13)e.classList.add("nw")});
+    minchoFix(root);
+  }
+  /* 明朝體（日文字型）沒有中文「查」，手機會從別的字型補字，看起來不一樣；明朝標題裡改用同義的日文字形「査」 */
+  const MF={"查":"査"};let MFOK=null;
+  function minchoFix(root){
+    if(MFOK===null){try{const px=(f,ch)=>{const c=document.createElement("canvas");c.width=c.height=40;const x=c.getContext("2d");x.font="32px "+f;x.fillText(ch,2,34);return x.getImageData(0,0,40,40).data.join("")};
+      MFOK=px('"Hiragino Mincho ProN",serif',"速")===px('"Hiragino Mincho ProN",sans-serif',"速")}catch(e){MFOK=false}}
+    if(!MFOK)return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/[查]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+    const L=[];while(w.nextNode())L.push(w.currentNode);
+    L.forEach(n=>{const e=n.parentElement;if(!e||!/Mincho/.test(getComputedStyle(e).fontFamily.split(",")[0]))return;
+      n.nodeValue=n.nodeValue.replace(/[查]/g,c=>MF[c])});
   }
   let raf=0;
   const go=()=>{raf=0;run(document.body);typo(document.body)};
@@ -2853,6 +2876,10 @@ document.addEventListener("click",e=>{
   if(t.dataset.exp){const c=t.closest('.it'),o=!c.classList.contains('open');c.classList.toggle('open',o);EXP[t.dataset.exp]=o;t.setAttribute('aria-expanded',o);return}
   if(t.dataset.expall){const cs=[...document.querySelectorAll('#content .it.fold')],all=cs.every(c=>c.classList.contains('open'));cs.forEach(c=>{c.classList.toggle('open',!all);const b=c.querySelector('[data-exp]');if(b){EXP[b.dataset.exp]=!all;b.textContent=!all?'收合 ▴':'展開細節 ▾';b.setAttribute('aria-expanded',!all)}});t.textContent=all?'全部展開 ▾':'全部收合 ▴';return}
   if(t.dataset.jp!==undefined){copyText(decodeURIComponent(t.dataset.jp),t);return}
+  if(t.dataset.ws){const k=t.dataset.ws;go("overview");if(location.hash==="#overview")render();
+    setTimeout(()=>{const c=document.getElementById("wsh");if(!c)return;
+      c.querySelectorAll("details.wsd").forEach(d=>d.open=d.dataset.wsk===k);
+      const y=c.getBoundingClientRect().top+window.scrollY-12;window.scrollTo({top:y,behavior:"smooth"})},120);return}
   if(t.dataset.nav){const b4=location.hash;go(t.dataset.nav);if(location.hash===b4)render();window.scrollTo(0,0);return}
   if(t.dataset.day){S.day=+t.dataset.day;save();go("daily",S.day);return}
   if(t.dataset.fday!==undefined){S.fday=+t.dataset.fday;save();go("food",S.fday);return}
