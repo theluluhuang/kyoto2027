@@ -889,6 +889,15 @@ button.wst>div{flex:1;min-width:0}
 button.wst:active{transform:scale(.98)}
 /* 防孤字：用不換行 span，不插隱形字元（隱形字元在 iPhone 會讓旁邊的字換成別的字型） */
 .tt{white-space:nowrap}
+/* 內頁：只留一條窄標題，大圖與倒數放首頁 */
+body.inner .hero-scene,body.inner .hero .sub,body.inner .hero .chips,body.inner #cd{display:none}
+body.inner .hero-body{padding:14px 116px 14px 20px;min-height:58px;display:flex;align-items:center}
+body.inner .hero h1{font-size:18px;letter-spacing:.08em;line-height:1.4}
+body.inner .hero h1::after{content:none}
+.fltp{margin:12px 0}.fltp>b{display:block;font-size:15px;margin:0 4px 6px}
+.wsd .gn{font-weight:400;font-size:13px;opacity:.7;margin-left:6px}
+.srcn{margin:4px 0 12px}.srcn summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;opacity:.75}.srcn summary::after{content:"▾";margin-left:6px}.srcn[open] summary::after{content:"▴"}.srcn p{font-size:15px;line-height:1.7}
+input[data-res-done]{width:40px!important;height:40px!important}
 </style>
 </head>
 <body>
@@ -1037,8 +1046,8 @@ function bpFold(f,open){
   return '<details class="bpf" name="retflt"'+(open?' open':'')+'><summary><span class="bpf-k">'+f.dir.split(" ")[0]+'</span><b>'+f.no+'</b><span class="bpf-r">'+f.from.c+' '+f.from.t+' → '+f.to.c+' '+f.to.t+'</span><small>'+f.to.n.replace("國際機場","")+'</small></summary>'+bp(f)+'</details>';
 }
 const fltAll=()=>FLIGHTS.map(f=>/^ret/.test(f.id)?bpFold(f):bp(f)).join("");
-/* 最後一天：回高雄的 IT285 預設打開，其他回程收合 */
-const fltRet=()=>FLIGHTS.filter(f=>/^ret/.test(f.id)).map(f=>bpFold(f,f.id==="ret")).join("");
+/* 最後一天：打開自己選的航班（預設 IT285），另一班收合 */
+const fltRet=()=>FLIGHTS.filter(f=>/^ret/.test(f.id)).map(f=>bpFold(f,f.id===MYF)).join("");
 
 const HOTEL={
  name:"京王普雷利亞飯店 京都烏丸五條", jp:"京王プレリアホテル京都烏丸五条",
@@ -1063,7 +1072,7 @@ const TR=(mode,route,from,to,dur,walk,note,tbc)=>({k:"tr",mode,route,from,to,dur
 const DAYS=[
 /* ---------------------------- Day 1 ---------------------------- */
 { n:1,date:"2/2",wd:"二",title:"Outlet → 京都節分夜",tags:["出發日"],
- info:["吉田神社節分祭為期 3 天（預計 2/2–2/4），2/2 是追儺式（鬼やらい）、2/3 是火爐祭。2027 年的詳細時間官方尚未公布，皆標「待確認」。","回程 Haruka 搭 14:14 的「はるか30号」（備案 14:44 的 32号），指定席先訂；13:30 前離開 Outlet。"],
+ info:["吉田神社節分祭為期 3 天（預計 2/2–2/4），2/2 是追儺式（鬼やらい）、2/3 是火爐祭。2027 年的詳細時間官方尚未公布，皆標「待確認」。","回程 Haruka 搭 14:14 的「はるか30号」（備案 14:44 的 32号），指定席先訂；13:30 前離開 Outlet。","停損時間：12:15 還沒出關，就跳過 Outlet 直接去京都。"],
  items:[
   {id:"d1a",k:"air",t:"04:30",n:"機場接送出發 → 高雄機場（KHH）",d:"搭接送車前往高雄機場，辦理 IT284 報到（建議起飛前 2.5–3 小時抵達）。",tbc:true,rows:[["待確認","接送車行、上車地點、聯絡電話"]],map:"高雄國際機場"},
   {id:"d1b",k:"air",t:"06:55 → 10:40",n:"IT284 高雄 KHH → 大阪 KIX",d:"第 1 航廈起飛、第 1 航廈降落。10:40 為日本時間（日本比台灣快 1 小時），飛行約 2 小時 45 分。",map:"関西国際空港 第1ターミナル"},
@@ -1071,7 +1080,7 @@ const DAYS=[
   TR("🚆","JR 關空快速／南海空港線","關西空港站","りんくうタウン站","約 5–6 分（1 站）","JR 關空快速或南海空港線皆可到りんくうタウン站；出站步行約 6 分到 Outlet。5 人搭鐵路通常比計程車划算，無需特地叫車。"),
   {id:"d1d",k:"shop",t:"12:10–13:30",n:"Rinku Premium Outlets（りんくうプレミアム・アウトレット）",stay:"約 1 小時 20 分",
    d:"位在 KIX 對岸臨空城的海濱型 Outlet，約 250 間日系與國際品牌，臨海、有摩天輪，午餐可在美食街解決。",
-   rows:[["營業時間","店舖 10:00–19:00；美食街 10:00–20:00；餐廳 11:00–21:00；各店 L.O. 不同，以官網當日公告為準"],
+   rows:[["停損時間","12:15 還沒出關就跳過 Outlet，直接從關西機場搭 Haruka 進京都；指定席能否改早一班，現場問 JR 窗口"],["營業時間","店舖 10:00–19:00；美食街 10:00–20:00；餐廳 11:00–21:00；各店 L.O. 不同，以官網當日公告為準"],
          
          ["置物櫃","【Main Side 1F】；Food Court 美食街內：寬大型 ¥1,000、中型／大型 ¥500、小型 ¥300、冷藏小櫃 ¥300；Bagel & Bagel 旁：大型 ¥500；Tasaki 後方：大型 ¥500；【Sea Side】；1F Logos 旁：特大 ¥800、大 ¥500、中 ¥400、小 ¥300；1F Sergio Rossi 旁：寬大型 ¥1,000、寬中型 ¥500、大 ¥500、小 ¥300；2F Plaza 旁：大 ¥500、小 ¥300；2F United Arrows 旁：中 ¥400、小 ¥300；數量有限，依現場空位"],
          ["行李寄放","放不進置物櫃時：Main Side 1F 諮詢中心（Adidas Golf 旁）或 Sea Side 1F 迎賓中心（KitKat 旁）；¥1,000／日、僅收現金"],
@@ -1117,9 +1126,9 @@ const DAYS=[
   {id:"d2l",k:"food",t:"約 12:25–12:55（彈性）",n:"午餐｜隨意吃，看到想吃的就吃",d:"午餐不特別安排，可依當下的食慾自由選擇，也可以買些小點心邊走邊吃。13:00 前抵達八坂神社占位即可。若想找店，以下三間都在祇園一帶，營業時間、菜單與價位請以地圖資訊為準。",
    rows:[["推薦 1","京都和牛とんかつ 天のめし 祇園白川店（Kyoto Tonkatsu Ten no Meshi Gion Shirakawa）｜豬排；菜單與價位以店家最新公告為準"],["推薦 2","わだ福（Kyoto Gion Tonkatsu Wadafuku）｜豬排套餐（只供應套餐，全部是豬肉，用餐限 1.5 小時）"],["推薦 3","Gion Duck Noodles｜鴨そば、莓果風味鴨沾麵","pick"],["人均","約 ¥1,500–3,000（依店家）"],["提醒","天のめし 12:00–23:00（料理 L.O. 22:00）；わだ福 11:00–20:00（L.O.）；Gion Duck Noodles 11:00–21:30（L.O. 21:00）；價格以現場菜單為準"],["順路 1","茅乃舍 京都祇園 2 樓｜高湯烏龍麵；午餐 11:30–16:00（L.O. 15:30），價格出發前再確認"]],map:"天のめし 祇園白川店 京都",
    links:[{t:"京都祇園 茅乃舍",s:"Google 地圖",u:"https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E7%A5%87%E5%9C%92%20%E8%8C%85%E4%B9%83%E8%88%8E"}]},
-  {id:"d2c",jp:"八坂神社",k:"sight",t:"13:00–15:00",must:true,tbc:true,n:"八坂神社 藝妓舞妓撒豆（先斗町、宮川町）",stay:"約 2 小時（含卡位等待）",
-   d:"節分當天，八坂神社舞殿上由藝妓、舞妓獻舞並撒福豆，是京都節分最具代表性的場面。先斗町、宮川町等花街會輪流出演，人潮很多，建議提早占位；若兩場都想看，可留在原地等候。",
-   rows:[["時間","13:00 開始；各花街出演時段每年不同，2027 年待官方公布，公布後再微調。2026 年 2/3 的場次：11:00 舞樂會、13:00 祇園甲部、15:00 祇園東、16:00 參道商店街"],["常見坑","舞台撒下的福豆沒有抽獎券；要抽獎得去授與所買附福引券的福豆（約 ¥300），抽獎到 17:00"],["拍照","舞妓撒豆時避免把鏡頭對準臉，也不要未經同意拍別人"],["交通","京阪祇園四條站步行約 5 分（資料較舊）；占位要幾點到未查到，建議提早到"],["想換口味","廬山寺「鬼法楽」、壬生寺「壬生狂言」也有節分活動，這次先不排，想去再看"]],map:"八坂神社 京都"},
+  {id:"d2c",jp:"八坂神社",k:"sight",t:"13:00–15:00",must:true,tbc:true,n:"八坂神社 藝妓舞妓撒豆（祇園甲部、祇園東）",stay:"約 2 小時（含卡位等待）",
+   d:"節分當天，八坂神社舞殿上由藝妓、舞妓獻舞並撒福豆，是京都節分最具代表性的場面。依 2026 年場次，2/3 是祇園甲部（13:00）與祇園東（15:00）；先斗町、宮川町在 2/2。人潮很多，建議提早占位。",
+   rows:[["時間","2027 年場次待官方公布，公布後再核對。2026 年 2/3：11:00 今様奉納、13:00 祇園甲部、15:00 祇園東；想看 15:00 那場，咖啡廳就往後挪"],["常見坑","舞台撒下的福豆沒有抽獎券；要抽獎得去授與所買附福引券的福豆（約 ¥300），抽獎到 17:00"],["拍照","舞妓撒豆時避免把鏡頭對準臉，也不要未經同意拍別人"],["交通","京阪祇園四條站步行約 5 分（資料較舊）；占位要幾點到未查到，建議提早到"],["想換口味","廬山寺「鬼法楽」、壬生寺「壬生狂言」也有節分活動，這次先不排，想去再看"]],map:"八坂神社 京都"},
   {id:"d2b",k:"food",t:"15:00–16:00",n:"咖啡廳｜祇園周邊",d:"撒豆結束後，在祇園周邊喝茶、吃甜點休息。節分當天人多，可能需要排隊。",
    rows:[["推薦 1","祇園辻利 本店（茶寮）｜抹茶聖代、抹茶甜點","pick"],["備案 1","Gion Coffee Nanafuku｜可頌三明治、拿鐵、可麗露（單點約 ¥200–500，2022 年價）"],["備案 2","here Kyoto Kiyomizu｜招牌烘烤堅果摩卡、拿鐵、可麗露、清水店限定米粉歐姆蛋甜點"],["人均","約 ¥1,000–1,800"],["訂位","通常不用；節分人多，可能需要排隊"],["提醒","祇園辻利本店 10:30–21:00；茶寮都路里 10:30–20:30（L.O. 19:30）；Gion Coffee Nanafuku 07:30–18:30；here Kyoto Kiyomizu 08:30–18:00。價格以現場菜單為準"],["順路 1","猿田彥咖啡 京都祇園｜抹茶 shot ¥800（限內用、每日限量），另有季節和菓子；營業時間出發前再確認"],["順路 2","クレープとエスプレッソと鴨川沿い（祇園四条站旁）｜黑糖蕨餅可麗餅；11:00–19:00，價格出發前再確認"]],map:"祇園辻利 本店",
    links:[{t:"猿田彥咖啡 京都祇園",s:"Google 地圖",u:"https://www.google.com/maps/search/?api=1&query=%E7%8C%BF%E7%94%B0%E5%BD%A6%E7%8F%88%E7%90%B2%20%E4%BA%AC%E9%83%BD%E7%A5%87%E5%9C%92"},{t:"クレープとエスプレッソと鴨川沿い",s:"Google 地圖",u:"https://www.google.com/maps/search/?api=1&query=%E3%82%AF%E3%83%AC%E3%83%BC%E3%83%97%E3%81%A8%E3%82%A8%E3%82%B9%E3%83%97%E3%83%AC%E3%83%83%E3%82%BD%E3%81%A8%E9%B4%A8%E5%B7%9D%E6%B2%BF%E3%81%84"}]},
@@ -1133,7 +1142,7 @@ const DAYS=[
   {id:"d2g",jp:"吉田神社",k:"sight",t:"23:00–00:30",must:true,tbc:true,mid:true,n:"吉田神社 火爐祭",stay:"約 1.5 小時",
    d:"節分祭最高潮：把一年來的舊御札、護身符投進高約 4–5 公尺的巨大火爐焚燒，火焰沖天，氣氛震撼（跨午夜，歸屬 2/3）。",
    rows:[["時間","2027 年實際時間待官方公布（2026 年媒體只寫「晚上」，未公布確切時刻）"],["保暖","深夜戶外站很久，手套、暖暖包、帽子必備"],["禮儀","只收舊御札與御守；人偶、照片、鏡餅等不收，別帶來"],["拍照","部分場所可能禁止拍攝，也不要未經同意拍別人（神社本廳提醒，2026）"]],map:"吉田神社 京都"},
-  TR("🚌🚕","市巴士 201（提早離場）／計程車（活動結束後）","吉田神社","飯店","00:30 後建議計程車；若 23:00 前離場可搭巴士","市巴士 201 從「京大正門前」往四条烏丸方向，現行末班約 23:17，需提早離場才趕得上；火爐祭預計 00:30 結束，屆時大眾運輸已無可靠班次，建議事先安排可載 5 人的計程車或大型車。")
+  TR("🚕","計程車（5 人分兩台，或叫可載 5 人的大車）","吉田神社","飯店","約 15–20 分（約 00:30 結束後）","市巴士 201 從「京大正門前」往四条烏丸方向，現行末班約 23:17，需提早離場才趕得上；火爐祭預計 00:30 結束，屆時大眾運輸已無可靠班次，建議事先安排可載 5 人的計程車或大型車。")
  ],
  rain:{
   d2a:{k:"misc",n:"雨／雪天備案：縮短參拜，只走到本殿與河合神社",d:"糺の森參道很長，雨雪天可縮短時間，提早前往祇園，在附近室內咖啡店等待撒豆，節省體力給晚上的火爐祭。"},
@@ -1182,11 +1191,25 @@ const DAYS=[
   {id:"d4a",jp:"今宮神社",k:"sight",t:"10:45–12:15",n:"紫野・今宮神社周邊",stay:"約 1.5 小時",
    d:"今宮神社以炙餅（あぶり餅）聞名，參道兩側有兩家老店對望：竹籤串小麻糬烤過後淋白味噌醬，一人份約 ¥600。旁邊的大德寺一帶安靜、遊客少。",
    rows:[["營業","一和、かざりや皆為 10:00–17:00，週三公休（2/5 是週五，可以去）；かざりや只收現金，一和不收信用卡"],["費用","兩家都是 1 人份 ¥600（11 串，2026）；可外帶"],["差異","一和味道溫和、有看得到庭院的座位；かざりや創業 1637 年、味道較有存在感；兩家對望，想吃兩家也行"],["今宮神社","境內免費、有御朱印、無投幣式置物櫃；授與所 9:00–17:00"],["大德寺","2027「京の冬の旅」（1/8–3/18）15 處特別公開中沒有大德寺塔頭；瑞峯院拜觀 9:00–17:00，高桐院現況請先確認"]],map:"今宮神社 京都"},
-  {id:"d4g",nonav:true,k:"food",t:"約 12:15 起",n:"咖啡廳｜大德寺之後",d:"午餐不特別安排，路上遇到喜歡的店家享用即可；早餐已吃得很飽，先稍作休息，晚餐才能好好享用壽喜燒。如想歇腳，以下提供三個備案。",
+  {id:"d4g",nonav:true,k:"food",t:"約 12:15–13:15",n:"咖啡廳｜大德寺之後",d:"午餐不特別安排，路上遇到喜歡的店家享用即可；早餐已吃得很飽，先稍作休息，晚餐才能好好享用壽喜燒。如想歇腳，以下提供三個備案。",
    rows:[["備案 1","今宮神社 炙餅（あぶり餅）｜竹籤小麻糬淋白味噌，約 ¥600（兩家老店對望）","pick"],["備案 2","Sarasa Nishijin（さらさ西陣）｜焦糖起司蛋糕套餐 ¥950，離大德寺約 1 公里"],["備案 3","Francois 喫茶店（フランソア喫茶室）｜經典起司蛋糕、咖啡，在河原町，回市區時再去"],["人均","約 ¥600–1,500"],["訂位","不需要，現場選"],["提醒","一和、かざりや 10:00–17:00；Sarasa Nishijin 11:30–22:00；Francois 11:00–22:00；價格以現場菜單為準"]],map:"https://maps.app.goo.gl/HU1HYaTkjhkcL4Q3A"},
-  {id:"d4c",k:"misc",t:"14:00–17:00",n:"自由活動（三選一備案）",d:"還沒決定，先備好三個選項，當天看體力與天氣挑一個。晚餐 18:30 在四条烏丸附近，17:00 前後回到市區最從容。",tbc:true,
-   rows:[["備案 A｜二条城","官方開城 8:45–16:00（17:00 閉城），2/5 不是休城日；建議 14:30 前入城，二の丸御殿＋庭園約 1–1.5 小時。門票金額本次未查到，以官網為準"],["備案 B｜錦市場＋寺町","錦市場有拱廊頂棚，雨天也能逛；市場內禁止邊走邊吃，要在店門口吃完。不少店 17:00–18:00 就關（各店不同），建議 16:00 前到"],["備案 C｜回飯店休息","除夕晚餐是當天重點，隔天 9:00 又要出發去勝尾寺，累了就直接休息保留體力"],["接晚餐","二条城前（東西線）→ 烏丸御池 → 烏丸線 → 四条，約 15 分；實際路線出發前用 Google Maps 確認"],["順路 1","Matcha Kitsuné（新風館 1F，烏丸御池）｜狐狸造型抹茶起司蛋糕；10:00–19:00，不定休"],["順路 2","ちいかわ雞蛋糕 京都錦店（錦市場）｜10:30–17:30；2027/1/3 前入店採抽選，之後是否限制入場請看官方公告"],["順路 3","茶寮 清水一芳園（五條）｜抹茶甜點；11:00–17:30（L.O. 16:30），週二與不定休；只有 10 席，5 人可能要分批"],["順路 4","東寺 五重塔內部（冬季特別公開 1/8–3/18）｜8:30–17:00（16:30 截止），大人 ¥1,200"],["順路 5","北野天滿宮 寶物殿（冬季特別公開 1/8–3/18）｜可看名刀「髭切」；10:00–16:30（16:00 截止），大人 ¥1,000"],["順路 6","京都站伴手禮｜Baikal 京都 Porta 店「ころりん」蘋果泡芙（每日限量，建議先預約）、ぶぶる「ぶぶるロール」（新幹線中央口旁）、京都ぶらぶら珈琲「京わらび餅」；販售狀況與時間出發前再確認"]],
-   links:[{t:"京の冬の旅 特別公開",s:"京都市官方觀光網站",u:"https://ja.kyoto.travel/specialopening/winter"},{t:"Matcha Kitsuné 京都",s:"Google 地圖",u:"https://www.google.com/maps/search/?api=1&query=Matcha%20Kitsune%20%E6%96%B0%E9%A2%A8%E9%A4%A8%20%E4%BA%AC%E9%83%BD"},{t:"ちいかわベビーカステラ 京都錦店",s:"Google 地圖",u:"https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E3%83%99%E3%83%93%E3%83%BC%E3%82%AB%E3%82%B9%E3%83%86%E3%83%A9%20%E4%BA%AC%E9%83%BD%E9%8C%A6%E5%BA%97"},{t:"茶寮 清水一芳園",s:"Google 地圖",u:"https://www.google.com/maps/search/?api=1&query=%E8%8C%B6%E5%AF%AE%20%E6%B8%85%E6%B0%B4%E4%B8%80%E8%8A%B3%E5%9C%92%20%E4%BA%AC%E9%83%BD"},{t:"Baikal 京都 Porta 店",s:"Google 地圖",u:"https://www.google.com/maps/search/?api=1&query=%E3%83%90%E3%82%A4%E3%82%AB%E3%83%AB%20%E4%BA%AC%E9%83%BD%E3%83%9D%E3%83%AB%E3%82%BF%E5%BA%97"},{t:"ぶぶる 京都站",s:"Google 地圖",u:"https://www.google.com/maps/search/?api=1&query=%E3%81%B6%E3%81%B6%E3%82%8B%20%E4%BA%AC%E9%83%BD%E9%A7%85"},{t:"二条城 官方網站",s:"元離宮二条城",u:"https://nijo-jocastle.city.kyoto.lg.jp/?lang=en"}]},
+  TR("🚌🚇","市巴士＋地鐵烏丸線","今宮神社","四条 → 錦市場","約 45 分（13:15–14:00）",""),
+  {id:"d4h",jp:"錦市場",k:"shop",t:"14:00–15:20",n:"錦市場・ちいかわ雞蛋糕",stay:"約 1 小時 20 分",d:"有拱廊頂棚，雨天也能逛。市場內禁止邊走邊吃，要在店門口吃完。",
+   rows:[["ちいかわ","ちいかわベビーカステラ 京都錦店，10:30–17:30；2027/1/3 前入店採抽選，之後是否限制入場請看官方公告"],["營業","各店不同，不少店 17:00–18:00 就關"],["順路","隔壁就是寺町、新京極商店街，還有時間可以走過去"]],map:"錦市場 京都",
+   links:[{t:"ちいかわベビーカステラ 京都錦店",s:"Google 地圖",u:"https://www.google.com/maps/search/?api=1&query=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F%E3%83%99%E3%83%93%E3%83%BC%E3%82%AB%E3%82%B9%E3%83%86%E3%83%A9%20%E4%BA%AC%E9%83%BD%E9%8C%A6%E5%BA%97"}]},
+  TR("🚶","步行","錦市場","新風館","約 10 分（15:20–15:30）",""),
+  {id:"d4k",jp:"新風館",k:"food",t:"15:30–16:20",n:"下午茶｜Matcha Kitsuné（新風館 1F）",stay:"約 50 分",d:"2026/12/4 新開的抹茶店，有狐狸造型抹茶起司蛋糕。晚餐是壽喜燒，點心可以分著吃。",
+   rows:[["營業","10:00–19:00，不定休"],["提醒","5 人座位不一定坐得下，客滿可外帶；新風館裡也有其他店可以逛"]],map:"新風館 京都"},
+  TR("🚇🚶","地鐵烏丸線＋步行","烏丸御池站","五條站 → 飯店","約 15 分（16:20–16:40）",""),
+  {id:"d4m",k:"hotel",t:"約 16:40–18:15",n:"回飯店放東西、休息",d:"把買的東西放好，休息一下再出發吃年夜飯。",map:HOTEL.maps},
+  {id:"d4c",nonav:true,k:"misc",t:"備選",n:"自由活動備選",d:"不想照上面的安排，就從這裡挑一個替換。",
+   groups:[
+    ["景點",[["二条城","8:45–16:00 入城（17:00 閉城），2/5 不是休城日；約 1–1.5 小時，門票以官網為準"],["北野天滿宮","寶物殿冬季特別公開（1/8–3/18），可看名刀「髭切」；10:00–16:30（16:00 截止），大人 ¥1,000"],["東寺","五重塔內部冬季特別公開（1/8–3/18）；8:30–17:00（16:30 截止），大人 ¥1,200"]]],
+    ["甜點",[["清水一芳園","茶寮 清水一芳園（五條），抹茶甜點；11:00–17:30（L.O. 16:30），週二與不定休；只有 10 席，5 人可能要分批"]]],
+    ["伴手禮",[["京都站","Baikal 京都 Porta 店「ころりん」蘋果泡芙（每日限量，建議先預約）；ぶぶる「ぶぶるロール」（新幹線中央口旁）；京都ぶらぶら珈琲「京わらび餅」；販售狀況出發前再確認"]]]
+   ],
+   links:[{t:"京の冬の旅 特別公開",s:"京都市官方觀光網站",u:"https://ja.kyoto.travel/specialopening/winter"},{t:"二条城 官方網站",s:"元離宮二条城",u:"https://nijo-jocastle.city.kyoto.lg.jp/?lang=en"},{t:"茶寮 清水一芳園",s:"Google 地圖",u:"https://www.google.com/maps/search/?api=1&query=%E8%8C%B6%E5%AF%AE%20%E6%B8%85%E6%B0%B4%E4%B8%80%E8%8A%B3%E5%9C%92%20%E4%BA%AC%E9%83%BD"},{t:"Baikal 京都 Porta 店",s:"Google 地圖",u:"https://www.google.com/maps/search/?api=1&query=%E3%83%90%E3%82%A4%E3%82%AB%E3%83%AB%20%E4%BA%AC%E9%83%BD%E3%83%9D%E3%83%AB%E3%82%BF%E5%BA%97"},{t:"ぶぶる 京都站",s:"Google 地圖",u:"https://www.google.com/maps/search/?api=1&query=%E3%81%B6%E3%81%B6%E3%82%8B%20%E4%BA%AC%E9%83%BD%E9%A7%85"}]},
+  TR("🚶","步行","飯店","京都五天五（烏丸）","約 10 分（18:15–18:25）",""),
   {id:"d4d",k:"food",t:"18:30–20:30",awardLabel:"Tabelog｜壽喜燒・涮涮鍋百名店｜2026",n:"除夕年夜飯｜和牛 壽喜燒 京都五天五 烏丸",d:"5 人一起吃壽喜燒年夜飯，訂位 18:30。套餐用餐限 120 分鐘，離烏丸站（阪急）步行約 1 分。",
    rows:[["推薦餐點","官方現列『並』和牛ソトヒラ ¥5,500、『上』和牛沙朗 ¥8,800、『特上』神戶牛肩肉 ¥13,200、『極上』神戶牛肋眼／沙朗 ¥22,000（皆 6 道）"],["人均","約 ¥5,500–13,200（5 人約 ¥27,500–66,000）"],["訂位","5 人；1 個月前開放（約 2027/1/5），連結見「餐廳 → 預約」"],["營業","11:00–23:00；電話 075-212-0500"]],map:"https://maps.app.goo.gl/wqqwBrqtephMcpgu5"},
   {id:"d4e",k:"misc",t:"提醒",n:"明天 9:00 出發",d:"明天前往勝尾寺，路途較遠、巴士班次少，今晚請早點休息。"}
@@ -1214,11 +1237,11 @@ const DAYS=[
   TR("🚶🚇🚶","步行＋御堂筋線＋步行","難波八阪神社 → 大國町 → 梅田 → 中崎町","","約 40 分（16:10–16:50）","步行約 8 分到大國町；御堂筋線到梅田約 12 分；再步行約 10 分到中崎町，含候車緩衝","中崎町的小店多在 18:00 前後打烊，建議先逛店，咖啡廳安排在後面。"),
   {id:"d5c",jp:"中崎町",k:"sight",t:"16:50–18:10",n:"中崎町",stay:"約 1 小時 20 分",tbc:true,
    d:"位在梅田北邊的老街區，沒被戰火波及，保留許多昭和老房子，現在是小咖啡廳、雜貨店與古著店，巷弄很有生活感，是大阪文青聚集地。",
-   rows:[["逛法","從天五中崎通商店街（約 400 m、110 家店）切入，巷弄錯綜，穿好走的鞋；從梅田走約 15 分或搭谷町線到中崎町站"],["週六","2026 資料沒看到咖啡廳週六公休，但多數店家未列公休日，請當天看 Instagram 或 Google 地圖；雜貨店 Horiike 週四、六、日公休"],["附近推薦","Kagawa（讃岐烏龍麵，北新地）｜咖哩烏龍麵 ¥1,300、肉烏龍麵 ¥1,500"],["提醒","Kagawa（香川）週六 18:00–翌 02:00"]],map:"中崎町"},
+   rows:[["逛法","從天五中崎通商店街（約 400 m、110 家店）切入，巷弄錯綜，穿好走的鞋；從梅田走約 15 分或搭谷町線到中崎町站"],["週六","2026 資料沒看到咖啡廳週六公休，但多數店家未列公休日，請當天看 Instagram 或 Google 地圖；雜貨店 Horiike 週四、六、日公休"],["晚餐","18:10 左右往梅田移動，見下方晚餐卡"]],map:"中崎町"},
   {id:"d5d",k:"food",t:"約 17:00 起",n:"咖啡廳｜中崎町",d:"午餐在箕面用餐，下午逛中崎町時，可挑一間咖啡廳歇腳。",
    rows:[["推薦 1","neel nakazakicho｜厚切炸豬排三明治 ¥1,480（份量大，可兩人分）、可麗餅 ¥610、抹茶拿鐵 ¥760","pick"],["推薦 2","OSA COFFEE｜布丁 ¥550、咖啡拿鐵 ¥650、抹茶拿鐵 ¥730；招牌布丁加冰淇淋約 ¥670"],["人均","約 ¥1,000–2,500"],["訂位","不需要，現場選"],["提醒","neel nakazakicho 10:00–20:30；OSA COFFEE 10:00–18:00；價格以現場菜單為準"]],map:"https://maps.app.goo.gl/ybtxvtYnD3NUUSeG6"},
-  {id:"d5e",k:"food",t:"約 18:30 起",tbc:true,n:"晚餐｜梅田或難波周邊",d:"週六晚間人潮較多，且正逢農曆新年，確定店家後建議先訂位。",
-   rows:[["推薦 1","大阪とんかつ 道頓堀本店（舊名 ちよ松）｜5cm 厚切豬排丼；特上約 ¥2,500、一般份約 ¥1,350"],["推薦 2","元祖串かつ だるま 法善寺店｜串炸約 ¥130–143 起、どて焼き約 ¥400；醬料不可二次沾","pick"],["推薦 3","千房 ハービスPLAZA梅田支店｜招牌道頓堀燒、豚平燒、鐵板料理"],["人均","約 ¥2,000–3,500"],["訂位","建議訂位或提早到"],["提醒","道頓堀本店 11:00–21:30（售完可能提早打烊）；だるま法善寺店 10:30–22:30（L.O. 22:00）；千房ハービスPLAZA梅田支店 11:00–22:00（L.O. 21:00）；價格以現場菜單為準"],["順路 1","大丸梅田 B2 ヤマダストアー｜立食壽司，可當晚餐；9:00–23:00，2026/12/12 新開，開幕當天排約 150 分鐘"],["順路 2","大丸梅田 B1 ニュー太陽ノ塔パーラー｜布丁、磅蛋糕，適合當伴手禮；10:00–20:00"]],map:"梅田駅",
+  {id:"d5e",k:"food",t:"約 18:30 起",tbc:true,n:"晚餐｜梅田",d:"逛完中崎町，步行約 10 分到梅田吃晚餐，吃完直接搭阪急回京都。週六晚間又逢農曆新年，建議先訂位。",
+   rows:[["推薦 1","千房 ハービスPLAZA梅田支店｜招牌道頓堀燒、豚平燒、鐵板料理；11:00–22:00（L.O. 21:00）","pick"],["推薦 2","大丸梅田 B2 ヤマダストアー｜立食壽司；9:00–23:00，2026/12/12 新開，開幕當天排約 150 分鐘"],["推薦 3","Kagawa（讃岐烏龍麵，北新地）｜咖哩烏龍麵 ¥1,300、肉烏龍麵 ¥1,500；週六 18:00–翌 2:00"],["人均","約 ¥1,500–3,500"],["訂位","千房建議先訂；立食壽司與烏龍麵現場排"],["順路 1","大丸梅田 B1 ニュー太陽ノ塔パーラー｜布丁、磅蛋糕；10:00–20:00"],["備案 1","元祖串かつ だるま 法善寺店（難波）｜串炸；10:30–22:30（L.O. 22:00）。要從梅田再搭車回難波"],["備案 2","大阪とんかつ 道頓堀本店（難波）｜5cm 厚切豬排丼；11:00–21:30（售完提早打烊）。要從梅田再搭車回難波"]],map:"千房 ハービスPLAZA梅田支店",
    links:[{t:"大丸梅田店",s:"Google 地圖",u:"https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E4%B8%B8%E6%A2%85%E7%94%B0%E5%BA%97"}]},
   TR("🚃🚶","阪急京都線特急＋步行","阪急梅田","阪急烏丸 → 飯店","特急約 45 分","烏丸站步行約 7 分回飯店；回去整理行李（明天 6:30 起床）")
  ],
@@ -1228,24 +1251,24 @@ const DAYS=[
 },
 /* ---------------------------- Day 6 ---------------------------- */
 { n:6,date:"2/7",wd:"日",title:"返程",tags:["返程"],
- info:["今天分兩組：IT285 組 11:30 起飛回高雄；IT213 組一起到機場後去臨空城 Outlet，傍晚 18:55 起飛回桃園。","11:30 起飛；2/7 是星期日，現行時刻表的「はるか7号」週末停駛。改以週末運行的「はるか9号」為主：07:49 京都發、09:04 抵達關西機場；2027 年正式時刻仍需出發前確認。"],
+ info:["2/7 是星期日，現行時刻表的「はるか7号」週末停駛。改以週末運行的「はるか9号」為主：07:49 京都發、09:04 抵達關西機場；買很多、要辦退稅就改搭「はるか3号」06:21 發、07:47 到。2027 年正式時刻仍需出發前確認。"],
  items:[
   {id:"d6a",k:"hotel",t:"06:30–07:10",n:"起床、早餐、退房",d:"退房時間雖是 11:00，但今天要提早離開。",rows:[["早餐","先確認飯店早餐開始時間；若來不及，可前一天買好麵包或便當，在 Haruka 上食用"]],tbc:true,map:HOTEL.maps},
   {id:"d6b",k:"food",t:"06:35–07:05",n:"早餐｜便利商店或前一晚買的麵包",d:"06:30 起床，簡單用餐；也可以帶到 Haruka 上享用。",rows:[["推薦餐點","飯糰、麵包、咖啡（可帶到 Haruka 上吃）"],["人均","約 ¥500–800"],["訂位","不需要"]],map:"コンビニ 京都 烏丸五条"},
   TR("🚇🚄🚕","地鐵烏丸線＋JR Haruka／計程車接駁","飯店 → 京都站 → 關西機場","","約 1 小時 55 分（07:10–09:04）","首選大眾運輸：步行至五條站，烏丸線 1 站到京都站，再轉 JR Haruka；若五人行李很多，可詢問可載 5 人的大型計程車直接到京都站，但一般轎車不一定坐得下，且車資未必低於 5 人地鐵票。搭週末運行的「はるか9号」07:49 發（京都站 7 號月台），09:04 抵達關西機場。",
      "較早備案：06:21 發的「はるか3号」，07:47 抵達；這班依現行時刻表為週末運行。兩班 2027 年正式時刻仍須出發前確認，指定席請先訂。",true),
-  {id:"d6c",k:"air",t:"09:04–10:00",n:"抵達 KIX、辦理登機與退稅確認",d:"大家一起到第 1 航廈。IT285 組辦理登機；IT213 組（傍晚班機）先寄放大件行李，再去對岸的 Outlet。若有在日本購物退稅，新制須在托運行李前完成機場海關確認；免稅商品需先備妥供查驗，再辦理托運，請預留時間。",
-   rows:[["IT213 組行李","櫃台還沒開放前不能托運：大件行李可寄放在第 1 航廈的置物櫃或行李寄放處，或帶到 Outlet 寄放（見 Outlet 卡片的連結）"]],tbc:true,map:"関西国際空港 第1ターミナル"},
-  TR("🚆🚶","JR 關空快速／南海空港線＋步行","關西空港站","りんくうタウン站 → Outlet","約 5–6 分（1 站）＋步行約 6 分（09:40–10:00）","IT213 組：搭 JR 關空快速或南海空港線 1 站到りんくうタウン站，出站步行約 6 分到 Outlet。和 2/2 去 Outlet 的路線相同，方向相反。"),
-  {id:"d6e",k:"shop",t:"10:00–15:30",n:"IT213 組｜Rinku Premium Outlets 再逛一次",stay:"約 5 小時 30 分（含午餐）",
-   d:"送完 IT285 組後，到機場對岸的 Outlet 慢慢逛，午餐也在這裡解決。2/2 沒逛完或想補買的可以這時候買。營業時間以官網為準。",
+  {id:"d6c",k:"air",t:"09:04–10:00",n:"抵達 KIX、辦理登機與退稅確認",d:"大家一起到第 1 航廈。若有在日本購物退稅，新制須在托運行李前完成機場海關確認；免稅商品需先備妥供查驗，再辦理托運，請預留時間。",
+   rows:[["行李（IT213）","櫃台還沒開放前不能托運：大件行李可寄放在第 1 航廈的置物櫃或行李寄放處，或帶到 Outlet 寄放（見 Outlet 卡片的連結）"]],tbc:true,map:"関西国際空港 第1ターミナル"},
+  Object.assign(TR("🚆🚶","JR 關空快速／南海空港線＋步行","關西空港站","りんくうタウン站 → Outlet","約 5–6 分（1 站）＋步行約 6 分（09:40–10:00）","搭 JR 關空快速或南海空港線 1 站到りんくうタウン站，出站步行約 6 分到 Outlet。和 2/2 去 Outlet 的路線相同，方向相反。"),{flt:"ret2"}),
+  {id:"d6e",flt:"ret2",k:"shop",t:"10:00–15:30",n:"Rinku Premium Outlets 再逛一次",stay:"約 5 小時 30 分（含午餐）",
+   d:"寄放好行李後，到機場對岸的 Outlet 慢慢逛，午餐也在這裡解決。2/2 沒逛完或想補買的可以這時候買。營業時間以官網為準。",
    rows:[["午餐","Outlet 2F：まめ寅（天丼、定食）、いきいき寿司（迴轉壽司），或美食街自己選"],["提醒","15:30 前離開，回機場辦理 IT213 登機；買的東西要能放進行李箱或符合手提規定"]],
    links:[{t:"置物櫃・服務台・行李寄放",s:"Rinku Premium Outlets 官網",u:"https://www.premiumoutlets.co.jp/cht/rinku/service/"}],
    map:"りんくうプレミアム・アウトレット"},
-  {id:"d6d",k:"air",t:"11:30 → 14:00",n:"IT285 大阪 KIX → 高雄 KHH",d:"11:30（日本時間）起飛，14:00（台灣時間）抵達高雄，飛行約 3 小時 30 分。",map:"関西国際空港 第1ターミナル"},
-  TR("🚶🚆","步行＋JR 關空快速／南海空港線","Outlet","關西空港站","步行約 6 分＋電車約 5–6 分（15:30–16:00）","IT213 組：15:30 離開 Outlet，步行回りんくうタウン站，搭 JR 或南海空港線 1 站回關西空港站；看當下哪一班先來就搭。"),
-  {id:"d6f",k:"air",t:"16:00–17:30",n:"IT213 組｜回 KIX、領行李、辦理登機與退稅確認",d:"領回寄放的行李，到第 1 航廈辦理 IT213 登機。建議 16:30 前抵達櫃台，退稅確認與安檢都要排隊。虎航櫃台開放與截止時間出發前請再確認。",tbc:true,map:"関西国際空港 第1ターミナル"},
-  {id:"d6g",k:"air",t:"18:55 → 21:20",n:"IT213 大阪 KIX → 桃園 TPE",d:"18:55（日本時間）起飛，21:20（台灣時間）抵達桃園國際機場第 1 航廈，飛行約 3 小時 25 分。",map:"関西国際空港 第1ターミナル"}
+  {id:"d6d",flt:"ret",k:"air",t:"11:30 → 14:00",n:"IT285 大阪 KIX → 高雄 KHH",d:"11:30（日本時間）起飛，14:00（台灣時間）抵達高雄，飛行約 3 小時 30 分。",map:"関西国際空港 第1ターミナル"},
+  Object.assign(TR("🚶🚆","步行＋JR 關空快速／南海空港線","Outlet","關西空港站","步行約 6 分＋電車約 5–6 分（15:30–16:00）","15:30 離開 Outlet，步行回りんくうタウン站，搭 JR 或南海空港線 1 站回關西空港站；看當下哪一班先來就搭。"),{flt:"ret2"}),
+  {id:"d6f",flt:"ret2",k:"air",t:"16:00–17:30",n:"回 KIX、領行李、辦理登機與退稅確認",d:"領回寄放的行李，到第 1 航廈辦理 IT213 登機。建議 16:30 前抵達櫃台，退稅確認與安檢都要排隊。虎航櫃台開放與截止時間出發前請再確認。",tbc:true,map:"関西国際空港 第1ターミナル"},
+  {id:"d6g",flt:"ret2",k:"air",t:"18:55 → 21:20",n:"IT213 大阪 KIX → 桃園 TPE",d:"18:55（日本時間）起飛，21:20（台灣時間）抵達桃園國際機場第 1 航廈，飛行約 3 小時 25 分。",map:"関西国際空港 第1ターミナル"}
  ],
  rain:null
 }
@@ -1254,11 +1277,13 @@ const DAYS=[
 /* 行前清單預設項目 */
 const CK={
  todo:[
-  {id:"t1",text:"訂 Haruka 指定席（2/2、2/7）",note:"2/2 關空→京都：はるか30号（14:14 發），備案 32号（14:44）；2/7 週日京都→關空：先查週末運行的はるか9号（07:49 發），較早備案はるか3号（06:21 發）。2027 年時刻出發前再確認"},
+  {id:"t1",text:"訂 Haruka 指定席（2/2、2/7）",note:"2/2 關空→京都：はるか30号（14:14 發），備案 32号（14:44）；2/7 週日京都→關空：はるか9号（07:49 發）；買很多、要辦退稅就改訂はるか3号（06:21 發，07:47 到）。2027 年時刻出發前再確認"},
   {id:"t2",text:"旅遊不便險／旅平險"},
   {id:"t3",text:"機場接送",note:"2/2 04:30 出發前往高雄機場"},
   {id:"t4",text:"eSIM"},
-  {id:"t5",text:"留意 2/3 18:00–20:00 的導遊 Email",note:"Klook 2/4 一日遊的集合資訊"}
+  {id:"t5",text:"留意 2/3 18:00–20:00 的導遊 Email",note:"Klook 2/4 一日遊的集合資訊"},
+  {id:"t6",text:"Visit Japan Web 入境登記（每人一份）",note:"出發前填好入境審查與海關申報，QR Code 先截圖"},
+  {id:"t7",text:"叫車 App（2/3 火爐祭後回飯店）",note:"約 00:30 結束、沒有公車；5 人分兩台，或叫可載 5 人的大車"}
  ],
  pack:[
   {id:"p1",text:"護照",note:"機場、飯店 check-in、購物退稅都要出示；另存一份電子檔"},
@@ -1284,7 +1309,7 @@ const CK={
   {id:"f11",text:"2/5 早餐 9:00｜いとおかし（日式早餐）",note:"每月 1 日公布，1 個月前開放訂位（約 2027/1/1）",pri:true,link:"https://www.tablecheck.com/zh-TW/kyoto-itookashi"},
   {id:"f14",text:"2/5 午餐｜不排",note:"路上看到想吃的隨便吃，留肚子給晚餐；備案：炙餅、Sarasa Nishijin、Francois"},
   {id:"f1",text:"2/5 晚餐 18:30｜壽喜燒年夜飯（5 人）",note:"和牛 壽喜燒 京都五天五 烏丸；1 個月前開放訂位",pri:true,link:"https://maps.app.goo.gl/wqqwBrqtephMcpgu5"},
-  {id:"f2",text:"2/6 晚餐｜難波或梅田",note:"週六晚上人多，確定地點後再訂位；推薦千代松勝蓋飯",pri:true},
+  {id:"f2",text:"2/6 晚餐｜梅田",note:"週六晚上人多，推薦千房 ハービスPLAZA梅田支店，建議先訂位；備案見 Day 5 晚餐卡",pri:true},
   {id:"f10",text:"2/7 早餐｜06:30 起床",note:"便利商店，或前一天買麵包"}
  ]
 };
@@ -1331,7 +1356,7 @@ const MEALS={
   {n:"京都和牛とんかつ 天のめし 祇園白川店",tabelog:"3.08",area:"祇園白川一帶（依地圖座標）",kind:"和牛豬排",dishes:"國產豬里肌／菲力豬排定食 ¥3,300、雙拼 ¥3,740；和牛里肌／赤身定食 ¥5,280（大份 ¥6,160）；午餐限定豬排丼 ¥2,970。定食附干貝炸物與鮭魚卵",pp:"約 ¥3,300–5,280",map:"天のめし 祇園白川店 京都",note:"推薦｜12:00 起營業"},
   {n:"わだ福",tabelog:"3.38",google:"4.7（2024 年資料）",avg:"4.04（舊資料參考）",area:"祇園一帶（依地圖座標）",kind:"豬排",dishes:"官方主打低溫熟成、呈桃色的豬排；搭配羽釜飯、岩鹽、藥味、自家製柚子醋，最後可用生蛋拌飯。祇園店價格可能不同",pp:"約 ¥2,000–3,000",map:"わだ福 祇園 とんかつ",note:"推薦｜祇園店 11:00–20:00（L.O.）。祇園店部分品項價格與其他分店不同，請以現場菜單為準。"},
   {n:"Gion Duck Noodles",award:"Tabelog｜拉麵 WEST 百名店｜2025",tabelog:"3.68",google:"4.5",avg:"4.09",topPick:true,area:"祇園一帶（依地圖座標）",kind:"鴨肉麵",dishes:"招牌鴨そば、鴨つけ麺（參考價 ¥1,485／¥1,650）",pp:"約 ¥1,500–1,900",map:"Gion Duck Noodles 京都",note:"推薦｜11:00–21:30，不接受預約。營業資訊與百名店紀錄已對照 Tabelog；價格為參考，出發前再看店家公告。"}]},
- {slot:"下午茶",time:"15:00–16:00",st:"sug",note:"兩場撒豆之間休息。",opts:[
+ {slot:"下午茶",time:"15:00–16:00",st:"sug",note:"撒豆結束後休息；想看 15:00 祇園東那場，就往後挪。",opts:[
   {n:"Gion Coffee Nanafuku",area:"祇園一帶（依地圖座標）",kind:"咖啡廳",dishes:"可頌三明治、拿鐵、可麗露",pp:"單品約 ¥200–500（2022 年價）",map:"https://maps.app.goo.gl/RzJD6CaKtfXrW8h7A",note:"備案｜07:30–18:30"},
   {n:"here 京都清水",google:"3.5（Google 評論數僅 2 則）",area:"清水寺一帶（依地圖座標）",kind:"咖啡廳",dishes:"烘烤堅果摩卡、拿鐵、咖啡、可麗露；清水店限定米粉歐姆蛋甜點（抹茶口味）",pp:"約 ¥1,000–2,000（Tabelog 預算帶）",map:"https://maps.app.goo.gl/dsSCtdfBYTzJR2hF9",note:"營業 08:30–18:00；公休日未能核實，出發前請確認。"},
   {n:"祇園辻利 本店（茶寮）",topPick:true,award:"Tabelog｜甜點 WEST 百名店｜2018・2019",tabelog:"3.54",area:"祇園四條站附近",kind:"抹茶甜點",dishes:"抹茶聖代、抹茶甜點",pp:"約 ¥1,000–1,800",map:"祇園辻利 本店",note:"茶寮 10:30–20:30。節分當天人多，可能排隊；臨時營業時間以官方公告為準。"}]},
@@ -1379,8 +1404,8 @@ const MEALS={
   {n:"Kagawa-udon Kitashinchi（讃岐烏龍麵）",area:"北新地、梅田一帶，離中崎町不遠",kind:"烏龍麵",dishes:"咖哩烏龍麵 ¥1,300、肉烏龍麵 ¥1,500",pp:"約 ¥1,000–2,000",map:"https://maps.app.goo.gl/MfHqgeaSRnS1wLk48",note:"目前未找到店家官方營業公告；週六營業時間、菜單及公休日需先向店家確認。"}]},
  {slot:"晚餐",time:"約 18:30 起",st:"sug",note:"週六晚間又逢農曆新年，人潮較多，建議先決定店家並訂位，或提早抵達。",opts:[
   {n:"大阪とんかつ 道頓堀本店（舊名 ちよ松）",jp:"大阪とんかつ 道頓堀本店",tabelog:"3.46",google:"3.9",avg:"3.68",area:"難波、日本橋一帶（依地圖座標）",kind:"勝蓋飯（豬排蓋飯）",dishes:"招牌 5cm 厚切豬排蓋飯（價格以店家當日菜單為準）",pp:"約 ¥2,000–3,000",map:"https://maps.app.goo.gl/pAwYtBtLCstY7yLo8",note:"推薦｜11:00–21:30；豬肉售完可能提早打烊"},
-  {n:"元祖串かつ だるま 法善寺店",tabelog:"3.43",google:"4.0",avg:"3.72",topPick:true,area:"難波一帶",kind:"大阪串炸",dishes:"串炸 ¥143 起、どて焼き ¥440（醬料共用不可二次沾）",pp:"約 ¥2,500–3,500",map:"串カツ だるま 難波",note:"2/6 週六 10:30–22:30（最後點餐前 30 分鐘），熱門時段可能排隊。"},
-  {n:"千房 ハービスPLAZA梅田支店",tabelog:"3.18",google:"4.1",avg:"3.64",area:"梅田一帶",kind:"大阪燒",dishes:"道頓堀焼、とんぺい焼、國產牛沙朗牛排",pp:"約 ¥1,800",map:"千房 梅田 お好み焼き",note:"2/6 週六營業至 22:00（L.O. 21:00）；菜單以店家當日公告為準，可訂位。"}]}
+  {n:"元祖串かつ だるま 法善寺店",tabelog:"3.43",google:"4.0",avg:"3.72",area:"難波一帶",kind:"大阪串炸",dishes:"串炸 ¥143 起、どて焼き ¥440（醬料共用不可二次沾）",pp:"約 ¥2,500–3,500",map:"串カツ だるま 難波",note:"2/6 週六 10:30–22:30（最後點餐前 30 分鐘），熱門時段可能排隊。"},
+  {n:"千房 ハービスPLAZA梅田支店",topPick:true,tabelog:"3.18",google:"4.1",avg:"3.64",area:"梅田一帶",kind:"大阪燒",dishes:"道頓堀焼、とんぺい焼、國產牛沙朗牛排",pp:"約 ¥1,800",map:"千房 梅田 お好み焼き",note:"2/6 週六營業至 22:00（L.O. 21:00）；菜單以店家當日公告為準，可訂位。"}]}
 ],
 6:[
  {slot:"早餐",time:"06:30–07:00",st:"sug",note:"06:30 起床、07:00 前出發，快速解決。",opts:[
@@ -1476,7 +1501,14 @@ const HS=[
  ["d3b",855,75,125,38],["d3c",860,180,145,55],["d3e",695,292,170,52],["d5a",415,458,135,42],
  ["d2a",990,455,120,38],["d2c",760,505,125,40],["d1b",415,725,125,50],["d1d",450,795,160,50]
 ];
-function findItem(id){for(const D of DAYS){const i=D.items.findIndex(x=>x.id===id);if(i>=0)return{D,i,it:D.items[i]}}return null}
+/* 我的航班：預設 IT285，另一班的人在自己手機上選一次，2/7 就只顯示自己的行程 */
+const FLT_KEY="kyoto-myflt",DAY6=DAYS[5].items,D6C=DAY6.find(x=>x.id==="d6c"),D6R=D6C.rows;
+let MYF="ret";try{if(localStorage.getItem(FLT_KEY)==="ret2")MYF="ret2"}catch(e){}
+function applyFlt(){DAYS[5].items=DAY6.filter(x=>!x.flt||x.flt===MYF);D6C.rows=MYF==="ret2"?D6R:[]}
+applyFlt();
+const fltSeg=()=>'<div class="fltp"><b>我的回程航班</b><div class="seg" role="group" aria-label="我的回程航班"><button data-flt="ret" aria-pressed="'+(MYF==="ret")+'" class="'+(MYF==="ret"?'on':'')+'">IT285 回高雄</button><button data-flt="ret2" aria-pressed="'+(MYF==="ret2")+'" class="'+(MYF==="ret2"?'on':'')+'">IT213 回桃園</button></div></div>';
+function findItem(id){for(const D of DAYS){const i=D.items.findIndex(x=>x.id===id);if(i>=0)return{D,i,it:D.items[i]}}
+  const i=DAY6.findIndex(x=>x.id===id);return i>=0?{D:Object.assign({},DAYS[5],{items:DAY6}),i,it:DAY6[i]}:null}
 function cardOpen(it){const o=EXP[it.id];EXP[it.id]=true;const h=itHTML(it,0);if(o===undefined)delete EXP[it.id];else EXP[it.id]=o;return h}
 function trBefore(D,i){let h="";for(let k=i-1;k>=0&&D.items[k].k==="tr";k--)h=trHTML(D.items[k],k)+h;return h}
 const ZI={
@@ -1689,7 +1721,7 @@ function nowHTML(day){
 /* 交通時段（從 dur 取「（11:50–12:25）」） */
 const trWin=t=>{const m=/(\d{1,2}):(\d{2})\s*[–—~〜-]\s*(\d{1,2}):(\d{2})/.exec((t&&t.dur)||"");if(!m)return null;const s=+m[1]*60+ +m[2];let e=+m[3]*60+ +m[4];if(e<s)e+=1440;return{s,e}};
 /* 目前項目之後、下一個項目之前的交通 */
-function trAfter(D,it){const i=D.items.indexOf(it),a=[];for(let k=i+1;k<D.items.length&&D.items[k].k==="tr";k++)a.push(D.items[k]);return a}
+function trAfter(D,it){const i=D.items.indexOf(it),a=[];for(let k=i+1;k<D.items.length;k++){const x=D.items[k];if(x.k==="tr")a.push(x);else if(parseStart(x.t)!=null||/^提醒/.test(x.t||""))break}return a}
 /* 下一站的名稱與時間已在上方「現在」卡，這裡只放「怎麼去」 */
 function nxHTML(trs){
   const t0=trs[0];if(!t0)return "";
@@ -1698,12 +1730,12 @@ function nxHTML(trs){
 }
 function nowMainHTML(D,items,fi,it,chip,manual,nowMin,live){
   const prev=fi>0?items[fi-1]:null,next=fi<items.length-1?items[fi+1]:null;
-  const trs=trAfter(D,it),w=live&&trs.length?trWin(trs[0]):null;
+  const nextT=items.slice(fi+1).find(x=>parseStart(x.t)!=null);const trs=trAfter(D,it),w=live&&trs.length?trWin(trs[0]):null;
   const moving=!!(w&&nowMin>=w.s&&nowMin<w.e);
   const nav='<span class="nw-pg"><button type="button" class="pgb" aria-label="上一個" data-focus="'+(prev?prev.id:'')+'"'+(prev?'':' disabled')+'>‹</button><button type="button" class="pgb" aria-label="下一個" data-focus="'+(next?next.id:'')+'"'+(next?'':' disabled')+'>›</button></span>';
   const lab=t=>'<div class="lab"><b>'+t+'</b>'+chip+(manual?'<button class="btn back" type="button" data-focus="">回到現在</button>':'')+nav+'</div>';
-  if(moving&&next)return lab('移動中').replace(chip,'<span class="tg ok">前往下一站</span>')+trs.map((t,k)=>trHTML(t,k)).join("")+
-    '<div class="lab" style="margin-top:12px"><b>抵達後</b></div>'+itHTML(next,0);
+  if(moving&&nextT)return lab('移動中').replace(chip,'<span class="tg ok">前往下一站</span>')+trs.map((t,k)=>trHTML(t,k)).join("")+
+    '<div class="lab" style="margin-top:12px"><b>抵達後</b></div>'+itHTML(nextT,0);
   return lab('目前行程')+itHTML(it,0)+nxHTML(trs);
 }
 /* ---------- 倒數／每日摘要 ---------- */
@@ -1713,12 +1745,14 @@ function dayBrief(day){
   const D=DAYS[day-1],live=wxGet(D.n),w=live||WEATHER[D.n],j=jstNow(),now=j.h*60+j.mi;
   const p2=x=>String(x).padStart(2,"0"),tw=(now+1440-60)%1440;
   const nx=D.items.find(x=>x.k!=="tr"&&!/^提醒/.test(x.t||"")&&parseStart(x.t)!=null&&parseStart(x.t)>now);
+  const homeBtn='<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(HOTEL.jp)+'">'+IC.nav+' 回飯店</a>';
   let nxH,navH;
   if(nx){const s=parseStart(nx.t),left=s-now,h=Math.floor(left/60),m=left%60;
     nxH='<div class="cdt-nx'+(left<=10?' soon':'')+'"><span class="cdt-k">下一個</span><b class="cdt-t">'+p2(Math.floor(s/60))+':'+p2(s%60)+'</b><span class="cdt-n">'+esc(nx.n)+'</span><span class="cdt-c">還有 '+(h?h+' 小時 ':'')+(m||!h?m+' 分':'')+'</span></div>';
-    navH=nx.nonav?'':jpBtn(nx.n,nx.map,nx.jp);
+    /* 半夜 0–5 點：導航先帶回飯店；5 點後才導航到下一站 */
+    navH=day>1&&now<300?homeBtn:nx.nonav?'':jpBtn(nx.n,nx.map,nx.jp);
   }else{nxH='<div class="cdt-nx"><span class="cdt-k">今天</span><span class="cdt-n">行程都結束了，辛苦了</span></div>';
-    navH='<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(HOTEL.jp)+'">'+IC.nav+' 回飯店</a>'}
+    navH=day===6?'':homeBtn}
   return '<div class="cdt"><div class="cdt-top"><span class="cdt-d">'+D.date+'（'+D.wd+'）'+esc(D.title)+'</span><span class="cdt-clk"><b>'+p2(j.h)+':'+p2(j.mi)+'</b> 日本<small>台灣 '+p2(Math.floor(tw/60))+':'+p2(tw%60)+'</small></span></div>'+nxH+
    '<div class="cdt-b"><span class="cdt-w"><span aria-hidden="true">'+w.i+'</span><b>'+w.hi+'° / '+w.lo+'°C</b><span>'+w.u+' '+w.p+'%</span>'+(live?'':'<small>預估</small>')+'</span>'+(navH||'')+'</div></div>';
 }
@@ -1981,7 +2015,7 @@ function ovHTML(){
   const T=tripMode(),now=nowMs();
   /* 旅途模式的航班：抵達前只放去程、回程當天只放回程，其他時間收成一條 */
   const fltFold='<details class="tm-fold"><summary>航班<small>去程 IT284・回程 IT285／IT213</small></summary><div class="in">'+fltAll()+'</div></details>';
-  const fltHTML=!T?fltAll():now<Date.parse('2027-02-02T10:40:00+09:00')?bp(FLIGHTS[0]):dn>=6?fltRet():'';
+  const fltHTML=!T?fltAll():now<Date.parse('2027-02-02T10:40:00+09:00')?bp(FLIGHTS[0]):dn>=6?fltSeg()+fltRet():'';
   /* 出發當天、起飛前：還沒勾的行前清單提醒 */
   const left=Object.keys(CK).flatMap(c=>ckAll(c)).filter(x=>!ckIsDone(x));
   const alertHTML=T&&now<Date.parse(TRIP.start)&&left.length?'<div class="card tm-alert"><h3>'+IC.list+' 行前清單還有 '+left.length+' 項沒勾</h3><ul>'+left.slice(0,3).map(x=>'<li>'+esc(x.text)+'</li>').join('')+(left.length>3?'<li>…等 '+left.length+' 項</li>':'')+'</ul><button class="btn" type="button" data-nav="list">看行前清單</button></div>':'';
@@ -2153,14 +2187,14 @@ function tagsOf(it,extra){
   return (it.res&&(resGet(it.res)||{}).done?'<span class="tg ok">已訂位</span>':'')+(it.must?'<span class="tg must">必去</span>':'')+(it.tbc?'<span class="tg tbc">待確認</span>':'')+(it.mid?'<span class="tg mid">跨午夜</span>':'')+(it.awardLabel?'<span class="tg award">'+it.awardLabel+'</span>':'')+(extra||'');
 }
 function itHTML(it,i,orig){
-  const rows=it.rows||[],links=it.links||[],longD=it.d&&_plain(it.d).length>64,jf=jpFoodHTML(itFoodText(it)),wsF=worshipFull(it.id),fold=rows.length>0||links.length>0||longD||!!jf||!!wsF,open=!!EXP[it.id];
+  const rows=it.rows||[],links=it.links||[],longD=it.d&&_plain(it.d).length>64,jf=jpFoodHTML(itFoodText(it)),wsF=worshipFull(it.id),fold=rows.length>0||!!it.groups||links.length>0||longD||!!jf||!!wsF,open=!!EXP[it.id];
   return '<div class="it '+it.k+' pop'+(fold?' fold':'')+(fold&&open?' open':'')+'" id="c-'+it.id+'" style="--i:'+i+'">'+
    '<div class="top"><span class="time">'+it.t+'</span><span class="kind">'+(KIND[it.k]||"安排")+'</span>'+tagsOf(it,orig?'<span class="tg ex">雨／雪替代</span>':'')+'</div>'+
    (orig?'<div class="orig">原：'+orig+'</div>':'')+
    '<h3>'+it.n+'</h3>'+(it.stay?'<div class="stay">⏱ 預計停留 '+it.stay+'</div>':'')+
    (it.d?(fold&&longD?'<p class="d"><span class="d-s">'+_plain(it.d)+'</span><span class="d-f">'+fmtP(it.d)+'</span></p>':'<p class="d">'+fmtP(it.d)+'</p>'):'')+
    worshipTeaser(it.id)+
-   ((rows.length||links.length||jf||wsF)?'<div class="more">'+rows.map(r=>'<div class="row"><b>'+r[0]+(r[2]==='pick'?' '+PICK_ICON:'')+'</b><span>'+rowVal(r[0],r[1])+'</span></div>').join('')+[["官方資訊",links.filter(l=>l.s!=="Google 地圖")],["順路地圖",links.filter(l=>l.s==="Google 地圖")]].map(g=>g[1].length?'<div class="row"><b>'+g[0]+'</b><span><ul class="bl">'+g[1].map(l=>'<li><a class="olink" target="_blank" rel="noopener" href="'+l.u+'">'+l.t+' ↗</a></li>').join('')+'</ul></span></div>':'').join('')+wsF+jf+'</div>':'')+
+   ((rows.length||it.groups||links.length||jf||wsF)?'<div class="more">'+rows.map(r=>'<div class="row"><b>'+r[0]+(r[2]==='pick'?' '+PICK_ICON:'')+'</b><span>'+rowVal(r[0],r[1])+'</span></div>').join('')+(it.groups||[]).map(g=>'<details class="wsd"><summary>'+g[0]+'<small class="gn">'+g[1].map(r=>r[0]).join('・')+'</small></summary>'+g[1].map(r=>'<div class="row"><b>'+r[0]+'</b><span>'+rowVal(r[0],r[1])+'</span></div>').join('')+'</details>').join('')+[["官方資訊",links.filter(l=>l.s!=="Google 地圖")],["順路地圖",links.filter(l=>l.s==="Google 地圖")]].map(g=>g[1].length?'<div class="row"><b>'+g[0]+'</b><span><ul class="bl">'+g[1].map(l=>'<li><a class="olink" target="_blank" rel="noopener" href="'+l.u+'">'+l.t+' ↗</a></li>').join('')+'</ul></span></div>':'').join('')+wsF+jf+'</div>':'')+
    '<div class="acts">'+
    (it.map?'<a class="btn" target="_blank" rel="noopener" href="'+mapUrl(it.map)+'">'+IC.map+' 地圖</a>':'')+
    (it.k!=="air"&&!it.nonav?jpBtn(it.n,it.map,it.jp):'')+
@@ -2169,6 +2203,10 @@ function itHTML(it,i,orig){
 }
 const STEPS={};
 Object.assign(STEPS,{
+"今宮神社|四条 → 錦市場":["<b>今宮神社前</b>搭市巴士到<b>北大路巴士總站</b>（路線號用 Google 地圖查）","<b>轉乘</b>：<b>北大路站</b>搭地鐵<b>烏丸線</b> → <b>四条站</b>下車","步行約 5 分到錦市場","備案：直接搭往四条方向的市巴士，免轉乘"],
+"錦市場|新風館":["從錦市場往西走到<b>烏丸通</b>，再往北走到<b>烏丸御池</b>，新風館就在路口南側"],
+"烏丸御池站|五條站 → 飯店":["<b>烏丸御池站</b>搭地鐵<b>烏丸線</b>（往京都・竹田）→ <b>五條站</b>下車（2 站）","出站步行約 4 分到飯店"],
+"飯店|京都五天五（烏丸）":["沿<b>烏丸通</b>往北走到<b>四条烏丸</b>，店在阪急烏丸站步行約 1 分處"],
 "關西空港站|りんくうタウン站":["<b>關西空港站</b>搭 JR 關空快速（往大阪方向）或南海空港線 → <b>りんくうタウン站</b>下車（1 站，免轉乘）","出站步行約 6 分到 Outlet"],
 "Outlet|關西空港站":["步行約 6 分回 <b>りんくうタウン站</b>","搭 JR 關空快速或南海空港線 → <b>關西空港站</b>（1 站，免轉乘）","看當下先到的班次，兩條線都可以"],
 "關西空港站|京都站":["<b>關西空港站</b>搭 JR <b>はるか</b>（指定席，直達）→ <b>京都站</b>下車","全程不用轉乘"],
@@ -2180,7 +2218,7 @@ Object.assign(STEPS,{
 "下鴨神社|祇園、四條河原町一帶":["方案 A（巴士）：<b>下鴨神社前</b>搭 4／205 → <b>四条河原町</b>下車，步行到八坂神社","方案 B（電車）：步行約 12 分到京阪<b>出町柳站</b> → 搭京阪本線 → <b>祇園四條站</b>下車（約 7 分，免轉乘）→ 步行約 8–10 分到八坂神社"],
 "飯店 → 阪急烏丸站|京都河原町站 → 京洛焼肉やぶ":["步行約 7 分到阪急<b>烏丸站</b>","搭阪急京都線 → <b>京都河原町站</b>下車（1 站）","步行約 2–3 分到店；也可全程步行約 20 分"],
 "飯店／河原町|吉田神社":["從飯店：步行到<b>四条烏丸</b>搭市巴士 <b>201</b> → <b>京大正門前</b>下車，步行約 5 分","從河原町：在<b>四条河原町</b>附近搭 201（往百万遍方向）→ <b>京大正門前</b>","出發前用 Google 地圖確認 2/3 當晚的班次與交通管制"],
-"吉田神社|飯店":["步行到<b>京大正門前</b>站牌","搭市巴士 <b>201</b>（往四条烏丸方向）→ <b>四条烏丸</b>下車，步行約 7 分回飯店","末班約 23:17；00:30 後改叫計程車（要可載 5 人的車型）"],
+"吉田神社|飯店":["活動結束後先往外走到<b>東大路通</b>或<b>今出川通</b>再叫車，離開管制與人潮","5 人分兩台，或用叫車 App 叫可載 5 人的大車","給司機看的飯店日文地址在「住宿速查」","想提早走才搭巴士：<b>京大正門前</b>搭市巴士 <b>201</b>，末班約 23:17"],
 "飯店 → 五條站 → 京都站 → 八條口|":["步行約 4 分到<b>五條站</b>","搭地鐵<b>烏丸線</b> → <b>京都站</b>下車（1 站）","出<b>八條口</b>，步行約 10 分到集合點（貸切バス乗降場）"],
 "飯店 → 五條站 → 北大路 → 今宮神社前|":["步行約 4 分到<b>五條站</b>","搭地鐵<b>烏丸線</b>（往國際會館）→ <b>北大路站</b>下車（約 12 分）","<b>轉乘</b>：北大路站上到北大路巴士總站，搭市巴士往今宮神社方向 → <b>今宮神社前</b>下車（確切路線號用 Google 地圖查）","步行進神社"],
 "飯店 → 阪急烏丸 → 梅田 → 箕面萱野 → 勝尾寺|":["步行約 7 分到阪急<b>烏丸站</b>","搭阪急京都線<b>特急</b>（往大阪梅田）→ <b>大阪梅田站</b>（約 45 分）","<b>轉乘</b>：步行到地鐵御堂筋線<b>梅田站</b>，搭往<b>千里中央／箕面萱野</b>方向（北大阪急行直通）→ <b>箕面萱野站</b>（約 26 分，¥480）","<b>轉乘</b>：箕面萱野站 8 號乘場搭阪急巴士 <b>30</b> 系統 → <b>勝尾寺</b>（11:00 發，約 21–25 分，¥800，須 IC 卡）"],
@@ -2227,7 +2265,7 @@ function dailyHTML(){
    '<button class="btn dh-map" type="button" data-nav="map">'+IC.map+' 地圖與小抄</button></div></div>'+
    festHTML(D)+
    (D.alert?'<div class="info"><p>😴 '+D.alert+'</p></div>':'')+
-   '<div class="info">'+D.info.map(x=>'<p>'+fmtP(x)+'</p>').join("")+'</div>'+
+   (D.n===6?fltSeg():'')+'<div class="info">'+D.info.map(x=>'<p>'+fmtP(x)+'</p>').join("")+'</div>'+
    (hasRain?'<div class="seg" role="group" aria-label="天氣方案"><button data-mode="sun" class="'+(!rainOn?'on':'')+'">☀️ 晴天行程</button><button data-mode="rain" class="'+(rainOn?'on':'')+'">☔ 雨／雪備案</button></div>'+(rainOn?'<div class="info"><p>以下替代方案皆為「範例」，只替換受天氣影響的項目，其餘照原行程。</p></div>':''):
      (D.noRain?'<div class="info"><p>'+D.noRain+'</p></div>':''))+
    '<div class="tl" id="tl">'+out+'</div>'+
@@ -2460,7 +2498,7 @@ function slotHTML(sl,i){
 }
 function foodHTML(){
   const n=((S.fday>=0&&S.fday<=6)||S.fday===9)?S.fday:0;
-  let h='<h2 class="stitle">餐廳</h2><p class="d">店家資訊核對：2026/11/24。官方頁面有公開的營業時間與菜單已優先採用；未公開或無法核實的價格、臨時公休與品項均標示為參考／待確認。2027 年出發前仍請看店家公告。</p><div class="days f4"><div class="f4top"><button class="dbtn all'+(n===9?' on':'')+'" data-fday="9"><b>'+IC.menu+' 點餐小幫手</b><span>菜單・點餐單</span></button><button class="dbtn all'+(n===0?' on':'')+'" data-fday="0"><b>'+IC.copy+' 預約餐廳</b><span>全部清單</span></button></div>'+
+  let h='<h2 class="stitle">餐廳</h2><details class="srcn"><summary>店家資訊核對：2026/11/24</summary><p>官方頁面有公開的營業時間與菜單已優先採用；未公開或無法核實的價格、臨時公休與品項均標示為參考／待確認。2027 年出發前仍請看店家公告。</p></details><div class="days f4"><div class="f4top"><button class="dbtn all'+(n===9?' on':'')+'" data-fday="9"><b>'+IC.menu+' 點餐小幫手</b><span>菜單・點餐單</span></button><button class="dbtn all'+(n===0?' on':'')+'" data-fday="0"><b>'+IC.copy+' 預約餐廳</b><span>全部清單</span></button></div>'+
    DAYS.map(d=>'<button class="dbtn'+(n===d.n?' on':'')+'" data-fday="'+d.n+'"><b>'+d.date+'</b><span>'+d.wd+'・D'+d.n+'</span></button>').join("")+'</div>';
   if(n===9)return h+helperHTML();
   if(n===0)return h+'<div class="dayhead"><h2>所有預約餐廳</h2></div>'+resAllHTML()+backBtn();
@@ -2474,13 +2512,13 @@ function foodHTML(){
 
 /* ---------- 待確認事項 ---------- */
 const TODO=[
- ["t1","吉田神社 2027 節分祭時間","官方公告後再核對（公告日未定，約出發前 1–2 個月）"],
- ["t2","八坂神社 花街撒豆時段","同上；公告後也要確認 Sumi Roman（已訂 20:30）是否來得及，來不及請先打電話給店家"],
+ ["t1","吉田神社 2027 節分祭時間","官方公告後再核對；公告後也要確認 Sumi Roman（已訂 2/2 20:30）來得及，來不及請先打電話給店家"],
+ ["t2","八坂神社 2/3 撒豆場次","2026 年 2/3 是祇園甲部 13:00、祇園東 15:00；2027 年公布後再核對"],
  ["t3","Haruka 2027 時刻表","出發前 1–2 個月 JR 西日本官網確認"],
  ["t4","勝尾寺：回程巴士＋冬季路況","出發前 1–2 週看官網與巴士時刻"],
- ["t5","訂位開放日","Sumi Roman ✅ 已訂好（2/2 20:30）、壽喜燒約 1/5、いとおかし約 1/1 <a href=\"#food/0\">看預約清單</a>"],
- ["t6","2/4 與 2/6 晚餐、2/6 午餐","尚未決定，出發前一起討論"],
- ["t7","2/5 下午三選一","二条城／錦市場／休息，出發前或當天決定 <a href=\"#daily/4\">看 Day 4</a>"]
+ ["t5","訂位開放日","いとおかし約 1/1、京洛焼肉やぶ約 1/3、壽喜燒約 1/5；Sumi Roman 已訂好 <a href=\"#food/0\">看預約清單</a>"],
+ ["t6","2/6 晚餐","在梅田吃，推薦千房；確定後先訂位 <a href=\"#daily/5\">看 Day 5</a>"],
+ ["t8","2/7 搭哪班 Haruka","約 1/7 訂票前決定：買很多、要退稅就搭 06:21，其他照原定 07:49"]
 ];
 let TD={};try{TD=JSON.parse(localStorage.getItem("kyoto-todo")||"{}")||{}}catch(e){}
 function todoHomeHTML(){
@@ -2743,6 +2781,7 @@ function render(){
   if(h.v==="map")OVT=h.d===1?1:0;
   if(h.v==="daily"&&h.d>=1&&h.d<=6)S.day=h.d;
   if(h.v==="food")S.fday=(location.hash||"")==="#food"?9:((h.d>=0&&h.d<=6)||h.d===9)?h.d:0;
+  document.body.classList.toggle("inner",view!=="overview");
   renderNav();
   {const nw=$("#now"),dn=tripDay(),on=view==="overview"&&panelOn();nw.hidden=!on;if(!on){nw.innerHTML="";nw.dataset.h=""}}
   const c=$("#content");
@@ -2880,6 +2919,7 @@ document.addEventListener("click",e=>{
   if(t.dataset.exp){const c=t.closest('.it'),o=!c.classList.contains('open');c.classList.toggle('open',o);EXP[t.dataset.exp]=o;t.setAttribute('aria-expanded',o);return}
   if(t.dataset.expall){const cs=[...document.querySelectorAll('#content .it.fold')],all=cs.every(c=>c.classList.contains('open'));cs.forEach(c=>{c.classList.toggle('open',!all);const b=c.querySelector('[data-exp]');if(b){EXP[b.dataset.exp]=!all;b.textContent=!all?'收合 ▴':'展開細節 ▾';b.setAttribute('aria-expanded',!all)}});t.textContent=all?'全部展開 ▾':'全部收合 ▴';return}
   if(t.dataset.jp!==undefined){copyText(decodeURIComponent(t.dataset.jp),t);return}
+  if(t.dataset.flt){MYF=t.dataset.flt==='ret2'?'ret2':'ret';try{localStorage.setItem(FLT_KEY,MYF)}catch(e){}FOCUS=null;applyFlt();const y=window.scrollY;render();window.scrollTo(0,y);return}
   if(t.dataset.ws){const k=t.dataset.ws;go("overview");if(location.hash==="#overview")render();
     setTimeout(()=>{const c=document.getElementById("wsh");if(!c)return;
       c.querySelectorAll("details.wsd").forEach(d=>d.open=d.dataset.wsk===k);
