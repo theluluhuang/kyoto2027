@@ -967,10 +967,9 @@ html[data-theme=dark] .dsr{background:rgba(255,255,255,.06)}
 .dayhead h2{font-family:var(--mincho);letter-spacing:.04em}
 .info{background:rgba(255,253,248,.78)}
 html[data-theme=dark] .info{background:rgba(32,42,60,.62)}
-/* 五個小人：一打開就在畫面中間散步，走一陣子再出場、重新進場 */
+/* 五個小人：一直往前走；一打開就在畫面中間 */
 .mini-parade{height:50%;bottom:2%}
-.mini-parade-track{animation:mini-stroll 44s linear infinite;animation-delay:-9s}
-@keyframes mini-stroll{0%{transform:translateX(100cqw)}18%{transform:translateX(calc(50cqw - 50% + 12px))}78%{transform:translateX(calc(50cqw - 50% - 12px))}97%,100%{transform:translateX(-102%)}}
+.mini-parade-track{animation:mini-travel 30s linear -14s infinite}
 @media(prefers-reduced-motion:reduce){.mini-parade-track{animation:none;left:0;transform:translateX(calc(50cqw - 50%))}}
 body{min-height:100vh}
 /* 對比與字級 */
