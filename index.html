@@ -1018,6 +1018,42 @@ html:not([data-theme=dark]) .dbtn:not(.on) i{color:#A32E19}
 html[data-theme=dark]{--sel1:#3D61A0;--sel2:#2C4A80}
 :focus-visible{outline:2px solid #D9482F;outline-offset:2px}
 ::selection{background:rgba(242,180,65,.4)}
+/* ===== 貼紙手帳：和 banner 的小人同一種白邊剪紙 ===== */
+:root{--cut:#FFFDF8;--stk:0 1px 0 rgba(27,42,84,.10),2px 5px 9px -2px rgba(27,42,84,.24)}
+html[data-theme=dark]{--cut:rgba(255,253,248,.30);--stk:2px 5px 10px -2px rgba(0,0,0,.6)}
+html:not([data-theme=dark]) body{background-color:#F6F1E7;background-image:radial-gradient(circle,rgba(70,88,130,.17) 1.1px,transparent 1.5px);background-size:18px 18px;background-attachment:scroll}
+body::before,body::after{opacity:.35}
+:is(.card,.hero,.it,.info,.acc,.seg,.zwrap,.navbtn,.dbtn,.cd,.bnav,.fest,.bx-row,.wst,.outc,.bp,.bx-hero,.sum-btn){border:3px solid var(--cut)!important;box-shadow:var(--stk)!important}
+html:not([data-theme=dark]) :is(.card,.hero,.info,.acc,.seg,.navbtn,.dbtn:not(.on),.wst,.bx-row,.outc){background-color:#FFFEFB;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:not([data-theme=dark]) .outc{border-left-color:#D9482F!important}
+.bpf{margin:0 3px 15px}.bpf>summary{margin:0 -3px;box-shadow:0 0 0 3px var(--cut),0 5px 10px rgba(27,42,84,.28);padding-left:12px;padding-right:12px}
+#sum .sum-btn{border:0!important;box-shadow:none!important}
+.bnav{border-width:3px!important}
+.hero-scene{border:4px solid var(--cut);box-shadow:var(--stk)}
+:is(.chip,.btn){border-width:1.5px}
+:is(.dbtn.on,.bnav button.on,.seg button.on){box-shadow:var(--stk)!important}
+/* 首頁四格：每格一個彩色小貼紙 */
+.navbtn:active{transform:scale(.97)}
+.navbtn svg{box-sizing:border-box;width:42px!important;height:42px!important;padding:7px;border-radius:50%;stroke:#fff!important;border:3px solid #FFFDF8;box-shadow:1px 3px 6px -1px rgba(27,42,84,.38);background:#C64A66}
+.navbtn:nth-child(4n+2) svg{background:#A86A0C}.navbtn:nth-child(4n+3) svg{background:#2F7FB3}.navbtn:nth-child(4n) svg{background:#34866A}
+.navbtn::after{display:none}
+.stitle::before{filter:drop-shadow(1.6px 0 0 #FFFDF8) drop-shadow(-1.6px 0 0 #FFFDF8) drop-shadow(0 1.6px 0 #FFFDF8) drop-shadow(0 -1.6px 0 #FFFDF8) drop-shadow(1px 2px 1.5px rgba(27,42,84,.35));transform:rotate(-8deg)}
+body:not(.inner) .hero-body::after{content:"";position:absolute;right:10px;top:93px;width:56px;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 60'%3E%3Cg transform='translate(26 24) rotate(-12) scale(1.25)' stroke-linejoin='round'%3E%3Cpath d='M0 9.2C-15-1-9.5-10.5-4.5-8.8-2-8.2-.5-6.2 0-4.5.5-6.2 2-8.2 4.5-8.8 9.5-10.5 15-1 0 9.2Z' fill='%231B2A54' stroke='%231B2A54' stroke-width='7' opacity='.16' transform='translate(.8 1.6)'/%3E%3Cpath d='M0 9.2C-15-1-9.5-10.5-4.5-8.8-2-8.2-.5-6.2 0-4.5.5-6.2 2-8.2 4.5-8.8 9.5-10.5 15-1 0 9.2Z' fill='%23FFFDF8' stroke='%23FFFDF8' stroke-width='7'/%3E%3Cpath d='M0 9.2C-15-1-9.5-10.5-4.5-8.8-2-8.2-.5-6.2 0-4.5.5-6.2 2-8.2 4.5-8.8 9.5-10.5 15-1 0 9.2Z' fill='%23F2708C' stroke='%23F2708C' stroke-width='1.6'/%3E%3C/g%3E%3Cg transform='translate(55 20) rotate(14) scale(0.95)' stroke-linejoin='round'%3E%3Cpath d='M0-10 2.9-3.6 9.8-3 4.6 1.7 6.1 8.5 0 5 -6.1 8.5 -4.6 1.7 -9.8-3 -2.9-3.6Z' fill='%231B2A54' stroke='%231B2A54' stroke-width='7' opacity='.16' transform='translate(.8 1.6)'/%3E%3Cpath d='M0-10 2.9-3.6 9.8-3 4.6 1.7 6.1 8.5 0 5 -6.1 8.5 -4.6 1.7 -9.8-3 -2.9-3.6Z' fill='%23FFFDF8' stroke='%23FFFDF8' stroke-width='7'/%3E%3Cpath d='M0-10 2.9-3.6 9.8-3 4.6 1.7 6.1 8.5 0 5 -6.1 8.5 -4.6 1.7 -9.8-3 -2.9-3.6Z' fill='%23F9B928' stroke='%23F9B928' stroke-width='1.6'/%3E%3C/g%3E%3Cg transform='translate(46 46) rotate(-8) scale(0.62)' stroke-linejoin='round'%3E%3Cpath d='M0-10 2.9-3.6 9.8-3 4.6 1.7 6.1 8.5 0 5 -6.1 8.5 -4.6 1.7 -9.8-3 -2.9-3.6Z' fill='%231B2A54' stroke='%231B2A54' stroke-width='7' opacity='.16' transform='translate(.8 1.6)'/%3E%3Cpath d='M0-10 2.9-3.6 9.8-3 4.6 1.7 6.1 8.5 0 5 -6.1 8.5 -4.6 1.7 -9.8-3 -2.9-3.6Z' fill='%23FFFDF8' stroke='%23FFFDF8' stroke-width='7'/%3E%3Cpath d='M0-10 2.9-3.6 9.8-3 4.6 1.7 6.1 8.5 0 5 -6.1 8.5 -4.6 1.7 -9.8-3 -2.9-3.6Z' fill='%234AA3D8' stroke='%234AA3D8' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.hero-body:has(.tseal:not([hidden]))::after{display:none}
+/* ===== 白天的 banner（京都時間 06:40–17:30） ===== */
+.dayo{display:none}
+html[data-sky=day] .dayo{display:inline}html[data-sky=day] .nighto{display:none}
+html[data-sky=day] #hsSky stop:nth-child(1){stop-color:#62B2E6}html[data-sky=day] #hsSky stop:nth-child(2){stop-color:#A3D6F2}html[data-sky=day] #hsSky stop:nth-child(3){stop-color:#DCF0F8}html[data-sky=day] #hsSky stop:nth-child(4){stop-color:#FFF1D8}
+html[data-sky=day] #hsSea stop:nth-child(1){stop-color:#8FCBE6}html[data-sky=day] #hsSea stop:nth-child(2){stop-color:#3C80B6}
+html[data-sky=day] #hsGnd stop:nth-child(2){stop-color:#D9E8F6}
+html[data-sky=day] #hsMoon stop{stop-color:#FFE48A}
+html[data-sky=day] .scene [fill="#6C709F"]{fill:#9CBADF}html[data-sky=day] .scene [fill="#475187"]{fill:#7BA0CE}
+html[data-sky=day] .scene [fill="#2B3965"]{fill:#3E7C69}html[data-sky=day] .scene [fill="#26345C"]{fill:#3A5180}html[data-sky=day] .scene [fill="#141C36"]{fill:#33496F}
+html[data-sky=day] .scene [fill="#FFF3D6"]{fill:#FFC93C}
+html[data-sky=day] .scene [fill="url(#hsRef)"]{display:none}html[data-sky=day] .scene [fill="url(#hsFire)"]{opacity:.45}
+html[data-sky=day] .scene .snowf{fill:#F29DB3}
+html[data-sky=day]:not([data-theme=dark]) body.inner .hero{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 70' preserveAspectRatio='none'%3E%3Cpath d='M0 46L40 26 66 38 108 14 150 40 196 22 240 42 286 18 326 38 360 26V70H0Z' fill='%238FB4DA' opacity='.75'/%3E%3Cpath d='M108 14L92 24 102 23 110 29 118 22 126 25ZM286 18L270 28 281 26 288 32 296 25 304 28Z' fill='%23fff'/%3E%3Cpath d='M0 58Q60 44 130 54T270 52T360 50V70H0Z' fill='%23fff'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat,linear-gradient(180deg,#8CC9EE,#D8EEF8)!important}
+html[data-sky=day]:not([data-theme=dark]) body.inner .hero h1{color:#1B2A54;text-shadow:0 0 6px rgba(255,255,255,.9)}
 </style>
 </head>
 <body>
@@ -1029,7 +1065,7 @@ html[data-theme=dark]{--sel1:#3D61A0;--sel2:#2C4A80}
 <!-- ================= 首頁：插畫＋標題＋倒數 ================= -->
 <header class="hero">
 <div class="hero-scene">
-<svg class="scene" viewBox="0 0 360 232" role="img" aria-label="冬夜京都插畫：雪中的五重塔與朱紅鳥居、吉田神社火爐祭、美山茅葺屋，以及伊根舟屋映在海面的燈光">
+<svg class="scene" viewBox="0 0 360 232" role="img" aria-label="冬日京都插畫：雪中的五重塔與朱紅鳥居、吉田神社火爐祭、美山茅葺屋，以及伊根舟屋映在海面的燈光">
   <defs>
     <linearGradient id="hsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2850"/><stop offset=".42" stop-color="#48508A"/><stop offset=".68" stop-color="#A8708F"/><stop offset=".84" stop-color="#EDA98A"/></linearGradient>
     <radialGradient id="hsMoon"><stop offset="0" stop-color="#FFF1CF" stop-opacity=".75"/><stop offset="1" stop-color="#FFF1CF" stop-opacity="0"/></radialGradient>
@@ -1039,8 +1075,9 @@ html[data-theme=dark]{--sel1:#3D61A0;--sel2:#2C4A80}
     <linearGradient id="hsRef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD88A"/><stop offset="1" stop-color="#FFD88A" stop-opacity="0"/></linearGradient>
   </defs>
   <rect width="360" height="232" fill="url(#hsSky)"/>
-  <g fill="#FFF6DC" opacity=".85"><circle cx="120" cy="18" r="0.9"/><circle cx="150" cy="34" r="0.7"/><circle cx="172" cy="14" r="1"/><circle cx="236" cy="22" r="0.8"/><circle cx="262" cy="58" r="0.7"/><circle cx="306" cy="66" r="0.8"/><circle cx="338" cy="82" r="0.7"/><circle cx="96" cy="40" r="0.7"/><circle cx="248" cy="82" r="0.6"/><circle cx="282" cy="20" r="0.8"/><circle cx="20" cy="74" r="0.7"/><circle cx="178" cy="60" r="0.6"/></g>
+  <g class="nighto" fill="#FFF6DC" opacity=".85"><circle cx="120" cy="18" r="0.9"/><circle cx="150" cy="34" r="0.7"/><circle cx="172" cy="14" r="1"/><circle cx="236" cy="22" r="0.8"/><circle cx="262" cy="58" r="0.7"/><circle cx="306" cy="66" r="0.8"/><circle cx="338" cy="82" r="0.7"/><circle cx="96" cy="40" r="0.7"/><circle cx="248" cy="82" r="0.6"/><circle cx="282" cy="20" r="0.8"/><circle cx="20" cy="74" r="0.7"/><circle cx="178" cy="60" r="0.6"/></g>
   <circle cx="204" cy="46" r="42" fill="url(#hsMoon)"/><circle cx="204" cy="46" r="14.5" fill="#FFF3D6"/>
+  <g class="dayo"><path d="M223.0 46.0L231.5 46.0M220.5 55.5L225.7 58.5M213.5 62.5L217.8 69.8M204.0 65.0L204.0 71.0M194.5 62.5L190.2 69.8M187.5 55.5L182.3 58.5M185.0 46.0L176.5 46.0M187.5 36.5L182.3 33.5M194.5 29.5L190.2 22.2M204.0 27.0L204.0 21.0M213.5 29.5L217.8 22.2M220.5 36.5L225.7 33.5" stroke="#FFC93C" stroke-width="3" stroke-linecap="round"/><path transform="translate(122 30) scale(1)" opacity="0.95" d="M8 20a8 8 0 0 1 1-15.9A12 12 0 0 1 32 3a9 9 0 0 1 9 17Z" fill="#FFFFFF"/><path transform="translate(236 62) scale(1.15)" opacity="0.95" d="M8 20a8 8 0 0 1 1-15.9A12 12 0 0 1 32 3a9 9 0 0 1 9 17Z" fill="#FFFFFF"/><path transform="translate(306 74) scale(0.8)" opacity="0.85" d="M8 20a8 8 0 0 1 1-15.9A12 12 0 0 1 32 3a9 9 0 0 1 9 17Z" fill="#FFFFFF"/><path transform="translate(150 74) scale(0.6)" opacity="0.8" d="M8 20a8 8 0 0 1 1-15.9A12 12 0 0 1 32 3a9 9 0 0 1 9 17Z" fill="#FFFFFF"/></g>
   <!-- 東山與丹後的雪山 -->
   <path d="M0 142L38 112L66 128L112 92L150 126L186 106L226 132L272 96L312 126L360 104V200H0Z" fill="#6C709F"/>
   <path d="M112 92L93 107L103 105L110 112L118 104L128 107Z M272 96L252 112L263 109L270 116L279 107L290 110Z M38 112L26 121L36 119L42 124L49 118Z M186 106L175 114L185 112L191 117L198 113Z" fill="#EEF2FB"/>
@@ -1918,7 +1955,11 @@ function sealUpd(){const s=$("#tseal");if(!s)return;const d=tripDay(),on=tripMod
   if(!on){s.hidden=true;s.dataset.d="";return}
   if(s.dataset.d!==String(d)){s.innerHTML='<b>旅途中</b><i>Day '+d+'</i>';s.setAttribute("aria-label","旅途中，第 "+d+" 天");
     if(s.hidden){s.hidden=false;s.classList.remove("stamp");void s.offsetWidth;s.classList.add("stamp")}s.dataset.d=String(d)}}
+/* 白天或晚上的 banner：依京都時間，網址加 ?sky=day 或 ?sky=night 可預覽 */
+const SKY=(()=>{try{return new URLSearchParams(location.search).get('sky')}catch(e){return null}})();
+function skyUpd(){const j=jstNow(),m=j.h*60+j.mi,v=SKY==='day'||SKY==='night'?SKY:(m>=400&&m<1050?'day':'night');if(document.documentElement.dataset.sky!==v)document.documentElement.dataset.sky=v}
 function tick(){
+  skyUpd();
   sealUpd();
   {const tm=tripMode()+'|'+tripDone();if(TM_LAST!==null&&TM_LAST!==tm&&view==="overview"){TM_LAST=tm;render();const c=$("#content");if(c)c.classList.add("tm-fade");return}TM_LAST=tm}
   const el=$("#cd");if(!el)return;
